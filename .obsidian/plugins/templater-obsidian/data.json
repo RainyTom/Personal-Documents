@@ -1,0 +1,31 @@
+{
+  "data_version": 2,
+  "templates_folder": "90-meta/templates",
+  "trigger_on_file_creation_mode": "folder",
+  "folder_templates": [
+    {
+      "folder": "10-papers",
+      "template": "90-meta/templates/paper.md"
+    },
+    {
+      "folder": "20-concepts",
+      "template": "90-meta/templates/concept.md"
+    },
+    {
+      "folder": "30-ideas",
+      "template": "90-meta/templates/idea.md"
+    },
+    {
+      "folder": "40-experiments",
+      "template": "90-meta/templates/experiment.md"
+    },
+    {
+      "folder": "50-writing",
+      "template": "90-meta/templates/writing.md"
+    },
+    {
+      "folder": "60-projects",
+      "template": "90-meta/templates/project.md"
+    }
+  ]
+}

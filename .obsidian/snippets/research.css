@@ -1,0 +1,112 @@
+/* 研究仓库外观：仅改观感，不动结构。Minimal 主题下明暗皆适用。
+   色标 = 流程阶段；改了目录名要同步改这里的 data-path。 */
+
+body {
+  --line-width: 42rem;
+  --line-width-wide: 56rem;
+}
+
+/* ---------- 文件浏览器：目录色标 ---------- */
+.nav-folder-title .nav-folder-title-content {
+  font-weight: 550;
+}
+.nav-folder-title[data-path^="00-inbox"] .nav-folder-title-content { color: hsl(45 65% 46%); }
+.nav-folder-title[data-path^="10-papers"] .nav-folder-title-content { color: hsl(210 65% 52%); }
+.nav-folder-title[data-path^="20-concepts"] .nav-folder-title-content { color: hsl(172 55% 40%); }
+.nav-folder-title[data-path^="30-ideas"] .nav-folder-title-content { color: hsl(278 50% 58%); }
+.nav-folder-title[data-path^="40-experiments"] .nav-folder-title-content { color: hsl(4 60% 54%); }
+.nav-folder-title[data-path^="50-writing"] .nav-folder-title-content { color: hsl(330 45% 55%); }
+.nav-folder-title[data-path^="60-projects"] .nav-folder-title-content { color: hsl(142 45% 38%); }
+.nav-folder-title[data-path^="90-meta"] .nav-folder-title-content { color: var(--text-faint); }
+
+/* ---------- 标题：h2 加分隔线，节奏更清楚 ---------- */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3 {
+  letter-spacing: -0.015em;
+}
+.markdown-rendered h2 {
+  padding-bottom: 0.22em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* ---------- 标签：药丸形 ---------- */
+a.tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text-muted) 28%, transparent);
+  background: color-mix(in srgb, var(--text-muted) 9%, transparent);
+  font-size: 0.78em;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+a.tag:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* ---------- 表格：轻边框 + 行悬停 ---------- */
+.markdown-rendered table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.markdown-rendered th {
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: transparent;
+}
+.markdown-rendered td {
+  border-color: var(--background-modifier-border);
+}
+.markdown-rendered tbody tr:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ---------- frontmatter：弱化为注脚，不抢正文 ---------- */
+.metadata-container {
+  background: transparent;
+  border-left: 2px solid var(--background-modifier-border);
+  border-radius: 0;
+  padding-left: 12px;
+}
+.metadata-property-key {
+  font-size: 0.72em;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+/* ---------- 链接：点线下划线，减少视觉噪点 ---------- */
+.markdown-rendered .internal-link,
+.markdown-rendered .external-link {
+  text-decoration: none;
+  border-bottom: 1px dotted color-mix(in srgb, currentColor 55%, transparent);
+}
+
+/* ---------- callout：圆角收敛 ---------- */
+.callout {
+  border-radius: 10px;
+  border-left-width: 3px;
+}
+
+/* ---------- 引用块：论文原文引用更醒目 ---------- */
+.markdown-rendered blockquote {
+  border-left: 3px solid color-mix(in srgb, var(--text-accent) 45%, transparent);
+  padding-left: 14px;
+  color: var(--text-normal);
+  font-size: 0.96em;
+}
+
+/* ---------- 侧栏与状态栏：更安静的边框 ---------- */
+.workspace-leaf-content[data-type="backlink"] .nav-header,
+.workspace-leaf-content[data-type="outgoing-link"] .nav-header {
+  letter-spacing: 0.04em;
+  font-size: 0.78em;
+  color: var(--text-faint);
+}
+.status-bar {
+  font-size: 0.74em;
+  color: var(--text-faint);
+}

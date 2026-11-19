@@ -1,3 +1,9 @@
 {
-  "showRibbon": false
+  "showRibbon": true,
+  "theme": "obsidian",
+  "cssTheme": "Minimal",
+  "enabledCssSnippets": [
+    "research"
+  ],
+  "baseFontSize": 16
 }

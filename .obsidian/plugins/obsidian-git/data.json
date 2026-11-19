@@ -1,0 +1,12 @@
+{
+  "commitDateFormat": "YYYY-MM-DD HH:mm",
+  "autoSaveInterval": 10,
+  "autoCommitMessage": "vault autosave {{date}}",
+  "disablePush": true,
+  "disablePopups": true,
+  "showStatusBar": true,
+  "differentIntervalCommitAndPush": false,
+  "autoPushInterval": 0,
+  "autoPullInterval": 0,
+  "autoPullOnBoot": false
+}
