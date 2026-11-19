@@ -1,15 +1,15 @@
 ---
 type: concept
 status: stub
-created: {{date:YYYY-MM-DD}}
-updated: {{date:YYYY-MM-DD}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 aliases: []
 sources: []
 tags:
   - concept
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## 定义
 

@@ -1,15 +1,15 @@
 ---
 type: project
 status: active
-created: {{date:YYYY-MM-DD}}
-updated: {{date:YYYY-MM-DD}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 goal: ""
 deadline: 
 tags:
   - project
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## 目标（可度量）
 
@@ -17,20 +17,20 @@ tags:
 
 ## 论文
 
-- [[]]
+- 
 
 ## 想法
 
-- [[]]
+- 
 
 ## 实验
 
-- [[]]
+- 
 
 ## 草稿
 
-- [[]]
+- 
 
 ## 时间线
 
-- {{date:YYYY-MM-DD}} —
+- <% tp.date.now("YYYY-MM-DD") %> —

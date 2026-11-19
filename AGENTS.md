@@ -73,6 +73,23 @@ rg -l '^type: experiment' -g '*.md' | xargs rg -l '^result: refuted'   # 被推�
 python 90-meta/validate.py                   # frontmatter/字段自检
 ```
 
+## 已装插件（给人用，agent 不依赖）
+
+Obsidian 1.15 + Minimal 主题。插件与主题都在 `.obsidian/`，**agent 只读不写**；
+agent 的能力来自文件系统，插件坏掉不影响任何笔记。
+
+| 插件 | 作用 | agent 注意 |
+|---|---|---|
+| Templater | 在 Obsidian 里新建笔记时按目录自动套模板 | agent 直接写文件，须自己填 frontmatter；模板里的 `<% %>` 不会被求值 |
+| Calendar | 日记导航 | — |
+| Omnisearch | 全文 + PDF 正文搜索 | agent 用 `rg`，不用它 |
+| Obsidian Git | 每 10 分钟自动 commit（`disablePush=true`） | 历史即审计：`git log --stat` |
+| Minimal Theme Settings / Style Settings | 主题参数面板 | — |
+
+外观全在 `.obsidian/snippets/research.css`；**改目录名要同步改其中的 `data-path` 色标**。
+模板统一用 Templater 语法（`<% tp.date.now(...) %>`），只有 `daily.md` 用核心语法（`{{date}}`），
+因为日记由核心 Daily Notes 插件填充，不走 Templater。
+
 ## Bases
 
 `90-meta/bases/*.base` 是 YAML，可被 agent 直接读写；Obsidian 里打开即渲染。

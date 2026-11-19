@@ -1,8 +1,8 @@
 ---
 type: paper
 status: inbox
-created: {{date:YYYY-MM-DD}}
-updated: {{date:YYYY-MM-DD}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 title: ""
 authors: []
 year: 
@@ -19,7 +19,7 @@ tags:
   - paper
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## 一句话结论（我的判断）
 
@@ -41,6 +41,6 @@ tags:
 
 ## 关联
 
-- 项目：[[]]
-- 概念：[[]]
-- 想法：[[]]
+- 项目：
+- 概念：
+- 想法：

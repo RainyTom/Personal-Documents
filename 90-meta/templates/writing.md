@@ -1,8 +1,8 @@
 ---
 type: writing
 status: outline
-created: {{date:YYYY-MM-DD}}
-updated: {{date:YYYY-MM-DD}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 target: ""
 deadline: 
 project: ""
@@ -10,7 +10,7 @@ tags:
   - writing
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## 论点（一句话）
 

@@ -1,8 +1,8 @@
 ---
 type: idea
 status: raw
-created: {{date:YYYY-MM-DD}}
-updated: {{date:YYYY-MM-DD}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 hypothesis: ""
 next_action: ""
 evidence: []
@@ -11,7 +11,7 @@ tags:
   - idea
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## 观察（来自哪篇论文/哪次实验）
 
@@ -32,6 +32,6 @@ tags:
 
 ## 关联
 
-- 论文：[[]]
-- 概念：[[]]
-- 实验：[[]]
+- 论文：
+- 概念：
+- 实验：

@@ -1,9 +1,9 @@
 ---
 type: experiment
 status: planned
-created: {{date:YYYY-MM-DD}}
-updated: {{date:YYYY-MM-DD}}
-date: {{date:YYYY-MM-DD}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
+date: <% tp.date.now("YYYY-MM-DD") %>
 seed: 0
 config: ""
 commit: ""
@@ -14,11 +14,11 @@ tags:
   - experiment
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## 假设来源
 
-- 想法：[[]]
+- 想法：
 
 ## 配置（可复现的最小集）
 
@@ -46,4 +46,4 @@ tags:
 
 ## 关联
 
-- 对比实验：[[]]
+- 对比实验：

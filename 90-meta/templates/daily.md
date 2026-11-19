@@ -1,14 +1,14 @@
 ---
 type: daily
 status: open
-created: {{date:YYYY-MM-DD}}
-updated: {{date:YYYY-MM-DD}}
-date: {{date:YYYY-MM-DD}}
+created: {{date}}
+updated: {{date}}
+date: {{date}}
 tags:
   - daily
 ---
 
-# {{date:YYYY-MM-DD}}
+# {{date}}
 
 ## 今天要推进的一件事
 
@@ -20,6 +20,6 @@ tags:
 
 - 
 
-## 遗留给明天
+## 遗留
 
 -
