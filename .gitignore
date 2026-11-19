@@ -7,6 +7,8 @@
 # 二进制与大文件（可用 arxiv id / url 重新获取）
 attachments/*
 !attachments/.gitkeep
+# 示意图源文件是纯文本，进版本库；导出的 png 仍忽略
+!attachments/*.excalidraw.md
 
 # OS
 .DS_Store

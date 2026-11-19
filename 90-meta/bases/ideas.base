@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'file.inFolder("30-ideas")'
+    - file.inFolder("30-ideas")
 properties:
   file.name:
     displayName: Idea
@@ -19,8 +19,8 @@ views:
     name: 进行中
     filters:
       or:
-        - 'status == "raw"'
-        - 'status == "testing"'
+        - status == "raw"
+        - status == "testing"
     order:
       - file.name
       - status
@@ -42,7 +42,7 @@ views:
   - type: table
     name: 按项目
     groupBy:
-      property: note.project
+      property: project
       direction: ASC
     order:
       - file.name

@@ -84,6 +84,7 @@ agent 的能力来自文件系统，插件坏掉不影响任何笔记。
 | Calendar | 日记导航 | — |
 | Omnisearch | 全文 + PDF 正文搜索 | agent 用 `rg`，不用它 |
 | Obsidian Git | 每 10 分钟自动 commit（`disablePush=true`） | 历史即审计：`git log --stat` |
+| Excalidraw | 方法/架构示意图，存 `attachments/fig-*.excalidraw.md` | 图只画结构；解释文字写在笔记正文，不在图上堆字 |
 | Minimal Theme Settings / Style Settings | 主题参数面板 | — |
 
 外观全在 `.obsidian/snippets/research.css`；**改目录名要同步改其中的 `data-path` 色标**。

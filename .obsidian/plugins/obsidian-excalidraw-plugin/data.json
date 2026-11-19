@@ -1,0 +1,9 @@
+{
+  "folder": "attachments",
+  "cropFolder": "attachments/crops",
+  "annotateFolder": "attachments/annotated",
+  "drawingFilenamePrefix": "fig-",
+  "drawingFilenameDateTime": "YYYYMMDD-HHmm",
+  "compress": true,
+  "loadChineseFonts": true
+}

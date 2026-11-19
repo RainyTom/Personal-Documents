@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'file.inFolder("60-projects")'
+    - file.inFolder("60-projects")
 properties:
   file.name:
     displayName: Project
@@ -15,7 +15,7 @@ views:
     name: 活跃
     filters:
       and:
-        - 'status == "active"'
+        - status == "active"
     order:
       - file.name
       - goal
@@ -26,7 +26,7 @@ views:
   - type: table
     name: 全部
     groupBy:
-      property: note.status
+      property: status
       direction: ASC
     order:
       - file.name

@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'file.inFolder("40-experiments")'
+    - file.inFolder("40-experiments")
 properties:
   file.name:
     displayName: Experiment
@@ -27,13 +27,17 @@ views:
       - seed
       - config
     sort:
+      - property: status
+        direction: DESC
+      - property: file.name
+        direction: DESC
       - property: date
         direction: DESC
   - type: table
     name: 被推翻
     filters:
       and:
-        - 'result == "refuted"'
+        - result == "refuted"
     order:
       - file.name
       - date
@@ -44,7 +48,7 @@ views:
   - type: table
     name: 按项目
     groupBy:
-      property: note.project
+      property: project
       direction: ASC
     order:
       - file.name
