@@ -1,0 +1,34 @@
+filters:
+  and:
+    - 'file.inFolder("60-projects")'
+properties:
+  file.name:
+    displayName: Project
+  note.status:
+    displayName: Status
+  note.goal:
+    displayName: Goal
+  note.deadline:
+    displayName: Deadline
+views:
+  - type: table
+    name: 活跃
+    filters:
+      and:
+        - 'status == "active"'
+    order:
+      - file.name
+      - goal
+      - deadline
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: 全部
+    groupBy:
+      property: note.status
+      direction: ASC
+    order:
+      - file.name
+      - goal
+      - deadline

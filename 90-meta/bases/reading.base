@@ -1,0 +1,57 @@
+filters:
+  and:
+    - 'file.inFolder("10-papers")'
+properties:
+  file.name:
+    displayName: Paper
+  note.title:
+    displayName: Title
+  note.year:
+    displayName: Year
+  note.venue:
+    displayName: Venue
+  note.status:
+    displayName: Status
+  note.rating:
+    displayName: Rating
+  note.key_claim:
+    displayName: Key claim
+views:
+  - type: table
+    name: 待读
+    filters:
+      or:
+        - 'status == "inbox"'
+        - 'status == "skimmed"'
+    order:
+      - file.name
+      - year
+      - venue
+      - key_claim
+    sort:
+      - property: year
+        direction: DESC
+  - type: table
+    name: 已读
+    filters:
+      or:
+        - 'status == "read"'
+        - 'status == "processed"'
+    order:
+      - file.name
+      - year
+      - rating
+      - key_claim
+    sort:
+      - property: rating
+        direction: DESC
+  - type: table
+    name: 按项目
+    groupBy:
+      property: note.project
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - year
+      - rating

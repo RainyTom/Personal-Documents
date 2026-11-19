@@ -1,0 +1,5 @@
+{
+  "folder": "00-inbox/daily",
+  "format": "YYYY-MM-DD",
+  "template": "90-meta/templates/daily"
+}

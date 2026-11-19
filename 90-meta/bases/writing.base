@@ -1,0 +1,36 @@
+filters:
+  and:
+    - 'file.inFolder("50-writing")'
+properties:
+  file.name:
+    displayName: Draft
+  note.status:
+    displayName: Status
+  note.project:
+    displayName: Project
+  note.target:
+    displayName: Target
+  note.deadline:
+    displayName: Deadline
+views:
+  - type: table
+    name: 未完成
+    filters:
+      and:
+        - 'status != "final"'
+    order:
+      - file.name
+      - status
+      - target
+      - deadline
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: 全部
+    order:
+      - file.name
+      - status
+      - project
+      - target
+      - deadline
