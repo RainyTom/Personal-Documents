@@ -95,7 +95,10 @@ def main() -> int:
         keys = frontmatter_keys(text)
 
         if keys is None:
-            errors.append(f"{rel}: missing frontmatter")
+            if top == "00-inbox":
+                warnings.append(f"{rel}: unfiled capture (no frontmatter)")
+            else:
+                errors.append(f"{rel}: missing frontmatter")
             continue
 
         missing = [k for k in BASE_FIELDS if k not in keys]
