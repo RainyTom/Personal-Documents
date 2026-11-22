@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'file.inFolder("50-writing")'
+    - file.inFolder("50-writing")
 properties:
   file.name:
     displayName: Draft
@@ -17,7 +17,7 @@ views:
     name: 未完成
     filters:
       and:
-        - 'status != "final"'
+        - status != "final"
     order:
       - file.name
       - status

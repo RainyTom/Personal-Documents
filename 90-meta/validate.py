@@ -79,6 +79,7 @@ def main() -> int:
     notes = sorted(p for p in ROOT.rglob("*.md") if ".obsidian" not in p.parts)
     names = {p.stem for p in notes}
     names |= {p.stem for p in ROOT.rglob("*.base")}
+    names |= {p.stem for p in (ROOT / "attachments").rglob("*") if p.is_file()}
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -118,8 +119,8 @@ def main() -> int:
 
         for target in LINK_RE.findall(text):
             t = target.strip()
-            if t.endswith((".md", ".base")):
-                t = t.rsplit(".", 1)[0]
+            if t.endswith((".md", ".base", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".pdf", ".excalidraw.md")):
+                t = t[:-3] if t.endswith(".md") else t.rsplit(".", 1)[0]
             if t not in names:
                 warnings.append(f"{rel}: unresolved [[{target.strip()}]]")
 

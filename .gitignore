@@ -4,6 +4,9 @@
 .obsidian/cache
 .trash/
 
+# 插件打包产物（第三方代码，7M+；manifest 与 data.json 仍跟踪，Obsidian 重装即恢复）
+.obsidian/plugins/*/main.js
+
 # 二进制与大文件（可用 arxiv id / url 重新获取）
 attachments/*
 !attachments/.gitkeep

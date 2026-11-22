@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'file.inFolder("10-papers")'
+    - file.inFolder("10-papers")
 properties:
   file.name:
     displayName: Paper
@@ -21,8 +21,8 @@ views:
     name: 待读
     filters:
       or:
-        - 'status == "inbox"'
-        - 'status == "skimmed"'
+        - status == "inbox"
+        - status == "skimmed"
     order:
       - file.name
       - year
@@ -35,8 +35,8 @@ views:
     name: 已读
     filters:
       or:
-        - 'status == "read"'
-        - 'status == "processed"'
+        - status == "read"
+        - status == "processed"
     order:
       - file.name
       - year
@@ -48,7 +48,7 @@ views:
   - type: table
     name: 按项目
     groupBy:
-      property: note.project
+      property: project
       direction: ASC
     order:
       - file.name

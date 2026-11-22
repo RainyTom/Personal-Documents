@@ -13,7 +13,8 @@ agent 从这里开始；契约见 `AGENTS.md`，字段见 `90-meta/schema.md`。
 
 ## 活跃项目
 
-在 `60-projects/` 建项目页后，在这里列出该项目的双链（`status: active`）。
+- [[vector-index-frontier]] — 向量索引前沿（6 轴地图 + 阅读清单 + 词表）
+- [[rbac-vector-search]] — RBAC 下的向量检索（策略/分区/撤销/泄漏 + 4 个可证伪问题）
 
 ## 生产线
 

@@ -1,9 +1,10 @@
 {
   "showRibbon": true,
-  "theme": "obsidian",
+  "theme": "moonstone",
   "cssTheme": "AnuPpuccin",
   "enabledCssSnippets": [
     "research"
   ],
-  "baseFontSize": 16
+  "baseFontSize": 16,
+  "baseFontSizeAction": true
 }
