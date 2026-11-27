@@ -55,3 +55,6 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-27 | sync | Agent-Vector-Database: doc/directory-scope-dag-ann.md（§4.1 拷贝成本，a5fe5b5）
 - 2026-11-27 | note | 20-concepts/filtered-vector-search.md（增 range-filtered ANN 四条路线）
 - 2026-11-27 | sync | Agent-Vector-Database: doc/directory-scope-dag-ann.md（§8 range search 谱系，5b5fe20）
+- 2026-11-27 | note | 20-concepts/access-controlled-vector-search.md（增「角色层级与资源层级：两个 DAG」+ 区间化率）
+- 2026-11-27 | note | 60-projects/rbac-vector-search.md（关联 RBAC/属性过滤/邻居选择调研）
+- 2026-11-27 | sync | Agent-Vector-Database: doc/rbac-attribute-and-neighbor-selection.md（8ca0cb0）
