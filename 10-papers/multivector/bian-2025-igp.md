@@ -10,7 +10,7 @@ venue: SIGIR '25 (Padua)
 arxiv: ""
 doi: "10.1145/3726302.3730004"
 url: https://doi.org/10.1145/3726302.3730004
-pdf: attachments/bian-2025-igp.pdf
+pdf: 11-papers-pdf/multivector/bian-2025-igp.pdf
 code: https://github.com/DBGroup-SUSTech/multi-vector-retrieval
 rating: 4
 key_claim: "在 MS MARCO 与 LoTTE-pooled 上，只生成 100–1,000 个候选（PLAID 需 20K–36K）即可达到同等 NDCG/Recall@100，查询延迟降到 PLAID 的 1/2、FLOQ 降到 1/5–1/24"

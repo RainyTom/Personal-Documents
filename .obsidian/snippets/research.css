@@ -359,6 +359,7 @@ a.tag[href^="#venue/"] { --tag-h: 262; }
 }
 .nav-folder-title[data-path^="00-inbox"] .nav-folder-title-content { color: hsl(45 65% 46%); }
 .nav-folder-title[data-path^="10-papers"] .nav-folder-title-content { color: hsl(210 65% 52%); }
+.nav-folder-title[data-path^="11-papers-pdf"] .nav-folder-title-content { color: hsl(210 50% 45%); }
 .nav-folder-title[data-path^="20-concepts"] .nav-folder-title-content { color: hsl(172 55% 40%); }
 .nav-folder-title[data-path^="30-ideas"] .nav-folder-title-content { color: hsl(278 50% 58%); }
 .nav-folder-title[data-path^="40-experiments"] .nav-folder-title-content { color: hsl(4 60% 54%); }

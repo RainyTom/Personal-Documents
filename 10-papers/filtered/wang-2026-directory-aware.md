@@ -10,7 +10,7 @@ venue: arXiv preprint (cs.DB)
 arxiv: "2606.16903"
 doi: ""
 url: https://arxiv.org/abs/2606.16903
-pdf: attachments/wang-2026-directory-aware.pdf
+pdf: 11-papers-pdf/filtered/wang-2026-directory-aware.pdf
 code: https://github.com/KurtPatrickHere/dir-vector-dataset
 rating: 3
 key_claim: "在 Viking 引擎上，把目录拓扑存成 Trie（节点持有 inclusive id 集合）可将 WIKI-Dir 的递归目录解析从 365 ms 均值降到 273 µs，并把 MOVE/MERGE 从 O(m_u) 路径键重写降为子树重挂"

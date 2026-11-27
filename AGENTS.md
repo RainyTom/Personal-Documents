@@ -10,13 +10,14 @@ agent 直接读写，不经过 MCP、不依赖社区插件；Obsidian 只负责�
 |---|---|---|
 | `00-inbox/` | 未分类捕获；`00-inbox/daily/` 日记 | 随时清空 |
 | `10-papers/` | 一篇论文一条笔记；按论文聚焦的问题放子文件夹（见下） | 事实层，只增改不改写出处 |
+| `11-papers-pdf/` | 论文 PDF 与中文译本 `<slug>-cn.pdf`；问题域子文件夹与 `10-papers/` 一一对应 | 二进制，不进 git |
 | `20-concepts/` | 可复用概念/方法/指标，原子笔记 | 持续演进 |
 | `30-ideas/` | 一条可伪证的想法 | 可被推翻 |
 | `40-experiments/` | 一次实验一条记录 | 追加，不美化 |
 | `50-writing/` | 论文草稿、审稿回复 | 草稿态 |
 | `60-projects/` | 一个论文/基准一个项目 MOC | 枢纽 |
 | `90-meta/` | 模板、schema、Bases 查询 | 人工维护，agent 只读 |
-| `attachments/` | PDF、图片 | 二进制，不进 git |
+| `attachments/` | 论文配图等非 PDF 二进制 | 二进制，不进 git |
 | `.obsidian/` | 应用配置 | **永不修改** |
 
 `90-meta/templates/` 与 `attachments/` 不在搜索与图谱里（已配 `userIgnoreFilters`）。

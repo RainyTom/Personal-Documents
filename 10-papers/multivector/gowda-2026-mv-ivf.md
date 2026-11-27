@@ -10,7 +10,7 @@ venue: "arXiv preprint (cs.IR)"
 arxiv: "2611.09040"
 doi: ""
 url: https://arxiv.org/abs/2611.09040
-pdf: attachments/gowda-2026-mv-ivf.pdf
+pdf: 11-papers-pdf/multivector/gowda-2026-mv-ivf.pdf
 code: ""
 rating: 4
 key_claim: "用 Chamfer (k,s)-median 聚类直接建原生 IVF 树（内部节点存点云质心），@90% Recall-10@10 单查询延迟几何平均比 MUVERA 快 1.33×、批量 QPS 高 2.19×（最大值分别为 4.76× / 8.40×）；相对 SVH 为 1.55× / 4.01×"

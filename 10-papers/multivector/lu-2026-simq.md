@@ -10,7 +10,7 @@ venue: arXiv preprint (cs.IR)
 arxiv: "2611.22079"
 doi: ""
 url: https://arxiv.org/abs/2611.22079
-pdf: attachments/lu-2026-simq.pdf
+pdf: 11-papers-pdf/multivector/lu-2026-simq.pdf
 code: ""
 rating: 3
 key_claim: "在 5 个 ColBERTv2 数据集上，用 α=0.1 采样的上千万级质心 + 单个 HNSW 质心图做逐 token 检索，可在不物化 K×m 交互矩阵、不用 GPU k-means 的前提下，于 QPS–Recall@100@100 曲线上达到与 PLAID/MUVERA/IGP/GEM 相当的折中，且构造时间优于 CPU 上的 PLAID k-means"

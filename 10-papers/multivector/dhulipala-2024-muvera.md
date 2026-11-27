@@ -10,7 +10,7 @@ venue: "NeurIPS 2024 (Advances in NeurIPS 37)"
 arxiv: "2405.19504"
 doi: ""
 url: https://arxiv.org/abs/2405.19504
-pdf: attachments/dhulipala-2024-muvera.pdf
+pdf: 11-papers-pdf/multivector/dhulipala-2024-muvera.pdf
 code: ""
 rating: 5
 key_claim: "把多向量集合确定性地压成单个 d_FDE 维向量（SimHash 分块 + 块内质心 + 随机投影 + R 次重复），使内积以 ε 逼近 Chamfer 相似度；在 MS MARCO 上 4096 维 FDE 只需 1.75–3.75× 更少候选即可匹配单向量启发式，端到端比 PLAID 平均 recall +10%、延迟 −90%"

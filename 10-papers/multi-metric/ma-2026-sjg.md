@@ -10,7 +10,7 @@ venue: arXiv preprint (cs.DB)
 arxiv: "2611.29399"
 doi: ""
 url: https://arxiv.org/abs/2611.29399
-pdf: attachments/ma-2026-sjg.pdf
+pdf: 11-papers-pdf/multi-metric/ma-2026-sjg.pdf
 code: https://github.com/Ma-raca/SJG-code
 rating: 4
 key_claim: "对每个节点的跨分量候选并集取逐分量 Skyline（非支配集），可在任意非负权重下保持该候选集的最小加权距离；单层免同步图在 42 个数据集×权重设置中有 36 个在 Recall@10=0.90 时快于最强分量图融合基线（中位 2.05×），构造比 HJG 快 3.0–201×（单线程对单线程）"

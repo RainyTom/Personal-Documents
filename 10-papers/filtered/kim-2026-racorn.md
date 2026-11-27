@@ -10,7 +10,7 @@ venue: arXiv preprint (cs.DB)
 arxiv: "2607.00768"
 doi: ""
 url: https://arxiv.org/abs/2607.00768
-pdf: attachments/kim-2026-racorn.pdf
+pdf: 11-papers-pdf/filtered/kim-2026-racorn.pdf
 code: https://github.com/naver/racorn
 rating: 4
 key_claim: "在 8 个 1M–100M 的无元数据 HNSW 索引上、选择性 ≤3% 的任意谓词下，RACORN-1（b=2）达到 recall@100=0.9 的延迟比 HNSW 低 1.3–8.4×，且在与 HNSW 相同的 deadline 下 recall 至少高 0.18"

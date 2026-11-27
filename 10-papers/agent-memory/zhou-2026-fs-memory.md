@@ -10,7 +10,7 @@ venue: arXiv preprint (cs.CL)
 arxiv: "2607.26637"
 doi: ""
 url: https://arxiv.org/abs/2607.26637
-pdf: attachments/zhou-2026-fs-memory.pdf
+pdf: 11-papers-pdf/agent-memory/zhou-2026-fs-memory.pdf
 code: ""
 rating: 4
 key_claim: "在所测 agent 中，组织化文件系统记忆只买到检索经济性（大材料下相对 verbatim dump 约 2.4×，PersonaMem 128k 3.9¢→1.6¢/query），没有一个 agent 把组织本身转化为更高的答案正确率；且更便宜的基线是 chunk RAG（1.1–1.4¢/query）"

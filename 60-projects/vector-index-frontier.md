@@ -68,7 +68,7 @@ flowchart TB
 | 论文配图 | `attachments/fig-<论文slug>-<fig编号>.png` | `fig-kim-2026-racorn-1.png` |
 | 概念 | `20-concepts/<slug>` | `filtered-vector-search` |
 | 实验 | `40-experiments/exp-<YYYYMMDD>-<slug>` | — |
-| PDF | `attachments/<论文slug>.pdf` | `kim-2026-racorn.pdf` |
+| PDF | `11-papers-pdf/<问题域>/<论文slug>.pdf` | `11-papers-pdf/filtered/kim-2026-racorn.pdf` |
 
 > 关键词取方法名（首选）或问题名（次选），全小写；不复用已存在的 slug，先 `rg -l "<slug>"` 查重。
 
