@@ -12,6 +12,9 @@ attachments/*
 !attachments/.gitkeep
 # 示意图源文件是纯文本，进版本库；导出的 png 仍忽略
 !attachments/*.excalidraw.md
+11-papers-pdf/**
+!11-papers-pdf/**/
+!11-papers-pdf/.gitkeep
 
 # OS
 .DS_Store
