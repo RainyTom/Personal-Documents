@@ -9,7 +9,7 @@ agent 直接读写，不经过 MCP、不依赖社区插件；Obsidian 只负责�
 | 目录 | 放什么 | 可变性 |
 |---|---|---|
 | `00-inbox/` | 未分类捕获；`00-inbox/daily/` 日记 | 随时清空 |
-| `10-papers/` | 一篇论文一条笔记 | 事实层，只增改不改写出处 |
+| `10-papers/` | 一篇论文一条笔记；按论文聚焦的问题放子文件夹（见下） | 事实层，只增改不改写出处 |
 | `20-concepts/` | 可复用概念/方法/指标，原子笔记 | 持续演进 |
 | `30-ideas/` | 一条可伪证的想法 | 可被推翻 |
 | `40-experiments/` | 一次实验一条记录 | 追加，不美化 |
@@ -24,7 +24,11 @@ agent 直接读写，不经过 MCP、不依赖社区插件；Obsidian 只负责�
 ## 命名（全库唯一；wikilink 按 basename 解析）
 
 - 只用小写 ASCII + 连字符，不含空格、大写、中文；中文写在正文与 frontmatter。
-- 论文 `<一作姓>-<年>-<关键词>`：`malkov-2018-hnsw`
+- 论文 `<一作姓>-<年>-<关键词>`：`malkov-2018-hnsw`，放在 `10-papers/<问题域>/` 下
+  - 问题域（与 `60-projects` 词表的 `ann/*` 轴一一对应，小写 ASCII）：`multivector` `filtered` `multi-metric` `agent-memory`；预留 `index` `quant` `disk` `dynamic` `access-control`
+  - 一篇论文只落**一个**问题域（按主要贡献）；次轴只打 tag，不复制文件
+  - 新开问题域 = 改三处：本节、`60-projects/vector-index-frontier.md` 命名表、Templater 的 `folder_templates`
+  - wikilink 仍写 `[[slug]]`（不带路径），移动子文件夹不破坏链接
 - 概念 `<slug>`：`product-quantization`；想法 `idea-<slug>`；实验 `exp-<YYYYMMDD>-<slug>`；草稿 `draft-<slug>`
 - 新建前先搜：`rg -il "<主题词>" 10-papers 20-concepts 30-ideas`，命中则更新既有笔记。
 

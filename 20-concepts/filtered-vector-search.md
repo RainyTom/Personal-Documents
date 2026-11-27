@@ -2,7 +2,7 @@
 type: concept
 status: solid
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-11-27
 aliases: [filtered ANN, filtered vector search, filtered HNSW, 谓词过滤向量检索]
 sources: ["[[kim-2026-racorn]]"]
 tags: [concept, filtered-ann, ann]
@@ -25,6 +25,22 @@ tags: [concept, filtered-ann, ann]
 第二轴：**谓词是否进入索引结构**。
 - *predicate-aware*（SeRF / iRangeGraph / DIGRA / Filtered-DiskANN / UNG / VecFlow）：把范围或标签烧进图/倒排。快，但只支持可排序/可枚举的属性，且元数据变了就要重建或删插。
 - *predicate-agnostic*：一个不含元数据的图，查询时评估任意谓词。支持 allowlist、子串/正则、否定、运行时派生值，元数据变更零代价——代价是低选择性下的遍历成本。
+
+### range-filtered ANN 的四条路线
+
+| 路线 | 代表 | 谓词 | 关键代价 |
+|---|---|---|---|
+| 段分解 | SeRF / iRangeGraph / UNIFY / ESG / WoW / Dynamic Segment Graph | 单属性全序范围 | $O(\log n)$ 段/层复制；查询合并 |
+| 单张 range-aware 图 | RNSG / DIGRA | 单属性范围 | 单图；构建/更新难 |
+| 属性划分 + 局部图 | KHI / RaG-Tree / Grant | 多属性范围 | 划分树 + 每节点图；合取 |
+| 图谓词 / 通用 | DLH / EMA / Filtered-DiskANN / ACORN | 图距离/混合/任意 | 低选择性尾部；更新模型不同 |
+
+- 它们都建立在**属性全序**上；目录 scope 是偏序。DFS 线性化能套段图，但会把命名空间层级压成 $O(\log n)$ 段，付层复制成本（见 [[directory-scope-filtering]] 与仓库 doc §4.1）。
+- 可迁移的是「任意 scope = 若干 canonical 节点的并」与「单图/子图」（SIG/HSIG、RRNG）；不可迁移的是全序假设与数值段树。
+- 动态工作（DIGRA / Dynamic Segment Graph / WoW / EMA）更新的是向量/属性，不是别名边；relink 改的是整棵子树的 reachability，更新界不能直接搬。
+- 最近的图谓词基线是 DLH（距离 ≤d），但目录 scope 是无界 reachability；标签要从距离感知改成区间/可达性。
+
+详细矩阵与出处见仓库 `Agent-Vector-Database/doc/directory-scope-dag-ann.md` §8。
 
 ## 失效机制（可迁移的判据）
 

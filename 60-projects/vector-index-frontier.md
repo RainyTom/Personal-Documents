@@ -64,7 +64,7 @@ flowchart TB
 
 | 对象 | 规则 | 例子 |
 |---|---|---|
-| 论文笔记 | `10-papers/<一作姓>-<年>-<关键词>` | `kim-2026-racorn` |
+| 论文笔记 | `10-papers/<问题域>/<一作姓>-<年>-<关键词>` | `filtered/kim-2026-racorn` |
 | 论文配图 | `attachments/fig-<论文slug>-<fig编号>.png` | `fig-kim-2026-racorn-1.png` |
 | 概念 | `20-concepts/<slug>` | `filtered-vector-search` |
 | 实验 | `40-experiments/exp-<YYYYMMDD>-<slug>` | — |
@@ -82,6 +82,7 @@ flowchart TB
 | [[dhulipala-2024-muvera]] | multivector / quant | NeurIPS'24 | 唯一有归约式理论的多向量方案；理论渐近、v2 还修坏了界 | read |
 | [[bian-2025-igp]] | index / multivector | SIGIR'25 | 候选生成补丁，非新索引；瓶颈已迁访存 | read |
 | [[lu-2026-simq]] | index / multivector | arXiv'26 | 质心数放大 100× 换掉交互矩阵；理论比较对象不是 MUVERA | read |
+| [[ma-2026-sjg]] | index / 多度量 | arXiv'26 | 逐分量 Skyline 选边（权重无关）+ 单层免同步；只保候选集内最小距离，单分量主导权重时输 2.2× | read |
 | [[kim-2026-racorn]] | filtered | arXiv'26 | 桥机制修 ACORN 的结构性枯竭；DSM 无数字 | read |
 | [[wang-2026-directory-aware]] | filtered / dynamic | arXiv'26 | 目录语义做成算子；只优化元数据层，制品为空壳 | read |
 | [[zhou-2026-fs-memory]] | use/agent-memory | arXiv'26 | 评估论文：组织只买到检索经济性 | read |
@@ -100,4 +101,6 @@ flowchart TB
 
 - 概念：[[multi-vector-retrieval]]、[[filtered-vector-search]]、[[directory-scope-filtering]]、[[filesystem-agent-memory]]
 - 上游问题来源：RAG 检索、agent 记忆（[[zhou-2026-fs-memory]]）、企业知识库
-- 待建：`20-concepts/graph-ann`、`20-concepts/quantization-rabitq`、`20-concepts/candidate-generation`（目前这三块的内容散在论文笔记里）
+- 待建：`20-concepts/graph-ann`、`20-concepts/quantization-rabitq`、`20-concepts/candidate-generation`、`20-concepts/multi-metric-search`（前三块内容散在论文笔记里；第四个对应 [[ma-2026-sjg]] 打开的「加权多分量」问题族，词表暂无对应轴）
+- 想法：[[idea-scope-aligned-ann]]（静态层级 scope：让索引分区对齐 scope，而不是全局图 + 位图）
+- 汇报： [report-tree-dag-scope.html](../50-writing/report-tree-dag-scope.html)（14 页：树 → 区间 → 软链接 DAG → MOVE / MERGE）

@@ -152,7 +152,7 @@ tags: [paper, ann/multivector, ann/index, venue/arxiv]
 
 ### 5.2 主结果
 
-![[fig-gowda-2026-mv-ivf-fig1-07.png]]
+![[fig-gowda-2026-mv-ivf-fig1-07.png|700]]
 
 **说明：** 单核延迟 vs 三种 recall，5 个代表数据集。MV-IVF（蓝）在 scidocs / fiqa / lotte / hotpotqa 上整体压住 MUVERA（绿）与 SVH（紫），在 nq 上优势变小；`Recall-100@100` 那一行（下排）差距最大——因为「保住整个 top-100 邻域」比「找到 1-NN」更依赖原生多向量路由。右上角高延迟处 MV-Vamana 偶有更低点（图搜索在最小化点云比较次数上确实强）。
 **出处：** Fig. 1, p. 7；`attachments/fig-gowda-2026-mv-ivf-fig1-07.png`

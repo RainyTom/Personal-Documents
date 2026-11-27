@@ -8,6 +8,22 @@
       "template": "90-meta/templates/paper.md"
     },
     {
+      "folder": "10-papers/multivector",
+      "template": "90-meta/templates/paper.md"
+    },
+    {
+      "folder": "10-papers/filtered",
+      "template": "90-meta/templates/paper.md"
+    },
+    {
+      "folder": "10-papers/multi-metric",
+      "template": "90-meta/templates/paper.md"
+    },
+    {
+      "folder": "10-papers/agent-memory",
+      "template": "90-meta/templates/paper.md"
+    },
+    {
       "folder": "20-concepts",
       "template": "90-meta/templates/concept.md"
     },

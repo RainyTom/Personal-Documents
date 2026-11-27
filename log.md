@@ -37,3 +37,21 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-22 | note | attachments/fig-gowda-2026-mv-ivf-fig{1,2,4}-*.png
 - 2026-11-22 | note | 20-concepts/multi-vector-retrieval.md（增「与现成 HNSW 的四种接法」）
 - 2026-11-22 | idea | 30-ideas/idea-matching-based-mv-retrieval.md
+- 2026-11-23 | note | 20-concepts/directory-scope-filtering.md（增「多归属：DAG 继承 vs 显式多归属」）
+- 2026-11-23 | idea | 30-ideas/idea-dag-scope-contiguity.md
+- 2026-11-23 | note | 30-ideas/idea-dag-scope-contiguity.md（增「公司部门」实例化：命名空间 DAG vs ACL 两层）
+- 2026-11-23 | idea | 30-ideas/idea-scope-aligned-ann.md（静态层级：scope 对齐索引，三级执行器）
+- 2026-11-23 | write | 50-writing/report-tree-dag-scope.html（14 页 deck：查询 / 区间 / 软链接 DAG / MOVE / MERGE）
+- 2026-11-26 | ingest | attachments/ma-2026-sjg.pdf（v1）+ fig-ma-2026-sjg-fig{2,3,4,5,6}.png
+- 2026-11-26 | note | 10-papers/ma-2026-sjg.md（逐分量 Skyline 选边；图就近 1/3.1/3.5/5.2/5.3）
+- 2026-11-26 | note | 60-projects/vector-index-frontier.md（阅读清单 +1；待建 multi-metric-search）
+- 2026-11-27 | ui | .obsidian/snippets/research.css 重写（111→500 行：字体/标题层级/表格密度/轴标签配色/引用/图片/frontmatter 卡片/侧栏引导/打印；亮暗双主题截图验证）
+- 2026-11-27 | move | 10-papers/ 按问题域分 4 个子文件夹（multivector×4、filtered×2、multi-metric×1、agent-memory×1；wikilink 不变，git 记为 rename）
+- 2026-11-27 | note | AGENTS.md + 60-projects/vector-index-frontier.md：论文路径改为 `10-papers/<问题域>/<slug>`，含问题域清单与「一篇只落一个域」规则
+- 2026-11-27 | ui | Templater folder_templates +4 子文件夹（需重载 Obsidian 生效）
+- 2026-11-27 | note | 20-concepts/directory-scope-filtering.md（增「链接：物理树 vs 路径 DAG」：别名边/对象去重/递减可达性/覆盖层方案）
+- 2026-11-27 | sync | Agent-Vector-Database: doc/directory-scope-dag-ann.md（4e95422）
+- 2026-11-27 | note | 20-concepts/directory-scope-filtering.md（增 range graph 层复制 vs DAG 展开：k·log n vs t_hot）
+- 2026-11-27 | sync | Agent-Vector-Database: doc/directory-scope-dag-ann.md（§4.1 拷贝成本，a5fe5b5）
+- 2026-11-27 | note | 20-concepts/filtered-vector-search.md（增 range-filtered ANN 四条路线）
+- 2026-11-27 | sync | Agent-Vector-Database: doc/directory-scope-dag-ann.md（§8 range search 谱系，5b5fe20）

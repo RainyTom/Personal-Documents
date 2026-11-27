@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-23
 goal: "把 RBAC 下的向量检索做成可判定的设计问题：角色授权集合的结构（区间性/重叠度/撤销频率）如何决定索引分层（post-filter / 分区复制 / 谓词无关遍历），并给出可复现的评测口径"
 deadline: 2027-03-31
 tags:
@@ -102,4 +102,5 @@ flowchart LR
 
 - 概念：[[access-controlled-vector-search]]、[[filtered-vector-search]]、[[directory-scope-filtering]]
 - 相邻问题：目录语义（[[wang-2026-directory-aware]]）是 RBAC 的一个特例——**当且仅当**角色可见集合恰好是目录子树
+- 多归属 scope 的连续性代价：[[idea-dag-scope-contiguity]]（多父继承 = 1 条目标签 + m 段；显式多归属才需要复制/位图）
 - 项目：[[vector-index-frontier]]
