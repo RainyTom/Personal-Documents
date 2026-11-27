@@ -59,3 +59,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-27 | note | 60-projects/rbac-vector-search.md（关联 RBAC/属性过滤/邻居选择调研）
 - 2026-11-27 | sync | Agent-Vector-Database: doc/rbac-attribute-and-neighbor-selection.md（8ca0cb0）
 - 2026-11-27 | move | attachments/*.pdf → 11-papers-pdf/<问题域>/（8 篇；frontmatter pdf 字段与命名表同步）
+- 2026-11-27 | batch | 8 篇 PDF 中文译本 <slug>-cn.pdf（Index-Translate-2B via llama-server + pandoc/xelatex；脚本 scripts/translate_paper.py）
