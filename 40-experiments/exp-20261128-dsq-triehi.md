@@ -25,7 +25,7 @@ tags: [experiment, ann/filtered, ann/access-control]
 
 # exp-20261128-dsq-triehi
 
-一句话：在 TrieHI 论文发布的 WIKI-Dir / ARXIV-Dir 上跑完 DSQ（输入向量 + 目标目录 → 递归/非递归 top-k），对比 OpenViking 仓库实现（trie + 精确路径 posting）与 PE-ONLINE / PE-OFFLINE；**递归解析 PE-OFFLINE 一致最优，论文的非递归差集变体在多归属数据上既慢又错**。
+一句话：在 TrieHI 论文发布的 WIKI-Dir / ARXIV-Dir 上跑完 DSQ（输入向量 + 目标目录 → 递归/非递归 top-k），对比 OpenViking 仓库实现、PE-ONLINE 与 TRIEHI（两种非递归语义）；**递归解析物化聚合一致最优，论文的非递归差集在多归属数据上既慢又错**。
 
 ## 设置
 
@@ -38,9 +38,22 @@ tags: [experiment, ann/filtered, ann/access-control]
 | query 向量 | **重嵌** bge-m3（发布向量与语料不同空间，见下） | 发布向量（与语料同空间） |
 | ANN | 精确 IP/cosine 暴力（OpenViking 本仓唯一原生执行器 BruteForceIndex；论文 PG/IVF 不在快照内） | 同左 |
 
-四设计：`ov`（复刻 `dir_index.cpp` 的 trie DFS + FastUnion）、`pe-online`（§III-A，直接父 posting + 排序键前缀枚举）、`pe-offline`（§III-B，祖先物化 Inc，非递归读 Local）、`pe-offline-paper`（非递归用论文差集 `Inc(v) − ⋃Inc(child)`）。
+四设计与论文的对应（**命名修正**）：
+
+| 标签 | 实际实现 | 论文对应 |
+|---|---|---|
+| `ov` | OpenViking 代码：trie + 精确路径 posting；递归 = DFS 子树 + 叶位图并集 | **PE-ONLINE 语义**（枚举结构换成 trie），**不是 TRIEHI** |
+| `pe-online` | 直接父 path posting + 排序键前缀枚举 | §III-A PE-ONLINE |
+| `pe-offline` | 节点级 `Inc(v)` + 非递归读 `Local(v)` | **TRIEHI 的存储/递归查询**；非递归是为多归属做的修正，论文没有 |
+| `pe-offline-paper` | 同一节点级 `Inc(v)` + 论文差集 `Inc(p) − ⋃Inc(child)` | **TRIEHI 的非递归语义**（PE-OFFLINE 定义相同；两者 DSQ 查询代价相同，差别在存储布局与 MOVE） |
+
+论文真正的 PE-OFFLINE（扁平 path-key 祖先 posting）没有单独成臂：它与 TRIEHI 的 DSQ 代价相同（一次查表 + c 次子查 + 差集），区别在存储（重复路径字符串、无拓扑共享）与 MOVE（重写子树 path key vs 重挂节点）。
+
+**代码实现与论文 TRIEHI 的差异**：代码节点只有 `segment/children/parent/leaf_bitmap`，没有 `inclusive_ids`；递归查询靠 DFS + FastUnion（PE-ONLINE 同阶）；非递归是精确键查表；DSM 是应用层 URI 重写（O(子树记录数)），没有 trie MOVE/MERGE；删除只 `Unset` 不回收；ANN 只有 BruteForce（论文的 PG/IVF 不在快照）。
 
 ## 证据
+
+下表沿用实现标识：`pe-offline` = TRIEHI-Local（节点级 Inc + 非递归读 Local），`pe-offline-paper` = TRIEHI 差集；`ov` = OpenViking 代码（PE-ONLINE 语义 + trie 枚举），`pe-online` = 论文 PE-ONLINE。
 
 **WIKI-Dir（µs；search 为四设计共享）**
 
@@ -48,10 +61,10 @@ tags: [experiment, ann/filtered, ann/access-control]
 |---|---|---:|---:|---:|---:|---:|
 | derived rec | ov | 1,642,831 | 353,243 | 451,325 | 89,110 | 442.4 ms |
 | derived rec | pe-online | 1,642,831 | 491,277 | 625,875 | 89,110 | 580.4 ms |
-| derived rec | **pe-offline** | 1,642,831 | **74.8** | 152.8 | 89,110 | **89.2 ms** |
-| derived non-rec | ov / pe-online / pe-offline | 32 | 16.1 / 15.8 / 13.8 | ≤39.9 | 300 | 0.31–0.32 ms |
+| derived rec | **triehi (Local)** | 1,642,831 | **74.8** | 152.8 | 89,110 | **89.2 ms** |
+| derived non-rec | ov / pe-online / triehi(Local) | 32 | 16.1 / 15.8 / 13.8 | ≤39.9 | 300 | 0.31–0.32 ms |
 | paper-depths rec | ov | 23,519 | 5,647 | 173,267 | 2,050 | 7.70 ms |
-| paper-depths rec | **pe-offline** | 23,519 | **12.0** | 82.2 | 2,050 | **2.06 ms** |
+| paper-depths rec | **triehi (Local)** | 23,519 | **12.0** | 82.2 | 2,050 | **2.06 ms** |
 
 **ARXIV-Dir**
 
@@ -60,7 +73,7 @@ tags: [experiment, ann/filtered, ann/access-control]
 | cat rec     | ov                          |       615,955 |                1,231.5 |            3,177 |  58,290 |     59.52 ms |
 | cat rec     | pe-online                   |       615,955 |                1,172.6 |            2,970 |  58,290 |     59.47 ms |
 | cat rec     | **pe-offline**              |       615,955 |              **131.5** |            261.4 |  58,290 | **58.42 ms** |
-| cat non-rec | ov / pe-online / pe-offline |        59,911 |     47.2 / 47.2 / 46.8 |             ≤192 |  14,070 |     14.12 ms |
+| cat non-rec | ov / pe-online / triehi(Local) |        59,911 |     47.2 / 47.2 / 46.8 |             ≤192 |  14,070 |     14.12 ms |
 | cat non-rec | pe-offline-paper            | **37,022（错）** |                    194 |            2,446 |  14,070 |     14.26 ms |
 | time rec    | ov / pe-online / pe-offline |        79,852 | 34.7 / 35.6 / **12.3** | 115 / 105 / 33.7 |  21,220 |      21.2 ms |
 
@@ -70,11 +83,11 @@ tags: [experiment, ann/filtered, ann/access-control]
 
 **正确性**：四设计递归候选集逐一相等（`set_equal=True`）；ARXIV 发布 GT 全部落在递归 scope 内（cat 1000/1000、time 501/501）。
 
-**关键发现**：`pe-offline-paper` 的非递归差集在**多归属**下丢候选——76 条 ARXIV 查询受损（候选 59,911 → 37,022 均值，最坏归零）。原因：条目同时绑定 v 与 v 的后代时，`Inc(v) − ⋃Inc(child)` 会把它从 v 的直接绑定中减掉。正确实现必须保留 Local(v) posting（`pe-offline`）。
+**关键发现**：TRIEHI 的非递归差集（`pe-offline-paper`；图例 TRIEHI paper diff-set）在**多归属**下丢候选——76 条 ARXIV 查询受损（候选 59,911 → 37,022 均值，最坏归零）。原因：条目同时绑定 v 与 v 的后代时，`Inc(v) − ⋃Inc(child)` 会把它从 v 的直接绑定中减掉。正确实现必须保留 Local(v) posting（`pe-offline`）。
 
 ## 判定
 
-- **递归**：PE-OFFLINE 解析比 OV/PE-ONLINE 快 4,700× / 6,600×（WIKI 深层锚）、9.4× / 8.9×（ARXIV cat），与论文方向一致。
+- **递归**：物化聚合（TRIEHI；PE-OFFLINE 查询代价同）比 OV/PE-ONLINE 快 4,700× / 6,600×（WIKI 深层锚）、9.4× / 8.9×（ARXIV cat），与论文方向一致。
 - **非递归**：三设计同阶（µs 级）；论文差集变体更慢（0.194 vs 0.047 ms）且候选错误。
 - **端到端**：候选集大时 ANN 主导（ARXIV cat 检索 58 ms，解析 <2%），与论文「解析只占端到端 0.1–1%」一致；候选集小时解析重新成为差异（WIKI paper-depths：7.7 ms → 2.06 ms）。
 - **边界**：本实验是 Python 实现 + 精确暴力 ANN，绝对值不可对标论文 C++ 的 Table IV；PG/IVF 执行器不在代码快照内。
