@@ -14,5 +14,8 @@
     "attachments/",
     ".trash/"
   ],
-  "promptDelete": false
+  "promptDelete": false,
+  "showLineNumber": true,
+  "spellcheck": false,
+  "vimMode": false
 }

@@ -50,6 +50,24 @@ MOVE 的正确祖先更新协议：设 `A⁻`/`A⁺` 为去掉公共祖先后「
 - TrieHI：目录身份稳定、MOVE 只改祖先聚合，但存储最大（该文实测 WIKI +5.1%），且解析比 PE-OFFLINE 慢 14%。
 - 所以「前缀树 + DFS 编号 = 显然更优」只在 workload 以**读**为主时成立；写密集场景里 TrieHI 的祖先聚合仍有存在理由。
 
+### PE-OFFLINE 与 TRIEHI：集合相同，键与维护不同
+
+两者的聚合集合内容相同（都含后代条目），递归都是一次查表；差别在**用什么当键**、以及结构变更时改什么：
+
+| 维度 | PE-OFFLINE | TRIEHI |
+|---|---|---|
+| 键 | 完整路径字符串 | 节点身份（segment / children / parent） |
+| 存储 | 每 entry 物化 t 份祖先 posting + t 个完整路径串 | 每节点一个 `Inc` 位图；路径段只存一次（前缀共享） |
+| 递归 | 一次路径键查表 | O(t) 定位 + 一次 `Inc` 读 |
+| 非递归 | `SetTotal − ⋃SetChildren`（c 次子键查 + 差集） | `Inc(p) − ⋃Inc(children)`（子指针直达 + 差集） |
+| MOVE | O(m_u) 路径键重写 + O(t) 祖先集合更新 | O(t) 祖先集合更新 + 重挂，**与后代目录数无关** |
+| MERGE | O(m_u + t)，路径键冲突时合并字符串键 | O(t + r)，节点级递归合并；非冲突子树整棵重挂 |
+
+- 两者都**复制条目 id** t 次；TRIEHI 省的是路径字符串与键重写，不是位图大小。
+- 三设计（含 PE-ONLINE）的 Entry-ID 集合在论文实现里**都是 Roaring 位图**（§V-A：“Entry-ID sets are represented by Roaring bitmaps”）；所谓 posting list 就是位图，差别在键与聚合位置，不在集合数据结构。
+- 我们的 DSQ 实验只实现了 TRIEHI 结构（节点 `Inc` + Local）；真正的扁平 PE-OFFLINE 查询代价相同，差别会出现在构建、内存与 MOVE/MERGE，这三项本轮未测。
+
+
 ## 多归属：DAG 继承与显式多归属是两件事
 
 「一个文件属于多个目录 / 多个 agent」有两种结构，代价完全不同：
