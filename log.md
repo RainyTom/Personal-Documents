@@ -69,3 +69,6 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-28 | exp | 实验笔记 `40-experiments/exp-20261128-dsq-triehi.md`（DSQ：OV/PE-ONLINE/PE-OFFLINE/差集变体，WIKI+ARXIV，解析/端到端；含多归属差集失效与数据完整性核验）+ SVG 图 `attachments/fig-dsq-{resolve,e2e}.svg`；repo `doc/triehi-report.md` 增 §9、`doc/figures/`
 - 2026-11-28 | fix | 更正上条 WIKI 数字：821k/44.8ms 是递归+非递归混合均值；按深度拆分后，derived 递归候选 1,642,831、PE-OFFLINE e2e 89.2ms（OV 442.4ms），非递归 32 候选、0.31ms；见 exp-20261128-dsq-triehi
 - 2026-11-28 | write | 50-writing/draft-triehi-ann-inquiry.md（致 TrieHI 作者：PG/IVF 执行器实现与参数、复现入口、WIKI query 向量空间与 GT 构造三组问题）
+- 2026-11-28 | ingest | 拉取 iRangeGraph/R-NSG 论文与代码到实验仓库（code/iRangeGraph、code/R-NSG、paper/*-cn.md）；中文译本与 PDF 归档 11-papers-pdf/filtered/
+- 2026-11-28 | note | 新论文笔记 [[xu-2024-irangegraph]]、[[zou-2026-rnsg]] + 分析文档 `doc/range-search-analysis.md`（DFS 序 → range search 映射推演：递归=区间、非递归=单点、多绑定=m 段、MOVE=relabel）
+- 2026-11-28 | note | wang-2026-directory-aware 论文信息更新：ICDE 2027 接收（venue 字段）

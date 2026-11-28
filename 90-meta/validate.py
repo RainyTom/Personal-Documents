@@ -76,7 +76,7 @@ def scalar(block: str, key: str) -> str:
 
 
 def main() -> int:
-    notes = sorted(p for p in ROOT.rglob("*.md") if ".obsidian" not in p.parts)
+    notes = sorted(p for p in ROOT.rglob("*.md") if ".obsidian" not in p.parts and "11-papers-pdf" not in p.parts)
     names = {p.stem for p in notes}
     names |= {p.stem for p in ROOT.rglob("*.base")}
     names |= {p.stem for p in (ROOT / "attachments").rglob("*") if p.is_file()}

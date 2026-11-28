@@ -6,7 +6,7 @@ updated: 2026-11-19
 title: "Directory-Aware Query and Maintenance in Vector Databases"
 authors: [Wang, Gong, Hu, Fu, Sheng, Chen, Zhu]
 year: 2026
-venue: arXiv preprint (cs.DB)
+venue: ICDE 2027 (accepted)
 arxiv: "2606.16903"
 doi: ""
 url: https://arxiv.org/abs/2606.16903
