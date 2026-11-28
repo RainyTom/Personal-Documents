@@ -1,0 +1,108 @@
+---
+type: experiment
+status: done
+created: 2026-11-28
+updated: 2026-11-28
+date: 2026-11-28
+seed: 20261127
+config: "codes/dsq-bench/run.py --dataset wiki|arxiv --modes all --vectors（WIKI query 用重嵌 bge-m3 向量；ARXIV 用发布向量 + cosine）"
+commit: "83de7f95"
+metrics:
+  wiki_rec_candidates: 1642831
+  wiki_rec_resolve_mean_us_ov: 353243.4
+  wiki_rec_resolve_mean_us_pe_online: 491277.0
+  wiki_rec_resolve_mean_us_pe_offline: 74.8
+  wiki_rec_e2e_mean_ms_pe_offline: 89.18
+  arxiv_cat_rec_candidates: 615955
+  arxiv_cat_rec_resolve_mean_us_ov: 1231.5
+  arxiv_cat_rec_resolve_mean_us_pe_offline: 131.5
+  arxiv_cat_rec_e2e_mean_ms_pe_offline: 58.42
+  pe_offline_paper_lost_candidate_queries: 76
+result: supported
+project: vector-index-frontier
+tags: [experiment, ann/filtered, ann/access-control]
+---
+
+# exp-20261128-dsq-triehi
+
+一句话：在 TrieHI 论文发布的 WIKI-Dir / ARXIV-Dir 上跑完 DSQ（输入向量 + 目标目录 → 递归/非递归 top-k），对比 OpenViking 仓库实现（trie + 精确路径 posting）与 PE-ONLINE / PE-OFFLINE；**递归解析 PE-OFFLINE 一致最优，论文的非递归差集变体在多归属数据上既慢又错**。
+
+## 设置
+
+| 项 | WIKI-Dir | ARXIV-Dir |
+|---|---|---|
+| 条目 / 目录 | 1,941,679 / 363,467 | 2,763,543 / subject 159 + temporal 397（多类别绑定 5.9M 对） |
+| query | 456（无发布目录约束） | 1000 category + 501 time（真实约束） |
+| scope | GT-LCA 派生锚点；另加论文 Fig.10 深度分布（1/2/4/9 = 83/39/72/114） | 约束路径，递归/非递归两模式 |
+| 向量 | 发布语料向量（1024d，已归一化） | 发布语料向量（1024d，未归一化 → cosine） |
+| query 向量 | **重嵌** bge-m3（发布向量与语料不同空间，见下） | 发布向量（与语料同空间） |
+| ANN | 精确 IP/cosine 暴力（OpenViking 本仓唯一原生执行器 BruteForceIndex；论文 PG/IVF 不在快照内） | 同左 |
+
+四设计：`ov`（复刻 `dir_index.cpp` 的 trie DFS + FastUnion）、`pe-online`（§III-A，直接父 posting + 排序键前缀枚举）、`pe-offline`（§III-B，祖先物化 Inc，非递归读 Local）、`pe-offline-paper`（非递归用论文差集 `Inc(v) − ⋃Inc(child)`）。
+
+## 证据
+
+**WIKI-Dir（µs；search 为四设计共享）**
+
+| 场景 | 设计 | 候选均值 | 解析 mean | 解析 p99 | 检索 mean | e2e mean |
+|---|---|---:|---:|---:|---:|---:|
+| derived rec | ov | 1,642,831 | 353,243 | 451,325 | 89,110 | 442.4 ms |
+| derived rec | pe-online | 1,642,831 | 491,277 | 625,875 | 89,110 | 580.4 ms |
+| derived rec | **pe-offline** | 1,642,831 | **74.8** | 152.8 | 89,110 | **89.2 ms** |
+| derived non-rec | ov / pe-online / pe-offline | 32 | 16.1 / 15.8 / 13.8 | ≤39.9 | 300 | 0.31–0.32 ms |
+| paper-depths rec | ov | 23,519 | 5,647 | 173,267 | 2,050 | 7.70 ms |
+| paper-depths rec | **pe-offline** | 23,519 | **12.0** | 82.2 | 2,050 | **2.06 ms** |
+
+**ARXIV-Dir**
+
+| 场景 | 设计 | 候选均值 | 解析 mean | 解析 p99 | 检索 mean | e2e mean |
+|---|---|---:|---:|---:|---:|---:|
+| cat rec | ov | 615,955 | 1,231.5 | 3,177 | 58,290 | 59.52 ms |
+| cat rec | pe-online | 615,955 | 1,172.6 | 2,970 | 58,290 | 59.47 ms |
+| cat rec | **pe-offline** | 615,955 | **131.5** | 261.4 | 58,290 | **58.42 ms** |
+| cat non-rec | ov / pe-online / pe-offline | 59,911 | 47.2 / 47.2 / 46.8 | ≤192 | 14,070 | 14.12 ms |
+| cat non-rec | pe-offline-paper | **37,022（错）** | 194 | 2,446 | 14,070 | 14.26 ms |
+| time rec | ov / pe-online / pe-offline | 79,852 | 34.7 / 35.6 / **12.3** | 115 / 105 / 33.7 | 21,220 | 21.2 ms |
+
+![[fig-dsq-resolve.svg]]
+
+![[fig-dsq-e2e.svg]]
+
+**正确性**：四设计递归候选集逐一相等（`set_equal=True`）；ARXIV 发布 GT 全部落在递归 scope 内（cat 1000/1000、time 501/501）。
+
+**关键发现**：`pe-offline-paper` 的非递归差集在**多归属**下丢候选——76 条 ARXIV 查询受损（候选 59,911 → 37,022 均值，最坏归零）。原因：条目同时绑定 v 与 v 的后代时，`Inc(v) − ⋃Inc(child)` 会把它从 v 的直接绑定中减掉。正确实现必须保留 Local(v) posting（`pe-offline`）。
+
+## 判定
+
+- **递归**：PE-OFFLINE 解析比 OV/PE-ONLINE 快 4,700× / 6,600×（WIKI 深层锚）、9.4× / 8.9×（ARXIV cat），与论文方向一致。
+- **非递归**：三设计同阶（µs 级）；论文差集变体更慢（0.194 vs 0.047 ms）且候选错误。
+- **端到端**：候选集大时 ANN 主导（ARXIV cat 检索 58 ms，解析 <2%），与论文「解析只占端到端 0.1–1%」一致；候选集小时解析重新成为差异（WIKI paper-depths：7.7 ms → 2.06 ms）。
+- **边界**：本实验是 Python 实现 + 精确暴力 ANN，绝对值不可对标论文 C++ 的 Table IV；PG/IVF 执行器不在代码快照内。
+
+## 数据完整性（前置核验）
+
+| 项 | WIKI | ARXIV |
+|---|---|---|
+| 文件/条数/维度 | 7,960,883,900B = N×4100，1024d ✓ | 11,330,526,300B = N×4100，1024d ✓ |
+| 范数 | ≈1（bge-m3 归一化） | ≈16.8（未归一化） |
+| query↔语料同空间 | **否**（到 GT 文档 cos≈随机） | 是（0.853 vs 随机 0.392） |
+| GT 是否向量 top-k | 否（中位 rank 592,926/1.94M） | 否（3/100 进 top-100，中位 rank 3,641/14,294） |
+
+处置：WIKI 仅重嵌 456 条 query（bge-m3，`cos(GT)=0.44–0.51` vs 随机 0.24–0.27）；发布 GT 仅用于 scope 包含验证，召回用自算 in-scope 暴力 GT。
+
+## 复现
+
+```bash
+cd agent-memory-system-with-vector-database/code
+python dsq_bench/run.py --dataset arxiv --modes all
+python dsq_bench/run.py --dataset wiki --modes all --vectors \
+  --query-vectors ../data/WIKI-Dir/dbpedia_dir_2m_query_vectors.bge-m3.fvecs
+```
+
+CSV：`experiments/dsq_{wiki,arxiv}_{resolve,search,e2e,summary}.csv`；代码与归档结果在 `Agent-Vector-Database/codes/dsq-bench/`（commit `83de7f95`）。
+
+## 关联
+
+- 项目：[[vector-index-frontier]]
+- 论文：[[wang-2026-directory-aware]]
+- 概念：[[directory-scope-filtering]]、[[filtered-vector-search]]、[[access-controlled-vector-search]]

@@ -103,4 +103,5 @@ flowchart TB
 - 上游问题来源：RAG 检索、agent 记忆（[[zhou-2026-fs-memory]]）、企业知识库
 - 待建：`20-concepts/graph-ann`、`20-concepts/quantization-rabitq`、`20-concepts/candidate-generation`、`20-concepts/multi-metric-search`（前三块内容散在论文笔记里；第四个对应 [[ma-2026-sjg]] 打开的「加权多分量」问题族，词表暂无对应轴）
 - 想法：[[idea-scope-aligned-ann]]（静态层级 scope：让索引分区对齐 scope，而不是全局图 + 位图）
+- 实验：[[exp-20261128-dsq-triehi]]（TrieHI 发布数据集上的 DSQ：OV 基线 vs PE-ONLINE/PE-OFFLINE，含多归属差集失效证据）
 - 汇报： [report-tree-dag-scope.html](../50-writing/report-tree-dag-scope.html)（14 页：树 → 区间 → 软链接 DAG → MOVE / MERGE）

@@ -60,3 +60,11 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-27 | sync | Agent-Vector-Database: doc/rbac-attribute-and-neighbor-selection.md（8ca0cb0）
 - 2026-11-27 | move | attachments/*.pdf → 11-papers-pdf/<问题域>/（8 篇；frontmatter pdf 字段与命名表同步）
 - 2026-11-27 | batch | 8 篇 PDF 中文译本 <slug>-cn.pdf（Index-Translate-2B via llama-server + pandoc/xelatex；脚本 scripts/translate_paper.py）
+- 2026-11-27 | exp | ARXIV-Dir 目录解析实验：ov/pe-online/pe-offline(+paper 变体) 递归/非递归，GT 覆盖 cat 1000/1000、time 501/501，候选集跨设计一致（pe-offline-paper 差集在多绑定下丢候选=论文 PE-OFFLINE 非递归在 multi-membership 下不正确的实测证据）；CSV experiments/dsq_arxiv_resolve.csv
+- 2026-11-27 | exp | WIKI-Dir 目录解析实验同上；derived(GT-LCA) 与 paper-depths(Fig.10) 两个 workload；CSV experiments/dsq_wiki_resolve.csv
+- 2026-11-27 | note | dir-vector-dataset 语料向量 Drive 配额被锁（>24h）；WIKI 用 bge-m3 重算（scripts/embed_wiki.py），ARXIV 无文本不可重算，等配额恢复（scripts/retry_drive_vectors.sh 后台重试）；发布方 query 向量与 456 条 query 文本在 bge/mxbai/e5 下 cos≈0——发布向量空间无法归因到任何标准模型，实验改用「发布 query 向量 + 自算 in-scope GT」协议
+- 2026-11-28 | audit | 向量完整性核验（verify_vectors.py）：WIKI 结构全对（1,941,679 条 / 363,467 目录 / 7,960,883,900B / 1024d / 范数≈1）但发布 query 向量与语料空间不一致（到 GT 文档 cos≈随机；300k 语料最大 cos 0.11–0.14）；ARXIV 结构全对（2,763,543 条 / 11,330,526,300B），语料与 query 均未归一化（范数≈17–19），query↔GT 文档 cos 0.853 vs 随机 0.392，但发布 GT 不是 top-100（中位 rank 3641/14294）；目录数 159/397 vs 论文 168/432（疑为含空/内部节点口径）
+- 2026-11-28 | exp | 授权范围内重嵌 WIKI 456 条 query 文本（bge-m3，仅 query）→ `data/WIKI-Dir/dbpedia_dir_2m_query_vectors.bge-m3.fvecs`；验证 cos(GT)=0.44–0.51 vs 随机 0.24–0.27，q0 in-scope top100 命中 GT 23/69；重算语料产物扫描为零（无 .regenerated/.part 残留，未删任何数据）
+- 2026-11-28 | exp | DSQ 完整实验（WIKI+ARXIV，四设计，递归/非递归，暴力 top-k）：WIKI derived(821k 候选) e2e mean = OV 221ms / PE-ONLINE 290ms / PE-OFFLINE 44.8ms；ARXIV cat-recursive(616k) e2e = 59.5 / 59.5 / 58.4ms（搜索 58ms 占主导）；cat-non-recursive 三者均 14.1ms（pe-offline-paper 因差集候选错误 37k/60k）；CSV 归档 repo codes/dsq-bench/results/（commit 83de7f95）
+- 2026-11-28 | exp | 实验笔记 `40-experiments/exp-20261128-dsq-triehi.md`（DSQ：OV/PE-ONLINE/PE-OFFLINE/差集变体，WIKI+ARXIV，解析/端到端；含多归属差集失效与数据完整性核验）+ SVG 图 `attachments/fig-dsq-{resolve,e2e}.svg`；repo `doc/triehi-report.md` 增 §9、`doc/figures/`
+- 2026-11-28 | fix | 更正上条 WIKI 数字：821k/44.8ms 是递归+非递归混合均值；按深度拆分后，derived 递归候选 1,642,831、PE-OFFLINE e2e 89.2ms（OV 442.4ms），非递归 32 候选、0.31ms；见 exp-20261128-dsq-triehi
