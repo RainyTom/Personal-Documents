@@ -67,6 +67,25 @@ MOVE 的正确祖先更新协议：设 `A⁻`/`A⁺` 为去掉公共祖先后「
 - 三设计（含 PE-ONLINE）的 Entry-ID 集合在论文实现里**都是 Roaring 位图**（§V-A：“Entry-ID sets are represented by Roaring bitmaps”）；所谓 posting list 就是位图，差别在键与聚合位置，不在集合数据结构。
 - 我们的 DSQ 实验只实现了 TRIEHI 结构（节点 `Inc` + Local）；真正的扁平 PE-OFFLINE 查询代价相同，差别会出现在构建、内存与 MOVE/MERGE，这三项本轮未测。
 
+## 抽象：两个轴 + 一个绑定假设
+
+形式化：目录图 $G=(D,E)$（树或 DAG）、条目集 $V$、绑定关系 $B\subseteq V\times D$（多归属时一个条目可绑定多个目录）、查询 $(x,p,\text{rec})$ 解析出候选集 $S\subseteq V$，再交给同一个 ANN 执行器。
+
+三种设计只是两个独立轴的取值：
+
+| 轴 | 取值 | 影响 |
+|---|---|---|
+| 聚合范围 | `Local(v)` / `Inc(v)=Local(v)∪后代` / `Inc+Local` | 递归是 $m_q$ 次 posting 并还是 1 次聚合读；写放大 |
+| 键 | 路径字符串 / 节点身份 | DSM 是否要重写子树内的键 |
+
+- **PE-ONLINE** = `Local` + 字符串键；**PE-OFFLINE** = `Inc` + 字符串键；**TRIEHI** = `Inc` + 节点键（+ 拓扑）。
+- 查询：递归 ONLINE 为 $O(m_q)$ 次查表 + 并；OFFLINE/TRIEHI 为 1 次聚合读（外加路径定位 $O(t)$）。非递归 ONLINE 1 次查表；OFFLINE/TRIEHI 为 `Inc(v) − ⋃Inc(child)`（$O(c)$，TRIEHI 省掉子键查找）。
+- 所以 **OFFLINE 与 TRIEHI 的查询代价相同**，真正的分叉在键：MOVE 是 $O(m_u)$ 路径键重写 + $O(t)$ 祖先集合，还是 $O(t)$ 祖先集合 + 一次重挂。
+
+**差集的成立条件**：`Inc(v) − ⋃Inc(child) = Local(v)` 只在**单绑定**下成立。多归属时条目可同时绑定在 $v$ 与 $v$ 的后代，差集会把它减掉；此时必须额外存 `Local`（存储 +$N$ 条，$N\ll N\cdot t$），非递归变成一次直读。论文的 OFFLINE/TRIEHI 都假设单绑定，因此都没存 Local。
+
+**位图不是分叉点**：三者的候选掩码集合相同（多归属时也由位图自动去重），ANN 代价只由 $|S|$、选择率、索引类型决定；位图只是集合的表示。
+
 
 ## 多归属：DAG 继承与显式多归属是两件事
 
