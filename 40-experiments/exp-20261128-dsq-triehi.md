@@ -49,6 +49,8 @@ tags: [experiment, ann/filtered, ann/access-control]
 
 论文真正的 PE-OFFLINE（扁平 path-key 祖先 posting）没有单独成臂：它与 TRIEHI 的 DSQ 代价相同（一次查表 + c 次子查 + 差集），区别在存储（重复路径字符串、无拓扑共享）与 MOVE（重写子树 path key vs 重挂节点）。
 
+**位图分布与保真度**：trie 节点 468,030 = 363,467 个注册过精确路径的目录 + 104,563 个纯前缀节点；前者有位图，其中 70,358 个同时是内部节点。所以“位图全在叶节点”不成立——位图挂在**有 posting 的节点**（代码里 `is_leaf_` 指“有位图”，不是 trie 叶）。仓库 benchmark 的 `resource_uri` 在路径末尾追加条目 id（`.../<path>/<id>`），posting 因此落在每条目的叶子键上（每条 1 个 id），且后端固定 `target_depth=-1` 只走递归；本实验的 `ov` 绑定在逻辑父目录键（论文 PE-ONLINE 模型），是代码语义的理想化复刻。
+
 **代码实现与论文 TRIEHI 的差异**：代码节点只有 `segment/children/parent/leaf_bitmap`，没有 `inclusive_ids`；递归查询靠 DFS + FastUnion（PE-ONLINE 同阶）；非递归是精确键查表；DSM 是应用层 URI 重写（O(子树记录数)），没有 trie MOVE/MERGE；删除只 `Unset` 不回收；ANN 只有 BruteForce（论文的 PG/IVF 不在快照）。
 
 ## 证据
