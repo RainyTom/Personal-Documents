@@ -68,3 +68,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-28 | exp | DSQ 完整实验（WIKI+ARXIV，四设计，递归/非递归，暴力 top-k）：WIKI derived(821k 候选) e2e mean = OV 221ms / PE-ONLINE 290ms / PE-OFFLINE 44.8ms；ARXIV cat-recursive(616k) e2e = 59.5 / 59.5 / 58.4ms（搜索 58ms 占主导）；cat-non-recursive 三者均 14.1ms（pe-offline-paper 因差集候选错误 37k/60k）；CSV 归档 repo codes/dsq-bench/results/（commit 83de7f95）
 - 2026-11-28 | exp | 实验笔记 `40-experiments/exp-20261128-dsq-triehi.md`（DSQ：OV/PE-ONLINE/PE-OFFLINE/差集变体，WIKI+ARXIV，解析/端到端；含多归属差集失效与数据完整性核验）+ SVG 图 `attachments/fig-dsq-{resolve,e2e}.svg`；repo `doc/triehi-report.md` 增 §9、`doc/figures/`
 - 2026-11-28 | fix | 更正上条 WIKI 数字：821k/44.8ms 是递归+非递归混合均值；按深度拆分后，derived 递归候选 1,642,831、PE-OFFLINE e2e 89.2ms（OV 442.4ms），非递归 32 候选、0.31ms；见 exp-20261128-dsq-triehi
+- 2026-11-28 | write | 50-writing/draft-triehi-ann-inquiry.md（致 TrieHI 作者：PG/IVF 执行器实现与参数、复现入口、WIKI query 向量空间与 GT 构造三组问题）
