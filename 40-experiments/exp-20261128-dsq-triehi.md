@@ -55,14 +55,14 @@ tags: [experiment, ann/filtered, ann/access-control]
 
 **ARXIV-Dir**
 
-| 场景 | 设计 | 候选均值 | 解析 mean | 解析 p99 | 检索 mean | e2e mean |
-|---|---|---:|---:|---:|---:|---:|
-| cat rec | ov | 615,955 | 1,231.5 | 3,177 | 58,290 | 59.52 ms |
-| cat rec | pe-online | 615,955 | 1,172.6 | 2,970 | 58,290 | 59.47 ms |
-| cat rec | **pe-offline** | 615,955 | **131.5** | 261.4 | 58,290 | **58.42 ms** |
-| cat non-rec | ov / pe-online / pe-offline | 59,911 | 47.2 / 47.2 / 46.8 | ≤192 | 14,070 | 14.12 ms |
-| cat non-rec | pe-offline-paper | **37,022（错）** | 194 | 2,446 | 14,070 | 14.26 ms |
-| time rec | ov / pe-online / pe-offline | 79,852 | 34.7 / 35.6 / **12.3** | 115 / 105 / 33.7 | 21,220 | 21.2 ms |
+| 场景          | 设计                          |          候选均值 |                解析 mean |           解析 p99 | 检索 mean |     e2e mean |
+| ----------- | --------------------------- | ------------: | ---------------------: | ---------------: | ------: | -----------: |
+| cat rec     | ov                          |       615,955 |                1,231.5 |            3,177 |  58,290 |     59.52 ms |
+| cat rec     | pe-online                   |       615,955 |                1,172.6 |            2,970 |  58,290 |     59.47 ms |
+| cat rec     | **pe-offline**              |       615,955 |              **131.5** |            261.4 |  58,290 | **58.42 ms** |
+| cat non-rec | ov / pe-online / pe-offline |        59,911 |     47.2 / 47.2 / 46.8 |             ≤192 |  14,070 |     14.12 ms |
+| cat non-rec | pe-offline-paper            | **37,022（错）** |                    194 |            2,446 |  14,070 |     14.26 ms |
+| time rec    | ov / pe-online / pe-offline |        79,852 | 34.7 / 35.6 / **12.3** | 115 / 105 / 33.7 |  21,220 |      21.2 ms |
 
 ![[fig-dsq-resolve.svg]]
 
