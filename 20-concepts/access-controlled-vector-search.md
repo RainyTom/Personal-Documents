@@ -24,10 +24,10 @@ $$\mathrm{Vis}(u)=\bigcup_{r\in U(u)}\bigcup_{r'\succeq r}g(r')$$
 
 其中 $g(r)$ 是角色 r 的 grant 集合。两种极端决定索引路线：
 
-| grant 形态 | 可见集 | 索引 |
-|---|---|---|
+| grant 形态                               | 可见集  | 索引                                      |
+| -------------------------------------- | ---- | --------------------------------------- |
 | 子树 grant（$g(r)=\mathrm{subtree}(d_r)$） | 若干子树 | tree cover 的 $m$ 段；目录 scope + range ANN |
-| 显式 ACL（$g(r)$ 任意） | 任意并集 | 分区/复制（Honeybee/Veda）或 in-search（ACORN） |
+| 显式 ACL（$g(r)$ 任意）                      | 任意并集 | 分区/复制（Honeybee/Veda）或 in-search（ACORN）  |
 
 现有 RBAC 向量工作（Honeybee/Veda/SIEVE）把 $A(r)$ 压成一个固定集合，没有利用资源层级；反过来，目录 scope 的 range 索引不处理 ACL/撤销。两者的交集是「子树 grant + 少数例外」，例外应走 ACL 覆盖层，不塞进拓扑。
 
