@@ -75,3 +75,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-28 | migrate | 停止三方案对比实验（iRangeGraph buildindex 运行 6h+ 未完成、RNSG 链未启动），打包迁移服务器：`C:/Users/24809/agent-memory-system-migration.tar`（code+WIKI/ARXIV 语料+doc/paper/scripts+exp2 适配件，排除可再生的 data.bin 与 SIFT 数据）；清单见实验仓库 `MANIFEST.md`
 - 2026-11-28 | migrate | 实验代码提交远端 `git@github.com:RainyTom/Agent-Vector-Database.git`（`38eb8e84`，98 文件/47k 行）：codes/dsq-bench/{iRangeGraph,R-NSG,rnsg-py} + exp2 脚本 + 复现 runbook（README/MANIFEST）；数据集已在服务器，本地迁移 tar 取消
 - 2026-11-29 | result | 拉取 Agent-Vector-Database `79042f77`；核对 exp2 汇总与原始记录，回填 40-experiments/exp-20261128-dsq-triehi.md；更新 20-concepts/directory-scope-filtering.md 与 30-ideas/idea-scope-aligned-ann.md 的证据边界；未重跑实验，未判定未测 DAG 假设
+- 2026-11-29 | code | Agent-Vector-Database/codes/dsq-bench 迁移为 C++ 数据准备/GT/TrieHI/iRangeGraph/RNSG/汇总，统一 GCC -O3 -march=native、规模档位与原生并行构建；移除实验 Python 链路；DSQ-Alpine 上 GCC 15.2 编译和最终 native_smoke 通过（0.14 s），未跑全量数据或测加速倍数
