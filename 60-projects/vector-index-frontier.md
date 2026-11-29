@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 goal: "把向量索引（ANN）前沿读成一张可推理的图：每条工作回答『改哪个环节、为什么现在才做得到、被谁取代』，并为自己的实验找可证伪的缺口"
 deadline: 2026-12-31
 tags:
@@ -105,3 +105,8 @@ flowchart TB
 - 想法：[[idea-scope-aligned-ann]]（静态层级 scope：让索引分区对齐 scope，而不是全局图 + 位图）
 - 实验：[[exp-20261128-dsq-triehi]]（TrieHI 发布数据集上的 DSQ：OV 基线 vs PE-ONLINE/PE-OFFLINE，含多归属差集失效证据）
 - 汇报： [report-tree-dag-scope.html](../50-writing/report-tree-dag-scope.html)（14 页：树 → 区间 → 软链接 DAG → MOVE / MERGE）
+
+## 跨领域过滤文献
+
+- [[filtered-search-cross-domain]]：从关系数据库、XML、计算几何、图可达性与授权系统扩展过滤搜索文献；各笔记保留原文出处与实际阅读范围。
+- [[predicate-semantics-and-inheritance]]：区分结构闭包、有效属性、有效授权与受限排名；供后续场景定义使用。

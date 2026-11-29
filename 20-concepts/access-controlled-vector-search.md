@@ -2,9 +2,9 @@
 type: concept
 status: solid
 created: 2026-11-22
-updated: 2026-11-27
+updated: 2026-11-29
 aliases: [access-controlled vector search, RBAC for vector databases, authorized ANN, 授权感知检索]
-sources: ["[[vector-index-frontier]]"]
+sources: ["[[vector-index-frontier]]", "[[sandhu-1996-rbac96]]", "[[pang-2019-zanzibar]]", "[[cutler-2024-cedar]]", "[[fundulaki-2004-xpath-access-control]]"]
 tags: [concept, ann/access-control, ann/filtered]
 ---
 
@@ -51,7 +51,7 @@ $$\mathrm{Vis}(u)=\bigcup_{r\in U(u)}\bigcup_{r'\succeq r}g(r')$$
 
 ## 为什么比 filtered ANN 难
 
-1. **并集语义**：`A(r)` 不是范围也不是标签值，不能直接建范围树/倒排；只能靠「角色组合块」枚举，组合数是 2^|R| 的。
+1. **授权集合求值**：`A(r)` 一般不保证连续。[[sandhu-1996-rbac96]] 以角色—权限关联和继承定义授权；[[pang-2019-zanzibar]] 支持 userset 组合与关系继承。
 2. **偏斜 + 逆相关**：少数角色覆盖大部分文档；最坏情形下授权集合全在距离排序的远端。
 3. **撤销是写负载**：一条撤销会改变多个角色的可见集合，而分区/复制结构对此没有增量维护机制（Veda 假设静态；Honeybee 有更新章节但无标准指标）。
 4. **泄漏面**：只保证「返回项授权」不等于「未授权项不可推断」。impure 索引的剪枝边界依赖非授权向量，延迟与候选数都可能成为侧信道。
@@ -75,3 +75,9 @@ $$\mathrm{Vis}(u)=\bigcup_{r\in U(u)}\bigcup_{r'\succeq r}g(r')$$
 - 项目：[[rbac-vector-search]]
 - 论文：[Honeybee](https://arxiv.org/abs/2505.01538)（SIGMOD'26）、[Veda/EffVeda](https://arxiv.org/abs/2605.01342)、[SIEVE](https://www.vldb.org/pvldb/vol18/p4723-li.pdf)、[Policy-aware vision](https://arxiv.org/abs/2606.19803)
 - 概念：[[filtered-vector-search]]、[[directory-scope-filtering]]
+
+## 集合表示与继承语义
+
+**我的判断：** 授权并集可以用 bitmap、关系连接或权限图等方式计算，不要求预先物化所有角色组合；应评估实际集合求值、物化及更新成本。显式枚举全部组合只是其中一种设计。
+
+继承中的 local/recursive、allow/deny、冲突解析与版本边界见 [[predicate-semantics-and-inheritance]]；跨领域文献入口见 [[filtered-search-cross-domain]]。
