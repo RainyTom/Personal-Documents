@@ -2,7 +2,7 @@
 type: experiment
 status: done
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 date: 2026-11-28
 seed: 20261127
 config: "codes/dsq-bench/run.py --dataset wiki|arxiv --modes all --vectors（WIKI query 用重嵌 bge-m3 向量；ARXIV 用发布向量 + cosine）"
@@ -115,6 +115,32 @@ python dsq_bench/run.py --dataset wiki --modes all --vectors \
 ```
 
 CSV：`experiments/dsq_{wiki,arxiv}_{resolve,search,e2e,summary}.csv`；代码与归档结果在 `Agent-Vector-Database/codes/dsq-bench/`（commit `83de7f95`）。
+
+## exp2：单归属三臂 ANN（2026-11-29）
+
+本节是后续独立运行，不替换上面的精确检索实验；frontmatter 的 seed、config、commit 与 result 仍描述前一实验。exp2 代码与产物归档在 commit `79042f77`，执行时基线为 `b83b3b04`。
+
+来源：[复现记录](https://github.com/RainyTom/Agent-Vector-Database/blob/79042f77/codes/dsq-bench/exp2-reproduction-log.md) §1–4；[完整曲线 CSV](https://github.com/RainyTom/Agent-Vector-Database/blob/79042f77/codes/dsq-bench/experiments/exp2_summary.csv)。
+
+设置：WIKI-Dir，N=1,941,679，1024d，单归属；456 行递归、88 行非递归；自算 in-scope IP top-10。语料单位范数，IP 与 L2 排序同序。WSL2 Ubuntu，16 逻辑核；TrieHI/HNSW 与 iRangeGraph 的 M=16、efConstruction=200。种子未统一固定，构建存在并发争用；命令与环境见复现记录 §2、§6。
+
+**递归扫描网格中的最高 recall 点**（不是等 recall 性能排名）：
+
+| arm / 参数 | recall@10 | 解析均值 ms | 检索均值 ms | 构建 s | 峰值 RSS GiB |
+|---|---:|---:|---:|---:|---:|
+| TrieHI-Local + hnswlib，ef=400 | 0.9461 | 0.106 | 8.884 | 918.20 | 17.50 |
+| iRangeGraph，ef=1600 | 0.7735 | 0.003 | 9.420 | 8061.19 | 14.11 |
+| EnhancedRNSG，beam=256 / trunc=96 | 0.7814 | 未单独计时 | 11.829 | 970.92 | 21.94 |
+
+口径核对与解释边界：
+
+- recall 固定除以 10，GT 不足补 `-1`。递归可达上限为 0.9928，非递归为 0.6432；低于 1 不全是 ANN 漏召回（复现记录 §1）。
+- 递归 scope 中位数为全库，不能代表窄 scope；本轮没有 DAG、多路径展开或 MOVE/MERGE（复现记录 §1、§3）。
+- TrieHI 是本仓 TrieHI-Local + hnswlib 组合，非论文 PG/IVF 执行器。`|scope|≤4096` 走精确扫描：递归 33/456 行、非递归 86/88 行。非递归 ef=400 的检索均值 19.88 ms、中位 0.12 ms，长尾集中于另两行 scope=4105 的 ANN 查询（复现记录 §2、§4.1）。
+- TrieHI 的 `set(bitmap)` 在解析与检索计时之间，未计入任一列；这两列相加不是完整 e2e（[代码 L87–118](https://github.com/RainyTom/Agent-Vector-Database/blob/79042f77/codes/dsq-bench/exp2_triehi_arm.py#L87-L118)）。iRangeGraph 的原始 `filtertime` 为 s/query，汇总乘 1000；R-NSG 的 resolve CSV 写 0，但实际为未单独计时，不解释为零成本（[汇总代码 L54–93](https://github.com/RainyTom/Agent-Vector-Database/blob/79042f77/codes/dsq-bench/exp2_summary.py#L54-L93)）。
+- 构建时间是在资源争用下取得，不能据此宣称独占机器上的构建加速；最高参数点也不能直接比较检索速度。未插值出不存在的等 recall 测点。
+
+**我的判断：** 当前已测参数网格中，只有 TrieHI-Local + hnswlib 达到 recall@10≥0.9。iRangeGraph 与 EnhancedRNSG 的高参数结果趋近 0.78，但“剪枝导致图质量上限”仍是未做消融的归因，不能作为已证实原因。该结果不判定 [[idea-scope-aligned-ann]] 的小 scope PQ 扫描假设，也不判定 [[idea-dag-scope-contiguity]] 的 DAG 区间数假设。
 
 ## 关联
 

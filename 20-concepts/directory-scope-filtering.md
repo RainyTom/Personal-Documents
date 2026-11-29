@@ -2,7 +2,7 @@
 type: concept
 status: solid
 created: 2026-11-19
-updated: 2026-11-27
+updated: 2026-11-29
 aliases: [directory filtering, hierarchical scope filtering, DSQ, DSM, path filtering, polyhierarchy, multi-membership, symlink, hardlink, path-aliasing]
 sources: ["[[wang-2026-directory-aware]]", "[[kim-2026-racorn]]"]
 tags: [concept, vector-db, filtered-retrieval]
@@ -229,7 +229,7 @@ $$\mathrm{Scope}(p)=\mathrm{Inc}_{tree}(p)\;\cup\bigcup_{e\in E_a(\mathrm{subtre
 
 - **DFS 编号 / nested set** 作为第四种表示的同口径实测：该文 WIKI-Dir 有 1.94M 条目、平均深度 11.95，物化祖先需要约 2.3×10⁷ 个 ID 槽；区间标签只需 1 个整数/条 + 1 个整数/节点（10¹ 量级 MB），解析从 µs 降到一次范围判断。没有任何论文给出这组对比。
 - **写多读少时的 MOVE 代价**：DFS 区间 + order-maintenance 分数标签（摊还 O(1)、标签变长、需重平衡）与 TrieHI 的重挂 + 祖先聚合，在真实 MOVE/MERGE 分布下的延迟/P99 对比。
-- **按 scope 排序的 ANN**（块级剪枝）对 QPS–recall 的影响，与「候选掩码 + 图/IVF」相比是否真的能吃掉那 99%。
+- **按 scope 排序的 ANN**（块级剪枝）：已有单归属三臂结果，见 [[exp-20261128-dsq-triehi]] 的 exp2 节；递归负载以全库 scope 为主，尚不能回答窄 scope 的等 recall 性能、多父 DAG 或物理分块扫描收益。
 - MOVE/MERGE 的成本分布（含冲突率）——现有多数论文只给曲线或只给渐近式。
 - **别名密度与 k 分布**：真实 workload 的 λ（每目录链接数）、k（每对象路径重数）、被别名子树的规模；pnpm/Nix 与普通仓库的差异决定懒展开 vs 折叠。
 - **懒展开 vs 闭包折叠的交叉点**：给定 λ、churn、查询分布，比较「每次查询并别名子树」与「建时折叠 + 引用计数」的总成本与 P99。

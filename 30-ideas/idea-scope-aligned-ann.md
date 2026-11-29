@@ -2,10 +2,10 @@
 type: idea
 status: raw
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 hypothesis: "在 SIFT1M（N=1M，128-d）上，部门规模 |S|=1 万（1%）时，按 DFS 区间做 PQ 码局部扫描，在 recall@10 ≥ 0.95 的前提下 P99 比全局 HNSW + 位图低 ≥2×；|S|=10 万（10%）时优势 <1.2×"
 next_action: "只实现两个基线：全局 HNSW + 位图（ACORN 式 in-search 过滤）与区间内 PQ 码 SIMD 扫描；部门分配用 Zipf 合成（10^3 部门），|S| ∈ {10^3, 10^4, 10^5}，3 个种子。不建新索引。"
-evidence: []
+evidence: ["[[exp-20261128-dsq-triehi]]"]
 project: vector-index-frontier
 tags: [idea, ann/filtered, vector-db]
 ---
@@ -44,7 +44,7 @@ ACORN/RACORN 在全局图上找「少数合法邻居」，桥与 γ 扩张是补
 
 - 最大反对意见「部门不是向量簇」：若内聚度低，级别 1 的剪枝失效；节点内学习分区只能救一半（顶层被组织树固定）。
 - 级别 2 的存储是 ×锚点祖先数；静态可接受，但不能声称省空间。
-- 数据集缺口：[[wang-2026-directory-aware]] 的 WIKI-Dir/ARXIV-Dir 未发布（仓库空壳），只能用公开集 + 合成部门树，外部效度要说明。
+- 数据集已可用于实验，见 [[exp-20261128-dsq-triehi]] 的 exp2 节；该次为 WIKI-Dir 单归属 range graph 对比，递归 scope 中位数为全库，未测本假设的小 scope PQ 扫描，状态仍为 raw。
 
 ## 关联
 
