@@ -34,6 +34,8 @@ tags: [paper, use/agent-memory, ann/dynamic]
 
 [原版 PDF](../../11-papers-pdf/agent-memory/zhou-2026-chronos.pdf) · [正式来源](https://arxiv.org/abs/2609.14889)
 
+[中文 PDF](../../11-papers-pdf/agent-memory/zhou-2026-chronos-cn.pdf)（机器译本）
+
 ## limits
 
 版本区间表示分支可见性，不表示目录 DFS 坐标。本文没有在同一快照下对共享目录多路径做递归 top-k。

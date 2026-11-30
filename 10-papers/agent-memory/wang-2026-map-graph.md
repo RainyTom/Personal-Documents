@@ -34,6 +34,8 @@ tags: [paper, use/agent-memory, ann/access-control]
 
 [原版 PDF](../../11-papers-pdf/agent-memory/wang-2026-map-graph.pdf) · [正式来源](https://arxiv.org/abs/2608.10509v1)
 
+[中文 PDF](../../11-papers-pdf/agent-memory/wang-2026-map-graph-cn.pdf)（机器译本）
+
 ## limits
 
 评测是受控合成任务，主要结果来自单次运行。`derived_from` 属于溯源图，不能当作目录包含边。

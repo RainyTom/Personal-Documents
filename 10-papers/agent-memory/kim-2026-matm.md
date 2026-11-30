@@ -34,6 +34,8 @@ tags: [paper, use/agent-memory]
 
 [原版 PDF](../../11-papers-pdf/agent-memory/kim-2026-matm.pdf) · [正式来源](https://arxiv.org/abs/2606.19911v2)
 
+[中文 PDF](../../11-papers-pdf/agent-memory/kim-2026-matm-cn.pdf)（机器译本）
+
 ## limits
 
 共享单元是轨迹片段。其任务结果不能当作目录权限、版本替代或递归范围检索的证据。

@@ -24,7 +24,7 @@ tags: [paper, use/agent-memory, ann/access-control, ann/eval, venue/arxiv]
 |---|---|
 | 作者 | Yanki Margalit、Nurit Cohen-Inger、Erni Avram、Ran Taig、Oded Margalit |
 | 发表状态 | 2026 年 arXiv 预印本，[2606.24535v1](https://arxiv.org/abs/2606.24535v1)；正式会议或期刊发表 [未验证] |
-| PDF | [本地 PDF](../../11-papers-pdf/agent-memory/margalit-2026-governed-shared-memory.pdf) · [arXiv v1 PDF](https://arxiv.org/pdf/2606.24535v1) |
+| PDF | [本地 PDF](../../11-papers-pdf/agent-memory/margalit-2026-governed-shared-memory.pdf) · [中文机器译本](../../11-papers-pdf/agent-memory/margalit-2026-governed-shared-memory-cn.pdf) · [arXiv v1 PDF](https://arxiv.org/pdf/2606.24535v1) |
 | 代码 / 数据 | [caura-ai/argusfleet](https://github.com/caura-ai/argusfleet) 是评测工具仓库，不是 MemClaw 服务端源码。论文 §6.2 给出运行记录 commit `2c55bb5`。 |
 | 阅读日期 | 2026-11-30 |
 

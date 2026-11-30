@@ -34,6 +34,8 @@ matched memory-only harness 固定轨迹、目标角色、回答模型、判分�
 
 [原版 PDF](../../11-papers-pdf/agent-memory/wu-2026-collabmem.pdf) · [正式来源](https://aclanthology.org/2026.emnlp-main.1194/)
 
+[中文 PDF](../../11-papers-pdf/agent-memory/wu-2026-collabmem-cn.pdf)（机器译本）
+
 ## limits
 
 本笔记据出版页摘要。它支持团队记忆的诊断评测，不能据此推断支持软链接或快照下的目录递归召回。

@@ -48,5 +48,6 @@ tags: [paper, use/agent-memory, venue/arxiv]
 ### 原文与实现可用性
 
 - [本地 PDF](../../11-papers-pdf/agent-memory/zhang-2026-memorix.pdf) · [arXiv v1 PDF](https://arxiv.org/pdf/2611.00060v1) · [版本页](https://arxiv.org/abs/2611.00060v1)。v1 提交于 2026-10-13；PDF SHA-256：`489b095f6d2e78ffcb750b63b054eab36b936dacedf890ff8badadcf2aeefcdf`。
+- [中文机器译本 PDF](../../11-papers-pdf/agent-memory/zhang-2026-memorix-cn.pdf)。
 - [带页标的本地提取文本](../../attachments/agent-memory-sources/memorix/paper-v1.txt)；[arXiv 摘要页快照](../../attachments/agent-memory-sources/memorix/arxiv-abstract.html)。从本地 PDF 提取全文，重点阅读 §§3–5、§6.4、§8；检查全文链接，未逐篇复核参考文献。
 - **实现由作者报告，未取到可归属的源码。** §5（p. 9）描述 C++ 原型、CLI skill 和发布链接树的方式；论文及摘要页未给出能归属到该原型的仓库。按[编号检索仓库 README](https://github.com/search?q=%222611.00060%22+in%3Areadme&type=repositories)、按系统名与 C++/SJTU 检索，并查题名和作者，未确认作者发布的实现。未用同名项目替代；不能据此断言未开源。原型行为与数字仅来自论文，未做代码级核验，未运行任何实现、下载数据集或构建向量索引。

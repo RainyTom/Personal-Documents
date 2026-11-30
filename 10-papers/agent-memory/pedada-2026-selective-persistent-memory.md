@@ -34,6 +34,8 @@ tags: [paper, use/agent-memory]
 
 [原版 PDF](../../11-papers-pdf/agent-memory/pedada-2026-selective-persistent-memory.pdf) · [正式来源](https://aclanthology.org/2026.realm-1.1/)
 
+[中文 PDF](../../11-papers-pdf/agent-memory/pedada-2026-selective-persistent-memory-cn.pdf)（机器译本）
+
 ## limits
 
 本笔记据出版页摘要。该控制实验规模小；工作区共享与 Git 历史不构成目录多父或范围 ANN 的证据。

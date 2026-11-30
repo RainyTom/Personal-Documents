@@ -56,3 +56,5 @@ YoloFS 把两种决定放在不同时间：**可逆修改先在隔离视图里�
 ### 原文与实现可用性
 
 [本地 PDF](../../11-papers-pdf/agent-memory/zhong-2026-yolofs.pdf) · [arXiv v4 PDF](https://arxiv.org/pdf/2604.13536v4) · [v4 正文](https://arxiv.org/html/2604.13536v4) · [SOSP 2026 DOI](https://doi.org/10.1145/3830418.3843858) · [作者仓库](https://github.com/YoloFS/YoloFS)。PDF SHA-256：`c71efeb22266ecfaf98c32c73165fdf6ef3db795776bb6d4c32e6c426e36b2c6`。依据 v4 的 §§1–8 和上述表图，未运行实现或复现实验。
+
+[中文机器译本 PDF](../../11-papers-pdf/agent-memory/zhong-2026-yolofs-cn.pdf)。
