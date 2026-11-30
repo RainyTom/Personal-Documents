@@ -19,7 +19,7 @@ tags: [writing, use/agent-memory, ann/filtered]
 
 **图 1｜两种 DSQ。** 非递归只查 `/orion` 直接绑定的文件，所以仅返回 `handoff.md`；递归也查 `runbooks/` 和 `notes/`，示例中排在前两位的是部署和回滚手册。图中排序是手算示例。
 
-## 2. 树上怎么解：TrieHI 位图与范围过滤
+## 2. TrieHI 位图与范围过滤
 
 ![TrieHI 目录节点的位图、递归与非递归候选，以及共享 ANN 索引](../attachments/fig-team-memory-triehi-ann.svg)
 
@@ -67,6 +67,23 @@ tags: [writing, use/agent-memory, ann/filtered]
 
 Claude、Letta 和 Memorix 提供共享材料或固定视图的参照 [5, 6, 11]；OpenViking、Redis 和 AWS 提供树状路径或 namespace 搜索的参照 [7–10]。这些接口不等于已经实现了上述多路径与历史版本联合检索。见 [[filesystem-agent-memory]] 与 [[directory-scope-filtering]]。
 
+## 6. 工业对照：TencentDB 的团队级记忆中心
+
+![Atlas 团队在 Memory Hub 集中管理同一批资产，并为开发和评审 Agent 配置不同的记忆](../attachments/fig-team-memory-tencentdb-assets.svg)
+
+**图 10｜团队共用记忆中心，Agent 按角色取用。** TencentDB 将 Chat Memory、Skill、LLM-Wiki、CodeGraph 注册为团队记忆资产，由 Memory Hub 集中管理所有者、版本、可见性和绑定。以 Atlas 为例，部署 Wiki 可供开发与评审共用，发布 Skill 可只绑定给开发 Agent；中心先按身份和授权确定候选范围，再按当前查询检索 [15]。
+
+| 可见性 | 在 Atlas 发布场景中的含义 |
+| --- | --- |
+| `private` | 私人排障笔记只对 owner 开放。其他人即使是团队 admin，也在进入 ACL 检查之前被拒绝。按所查实现，共享应先调整可见性；仅新增 ACL 不会放行。`canBindAsset` 只允许同团队、同 owner 的 Agent 绑定。 |
+| `team` | 部署 Wiki 默认团队成员可读、owner / admin 可写；普通成员如需写入，可走显式 ACL。同团队 Agent 符合绑定资格，不意味着系统已把 Wiki 自动绑定给每个 Agent。 |
+| `restricted` | 事故复盘仅向指定对象开放：对非 owner、非 admin 的团队成员，跳过角色默认权限，必须有匹配该操作的 `allow` ACL。ACL 主体可以是 `user`、`team_role` 或 `agent`；后者须提供匹配的 Agent ID。owner 和 admin 的默认权限仍生效。 |
+| `agent` | 发布 Skill 可以定向装备给开发 Agent。`canBindAsset` 校验同团队，具体装备给谁由绑定记录确定；资产标签本身不会强制只能绑定一个 Agent，也不等于其他团队成员不能通过用户权限接口读取。 |
+
+表中区分 `checkPermission`（谁能读、写、分配或分享）与 `canBindAsset`（资产能否绑定给该 Agent）。它聚焦团队记忆共享；同一源码还处理 `task` 范围 [15, 16]。
+
+**对目录检索的启发：把授权与路径范围分开。** 从 `/orion` 递归查 Atlas Runbooks 时，目录边决定文件是否可达，授权规则决定当前调用主体能否使用它。在草稿的查询模型里，只有两项都满足的版本才能进入候选。TencentDB 提供了团队级资产治理的实例；已核对的材料未说明其支持多父目录递归检索或按路径、快照选择版本。
+
 ## 参考文献与产品文档
 
 1. Bohrium SciencePedia. [无环图目录系统](https://www.bohrium.com/sciencepedia/feynman/introduction_to_operating_systems_undergraduate-acyclic-graph_directory_systems)。教学背景。
@@ -83,5 +100,7 @@ Claude、Letta 和 Memorix 提供共享材料或固定视图的参照 [5, 6, 11]
 12. Engels et al. [*Approximate Nearest Neighbor Search with Window Filters*](https://proceedings.mlr.press/v235/engels24a.html). ICML 2024；窗口定义与树框架见正式摘要。
 13. Agrawal, Borgida, and Jagadish. [*Efficient Management of Transitive Relationships in Large Data and Knowledge Bases*](https://doi.org/10.1145/66926.66950). SIGMOD 1989；区间编码用途据公开摘要。[[agrawal-1989-transitive-relationships]]。
 14. Ye, Yan, and Lo. [*Compass: General Filtered Search across Vector and Structured Data*](https://arxiv.org/html/2510.27141v4). arXiv, 2025，§§2.1、5.4。
+15. Tencent Cloud. [Team Memory 发布说明](https://www.tencentcloud.com/dynamic/news-details/101465)；[TencentDB Agent Memory 技术架构](https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/3eb5b04fcf6a19d9690467cbce0dbd515b239040/README.md#technical-implementation)；同提交的[资产权限与绑定](https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/3eb5b04fcf6a19d9690467cbce0dbd515b239040/MemoryCore/src/metadata/service/permission-checker.ts)和[对话记忆关系](https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/3eb5b04fcf6a19d9690467cbce0dbd515b239040/MemoryPanel/src/panel/domain/chat-memory-governance.ts)。
+16. 锤同学。[彻底弄懂 TencentDB Agent Memory 5：团队治理与 ACL](https://zhuanlan.zhihu.com/p/2071294495006762536)，2026。二手解读；绑定与权限语义以官方仓库为准。
 
 关联项目：[[vector-index-frontier]]。
