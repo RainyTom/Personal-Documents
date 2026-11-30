@@ -108,7 +108,7 @@ flowchart TB
 
 - 概念：[[multi-vector-retrieval]]、[[filtered-vector-search]]、[[directory-scope-filtering]]、[[filesystem-agent-memory]]
 - 上游问题来源：RAG 检索、agent 记忆（[[zhou-2026-fs-memory]]）、企业知识库
-- 时态共享记忆产品对照：[[letta-shared-memory]]、[[memory-engine-temporal-paths]]；四项证据对比见 [[filesystem-agent-memory#版本化共享记忆：本地材料对照]]。
+- 共享记忆产品对照：[[letta-shared-memory]]、[[memory-engine-temporal-paths]]、[[tencentdb-agent-memory]]；版本与搜索边界见 [[filesystem-agent-memory#版本化共享记忆：本地材料对照]]。
 - 团队记忆研究动机：见 [[filesystem-agent-memory#团队记忆的两个系统问题：写入何时生效，读取哪一版]]，区分文件修改生效与共享记忆版本可见性。
 - 研究背景与问题定义：[[draft-team-memory-dag-search]]（团队记忆架构、树与 DAG 的检索基线，以及历史作用域语义）。
 - 待建：`20-concepts/graph-ann`、`20-concepts/quantization-rabitq`、`20-concepts/candidate-generation`、`20-concepts/multi-metric-search`（前三块内容散在论文笔记里；第四个对应 [[ma-2026-sjg]] 打开的「加权多分量」问题族，词表暂无对应轴）
