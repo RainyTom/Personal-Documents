@@ -91,3 +91,6 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-30 | classify | 将 EPCQP、ContactGuard 移入 spatiotemporal/privacy/contact-tracing，IBFTM 移入 spatiotemporal/privacy/trajectory-matching，PDF 镜像迁移并更新路径；移除 ann/filtered 标签，区分研究问题与方法次轴，更新目录契约和词表，不修改 .obsidian。
 - 2026-11-30 | datasets | 60-projects/jmf-trajectory-matching.md：按万级、十万级、百万以上整理 Geolife、T-Drive、Chengdu/Xian、JGRM、Cabspotting、Porto 的版本规模、近期论文证据和访问条件；区分对象/行程/分段与真实同步窗口，未下载大数据、未运行实验。
 - 2026-11-30 | literature | 新增 10-papers/agent-memory/zhong-2026-yolofs.md 与 margalit-2026-governed-shared-memory.md，归档原文 PDF；在 filesystem-agent-memory 与 vector-index-frontier 中关联写入生效、共享可见性与历史目录检索的研究动机。
+- 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md：整理 Team Memory 的 DAG 共享动机、工业架构、树与 DAG 检索及参考文献；关联项目阅读入口。
+- 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md：改为图解稿，绘制目录拓扑、写入发布、系统接口、索引与检索路径；新增区间碎片 SVG，保留参考文献。
+- 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md：用四张 SVG 替换 Mermaid，以 Orion 复用 Atlas 历史手册、私有追加版本及跨快照搜索为贯穿案例。
