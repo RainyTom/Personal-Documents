@@ -105,7 +105,7 @@ flowchart TB
 - 想法：[[idea-scope-aligned-ann]]（静态层级 scope：让索引分区对齐 scope，而不是全局图 + 位图）
 - 实验：[[exp-20261128-dsq-triehi]]（TrieHI 发布数据集上的 DSQ：OV 基线 vs PE-ONLINE/PE-OFFLINE，含多归属差集失效证据）
 - 汇报： [report-tree-dag-scope.html](../50-writing/report-tree-dag-scope.html)（14 页：树 → 区间 → 软链接 DAG → MOVE / MERGE）
-- 组会：[属性目录上的向量检索：从子树到区间](../50-writing/attribute-tree-range-search-v3.pptx)（TrieHI、hnswlib 同图谓词过滤对照、RFANN 与 DFS 归约、ARXIV 多归属）。
+- 学术报告：[目录约束下的向量近邻检索](../50-writing/attribute-tree-range-search-v4.pptx)（全库 ANN、过滤次序与图可达性、目录作用域、DFS 区间与多归属的配对实验；文献随页列出）。
 
 ## 跨领域过滤文献
 

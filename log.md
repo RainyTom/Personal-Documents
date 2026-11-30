@@ -83,3 +83,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-30 | slides | 50-writing/attribute-tree-range-search.pptx：新增组会汇报与项目页入口；分开呈现 ARXIV 条目多归属的盘点数据、目录多父示意和待测的配对实验，未填入性能预测。
 - 2026-11-30 | slides | 50-writing/attribute-tree-range-search-v2.pptx：移除页码；参照 TrieHI 图示重画场景、索引及查询，补 RFANN 原问题与动机、原 DAG 到展开树的逐点映射和会议录用/出版及 CCF 来源；保留初版，更新项目入口。
 - 2026-11-30 | slides | 50-writing/attribute-tree-range-search-v3.pptx：在 TrieHI 查询与 RFANN 之间加入 hnswlib v0.8.0 单层导航对照，标明节点资格、展开和输出区别，计数仅为手算示例。
+- 2026-11-30 | slides | 50-writing/attribute-tree-range-search-v4.pptx：重排为学术报告，补全 exact/ANN、混合过滤与路径展开的适用条件；文献移至对应页面，明确父子重复文件的位图反例与实验归因口径。
