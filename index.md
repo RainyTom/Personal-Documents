@@ -2,7 +2,7 @@
 type: concept
 status: solid
 created: 2026-11-19
-updated: 2026-11-29
+updated: 2026-11-30
 tags:
   - meta
 ---
@@ -16,6 +16,7 @@ agent 从这里开始；契约见 `AGENTS.md`，字段见 `90-meta/schema.md`。
 - [[vector-index-frontier]] — 向量索引前沿（6 轴地图 + 阅读清单 + 词表）
 - [[rbac-vector-search]] — RBAC 下的向量检索（策略/分区/撤销/泄漏 + 4 个可证伪问题）
 - [[filtered-search-cross-domain]] — 属性、继承、范围与权限过滤的跨领域文献地图
+- [[jmf-trajectory-matching]] — IBFTM v8、EPCQP 与 ContactGuard 的轨迹隐私查询文献
 
 ## 生产线
 

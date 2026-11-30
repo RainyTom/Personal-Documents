@@ -87,3 +87,7 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-30 | design | 20-concepts/directory-scope-filtering.md：补充 TrieHI 静态 DAG 的节点字段、逆拓扑聚合和两种查询读法；澄清子聚合差集在祖先与后代重复绑定时失效。
 - 2026-11-30 | background | 20-concepts/directory-scope-filtering.md：补入 Bohrium 的共享目录背景与 Linux 手册依据，区分文件多绑定和目录多父，明确固定快照下按文件对象取 top-k 及无环输入约束。
 - 2026-11-30 | literature | 归档 Letta、Memorix、Memory Engine 和双时态记忆的官方材料，新增两篇论文与两个系统笔记；在 20-concepts/filesystem-agent-memory.md 比较当前过滤、历史内容版本与历史目录可达性。仅读论文与可用源码，未运行系统或向量化。
+- 2026-11-30 | literature | 录入 EPCQP、ContactGuard 与 IBFTM v8 三篇论文笔记至 10-papers/filtered/，归档三份原始 PDF 至 11-papers-pdf/filtered/；新建 60-projects/jmf-trajectory-matching.md 并接入 index；均为 skimmed，IBFTM 发表年份留空，保留 ContactGuard 倍率表述差异，未开展实验。
+- 2026-11-30 | classify | 将 EPCQP、ContactGuard 移入 spatiotemporal/privacy/contact-tracing，IBFTM 移入 spatiotemporal/privacy/trajectory-matching，PDF 镜像迁移并更新路径；移除 ann/filtered 标签，区分研究问题与方法次轴，更新目录契约和词表，不修改 .obsidian。
+- 2026-11-30 | datasets | 60-projects/jmf-trajectory-matching.md：按万级、十万级、百万以上整理 Geolife、T-Drive、Chengdu/Xian、JGRM、Cabspotting、Porto 的版本规模、近期论文证据和访问条件；区分对象/行程/分段与真实同步窗口，未下载大数据、未运行实验。
+- 2026-11-30 | literature | 新增 10-papers/agent-memory/zhong-2026-yolofs.md 与 margalit-2026-governed-shared-memory.md，归档原文 PDF；在 filesystem-agent-memory 与 vector-index-frontier 中关联写入生效、共享可见性与历史目录检索的研究动机。

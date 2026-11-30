@@ -26,9 +26,10 @@ agent 直接读写，不经过 MCP、不依赖社区插件；Obsidian 只负责�
 
 - 只用小写 ASCII + 连字符，不含空格、大写、中文；中文写在正文与 frontmatter。
 - 论文 `<一作姓>-<年>-<关键词>`：`malkov-2018-hnsw`，放在 `10-papers/<问题域>/` 下
-  - 问题域（与 `60-projects` 词表的 `ann/*` 轴一一对应，小写 ASCII）：`multivector` `filtered` `multi-metric` `agent-memory`；预留 `index` `quant` `disk` `dynamic` `access-control`
-  - 一篇论文只落**一个**问题域（按主要贡献）；次轴只打 tag，不复制文件
-  - 新开问题域 = 改三处：本节、`60-projects/vector-index-frontier.md` 命名表、Templater 的 `folder_templates`
+  - 按研究问题分类，可多级；现有 ANN/记忆问题域：`multivector` `filtered` `multi-metric` `agent-memory`；预留 `index` `quant` `disk` `dynamic` `access-control`。非 ANN 论文不得仅因使用过滤步骤而归入 `filtered`
+  - 时空数据问题域：`spatiotemporal/privacy/contact-tracing`（隐私保护接触追踪）、`spatiotemporal/privacy/trajectory-matching`（隐私保护轨迹匹配）；PDF 使用相同层级
+  - 一篇论文只落**一个**主要问题域；跨问题关系与方法分别用层级 tag，不复制文件
+  - 新开问题域同步本节与 `60-projects/vector-index-frontier.md` 命名表；Templater 已有 `10-papers` 父目录规则，覆盖论文子目录，不修改 `.obsidian/`
   - wikilink 仍写 `[[slug]]`（不带路径），移动子文件夹不破坏链接
 - 概念 `<slug>`：`product-quantization`；想法 `idea-<slug>`；实验 `exp-<YYYYMMDD>-<slug>`；草稿 `draft-<slug>`
 - 新建前先搜：`rg -il "<主题词>" 10-papers 20-concepts 30-ideas`，命中则更新既有笔记。

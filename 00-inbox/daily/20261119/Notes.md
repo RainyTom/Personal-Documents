@@ -5,6 +5,12 @@
 > 现有OPENVIKING实并未用到ANN索引，内置CAGRA 图索引
 
 
-
+## 隐私保护轨迹搜索
+Recall-u/I 不要求最高，所有的都放在80以上
+Precision-u/I
+query time-d
+密文大小-u
+查询负载-u，v（平均轨迹点个数）
+补一个实验数据集
 
 

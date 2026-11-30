@@ -59,6 +59,8 @@ flowchart TB
 | 轴 | `ann/index` `ann/filtered` `ann/multivector` `ann/quant` `ann/disk` `ann/gpu` `ann/dynamic` `ann/access-control` `ann/eval` | 一篇文章最多两个 |
 | 场景 | `use/rag` `use/agent-memory` `use/code-search` `use/recommend` | 可选 |
 | 会场 | `venue/sigir` `venue/vldb` `venue/sigmod` `venue/kdd` `venue/neurips` `venue/osdi` `venue/fast` `venue/arxiv` | 可选 |
+| 非 ANN 问题 | `spatiotemporal/privacy/contact-tracing` `spatiotemporal/privacy/trajectory-matching` | 时空数据 → 隐私查询 → 接触追踪/轨迹匹配；不属于 `ann/filtered` |
+| 时空隐私方法 | `method/secure-encoding` `method/geo-indistinguishability` `method/mpc` `method/lattice-cryptography` `method/identity-based-encryption` | 方法是次轴，不作为论文主要问题归档依据 |
 
 ## 命名（全库唯一，供 wikilink 解析）
 
@@ -69,6 +71,7 @@ flowchart TB
 | 概念 | `20-concepts/<slug>` | `filtered-vector-search` |
 | 实验 | `40-experiments/exp-<YYYYMMDD>-<slug>` | — |
 | PDF | `11-papers-pdf/<问题域>/<论文slug>.pdf` | `11-papers-pdf/filtered/kim-2026-racorn.pdf` |
+| 时空隐私论文 | `10-papers/spatiotemporal/privacy/<问题>/<论文slug>.md`；PDF 在 `11-papers-pdf/` 镜像同一层级 | `contact-tracing/lu-2025-epcqp`、`trajectory-matching/jiang-2026-ibftm` |
 
 > 关键词取方法名（首选）或问题名（次选），全小写；不复用已存在的 slug，先 `rg -l "<slug>"` 查重。
 
@@ -88,6 +91,8 @@ flowchart TB
 | [[zhou-2026-fs-memory]] | use/agent-memory | arXiv'26 | 评估论文：组织只买到检索经济性 | read |
 | [[zhang-2026-memorix]] | use/agent-memory | arXiv'26 | 历史目录视图可复用；未给出历史目录 ANN | read |
 | [[niksarli-2026-bitemporal-memory]] | use/agent-memory / filtered | arXiv'26 | 内容双时态；历史向量检索在全历史索引取候选后过滤 | read |
+| [[zhong-2026-yolofs]] | use/agent-memory | SOSP'26 | 从文件误操作归纳可观测性与控制缺口，用暂存、快照和提交约束生效 | read |
+| [[margalit-2026-governed-shared-memory]] | use/agent-memory / access-control | arXiv'26 | 将共享记忆读写中的可见性、版本、溯源和传播变成可验证的语义 | read |
 | [Honeybee](https://arxiv.org/abs/2505.01538) | access-control | SIGMOD'26 | 角色级重叠分区 + 解析模型 + 贪心；13.5×/1.24× | skimmed |
 | [Veda/EffVeda](https://arxiv.org/abs/2605.01342) | access-control | arXiv'26 | 角色组合互斥块 + 访问格 copy/merge + pure-first 剪枝 | skimmed |
 | [SIEVE](https://www.vldb.org/pvldb/vol18/p4723-li.pdf) | access-control / filtered | PVLDB'25 | 按历史负载挑过滤组合建索引；未见过角色退化 | skimmed |
@@ -104,6 +109,7 @@ flowchart TB
 - 概念：[[multi-vector-retrieval]]、[[filtered-vector-search]]、[[directory-scope-filtering]]、[[filesystem-agent-memory]]
 - 上游问题来源：RAG 检索、agent 记忆（[[zhou-2026-fs-memory]]）、企业知识库
 - 时态共享记忆产品对照：[[letta-shared-memory]]、[[memory-engine-temporal-paths]]；四项证据对比见 [[filesystem-agent-memory#版本化共享记忆：本地材料对照]]。
+- 团队记忆研究动机：见 [[filesystem-agent-memory#团队记忆的两个系统问题：写入何时生效，读取哪一版]]，区分文件修改生效与共享记忆版本可见性。
 - 待建：`20-concepts/graph-ann`、`20-concepts/quantization-rabitq`、`20-concepts/candidate-generation`、`20-concepts/multi-metric-search`（前三块内容散在论文笔记里；第四个对应 [[ma-2026-sjg]] 打开的「加权多分量」问题族，词表暂无对应轴）
 - 想法：[[idea-scope-aligned-ann]]（静态层级 scope：让索引分区对齐 scope，而不是全局图 + 位图）
 - 实验：[[exp-20261128-dsq-triehi]]（TrieHI 发布数据集上的 DSQ：OV 基线 vs PE-ONLINE/PE-OFFLINE，含多归属差集失效证据）
