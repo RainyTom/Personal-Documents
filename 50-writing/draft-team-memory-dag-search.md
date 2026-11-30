@@ -9,73 +9,63 @@ project: vector-index-frontier
 tags: [writing, use/agent-memory, ann/filtered]
 ---
 
-# 团队记忆文件系统：从目录树检索到 DAG 作用域检索
+# 从树形目录搜索到团队记忆的共享目录
 
-**贯穿案例：** 新项目 Orion 要查“部署和回滚的步骤是什么？”。它先链接历史项目 Atlas 的 Runbooks，再把自己验证过的 Canary 部署方案追加到私有目录。以下是手算案例，非实测结果；路径略去公共前缀 `/projects`。
+## 1. 从目录树上的两种搜索开始
 
-## 1. 同一份历史目录，能否出现在两个项目下？
+给定查询向量 `q`、锚点 `/orion` 和 `k=2`，要找“部署和回滚的步骤”。树中每个子目录只有一个父目录；先设每个文件只有一个直接归属。TrieHI 论文把这类检索称为 **DSQ** [8, §II]。
 
-![树中的目录副本与 DAG 中共享的 Atlas Runbooks](../attachments/fig-team-memory-project-paths.svg)
+![同一个查询只改递归标记，候选和返回结果随之变化](../attachments/fig-team-memory-dsq-modes.svg)
 
-**图 1｜复制目录 vs. 链接目录。** 树方案把历史目录复制到新项目；DAG 方案让两条路径指向同一个 `dir_id=C`。只共享单个文件不会让目录多父。这里的逻辑目录边不依赖 Linux 目录硬链接；导入 symlink 要检查环 [1, 2]。见 [[directory-scope-filtering]]。
+**图 1｜两种 DSQ。** 非递归只查 `/orion` 直接绑定的文件，所以仅返回 `handoff.md`；递归也查 `runbooks/` 和 `notes/`，示例中排在前两位的是部署和回滚手册。图中排序是手算示例。
 
-## 2. 如何保留历史原件，又追加项目自己的更正？
+## 2. 树上怎么解：TrieHI 位图与范围过滤
 
-![Orion 在私有目录追加部署版本，Atlas 原件保持不变](../attachments/fig-team-memory-project-append.svg)
+![TrieHI 目录节点的位图、递归与非递归候选，以及共享 ANN 索引](../attachments/fig-team-memory-triehi-ann.svg)
 
-**图 2｜原件只读，改动另写。** Atlas 保留 `v1`，Orion 在 `/orion/notes/` 追加同一记忆对象的 `v2`，仅在 Orion 的私有视图采用它。目录链接提供访问路径；`derived_from` 只记录来源，不扩大可见范围。团队若要采用 `v2`，另行授权发布 [3, 4]。如果只需共享一个团队根、无需把同一历史目录挂到不同项目下，普通树就够。
-
-## 3. 搜索问题：递归与非递归分别查什么？
-
-![同一个 Orion 查询，非递归只查直接绑定，递归还查子目录](../attachments/fig-team-memory-dsq-modes.svg)
-
-**图 3｜TrieHI 的两种 DSQ [8, §II]。** 查询输入相同：向量 `q`、锚点 `/orion`、`k=2`；只切换递归标记。非递归的候选只有直接挂在 `/orion` 的 `handoff.md`，所以只返回一项；递归的候选还包含 `runbooks/` 和 `notes/` 的文件，图中假定部署与回滚文档排在前两位。这是挂载后的独立手算例；图 5 的跨快照例不含 `handoff.md`。
-
-## 4. 属性树：如何把一次递归搜索变成一个范围查询？
+**图 2｜TrieHI 的两层索引。** 写入时，目录节点的 `Inc` 位图记录自身及全部后代的文件 ID。查询先按路径定位锚点；递归直接读 `Inc[u]`，非递归在当前单绑定假设下读 `Inc[u] − ⋃ Inc[child]`。候选掩码和 `q` 再交给同一个 ANN 执行器（论文使用 PG 或 IVF），无需给每个目录建一张向量索引 [8, §§IV–V]。图里的位串是教学表示，论文实现使用 Roaring bitmap。
 
 ![属性树、DFS 先序和 Orion 的闭区间 4 到 6](../attachments/fig-team-memory-dfs-range.svg)
 
-**图 4｜记录 DFS 的进入序号。** 从左到右先序遍历目录：`projects → Atlas → Atlas/runbooks → Orion → Orion/runbooks → Orion/notes → Vega`。在退出 `/orion` 之前不会访问 `Vega`，所以 Orion 子树恰好是 `4–6`。给每条单绑定记忆附上其直接目录的序号 `parent_pre`：递归条件是 `4 ≤ parent_pre ≤ 6`，非递归条件是 `parent_pre = 4`。这让静态属性树的递归 DSQ 可调用一次单属性范围过滤检索 [12]；一个文件若有多个直接归属，不能只取一个编号。
+**图 3｜另一条路线：DFS 编号 + 单属性范围过滤。** 从左到右先序遍历目录，进入 `/orion` 时编号为 4，离开时子树内最后一个编号是 6。每个文件携带其直接目录的编号 `parent_pre`：递归用 `4 ≤ parent_pre ≤ 6`，非递归用 `parent_pre = 4`。静态树的递归 DSQ 可因此直接调用一次单窗口 ANN [12]。
 
-## 5. 同一句查询，三个快照各返回什么？
-
-![链接前、链接后、追加后，Orion 的部署与回滚查询结果](../attachments/fig-team-memory-project-search.svg)
-
-**图 5｜从 `/orion` 递归取 top-2。** `s0` 中 Atlas 的文件已存在，但 Orion 尚未链接，所以搜索为空；`s1` 找到两份历史文件；`s2` 换成 Orion 的部署版本，回滚仍取自 Atlas。查询按当时的目录边解析范围，为每个 `memory_id` 选一版、检查权限，再排序。覆盖版若不可读，不自动回退到旧版。
-
-## 6. 为了返回这两份文件，索引实际读什么？
-
-![同一个 Orion scope 的 Local、Inc 和多区间索引读法](../attachments/fig-team-memory-project-index.svg)
-
-**图 6｜三种索引读出同一对候选。** `Local` 存直接绑定；`Inc[u] = Local[u] ∪ ⋃ Inc[child]` 按逆拓扑序物化。`m1` 的两条绑定只占一个名额。区间方案在示例编号下跳过无关目录 15，可先合并为 bitmap 再搜一次，也可按统一的版本规则逐段检索，最后按 `memory_id` 去重合并 [12–14]。
-
-| 树上基线 | 查同一个 `/orion` 时怎么做 |
-|---|---|
-| PE-Online | 枚举下级路径，合并直接 posting。 |
-| PE-Offline / TrieHI | 分别按完整路径 / trie 节点直读预聚合候选，再交给向量执行器 [8]。 |
-| DFS 单区间 | 历史目录复制进 Orion 后，静态树的 Orion 子树可对应一个连续编号区间；单归属可用单窗口 ANN [12]。 |
-
-删掉 Orion 的链接后，Atlas 仍可读 `C`，共同祖先的 `Inc` 不能直接减去 `Inc[C]`。若不同路径采用不同覆盖或权限，也不能只按裸 `dir_id` 缓存最终可见版本。评测先用 [[exp-20261128-dsq-triehi]] 的暴力打分器作为排序对照，核对 `(memory_id, version_id)` 集合，再固定允许集和目标 recall 比较检索。
-
-## 7. ARXIV-Dir：多父发生在论文对象上
+## 3. ARXIV-Dir 打破的是文件单归属
 
 ![ARXIV-Dir 每篇论文直接绑定的不同学科路径数量分布](../attachments/fig-team-memory-arxiv-memberships.svg)
 
-**图 7｜同一篇论文直接挂到多个学科目录。** 对发布的 `arxiv_corpus_metadata.json` 中全部 **2,763,543** 篇论文，按 `id` 读取 `categories`，去首尾 `/` 并在篇内去重。**1,721,822 篇（62.30%）** 有多个直接学科归属；其中 **873,903 篇**（占全部论文 **31.62%**）至少有一对归属路径满足严格祖先–后代关系，判断条件为 `child.startswith(parent + "/")`。这证明**论文对象多父**，不证明学科目录节点本身多父。只统计 subject，不混入时间目录。来源：[发布仓库](https://github.com/KurtPatrickHere/dir-vector-dataset)及本地元数据（SHA-256：`93a4e0db140c82a2e154274d7b80bf4e95ade0152d79a63424e02ff3b3874a0f`）；与既有 DSQ 实验的关系见 [[exp-20261128-dsq-triehi]]。
+**图 4｜论文可以直接归属不止一个学科。** 对发布的 `arxiv_corpus_metadata.json` 全部 **2,763,543** 篇论文，对每篇的 `categories` 去首尾斜杠后去重。**1,721,822 篇（62.30%）** 有多个直接学科归属；**873,903 篇（31.62%）** 至少有一对路径满足严格祖先–后代关系（`child.startswith(parent + "/")`）。这是**文件对象多父**，不能据此说学科目录节点也多父。数据来源：[发布仓库](https://github.com/KurtPatrickHere/dir-vector-dataset)，本地文件 SHA-256 `93a4e0db140c82a2e154274d7b80bf4e95ade0152d79a63424e02ff3b3874a0f`。
 
-![父目录和后代都直接绑定同一论文时，Inc 差集误删而 Local 保留](../attachments/fig-team-memory-local-bitmap.svg)
+![同一篇论文直绑父目录和后代，非递归差集丢失该论文，Local 保留](../attachments/fig-team-memory-local-bitmap.svg)
 
-**图 8｜为什么每个目录节点额外保留 `Local` bitmap。** 实际条目 `id=270` 同时直绑 `/Physics/nlin/` 与 `/Physics/nlin/nlin.SI/`。对前者做非递归查询时，这篇论文应入候选，但 `Inc[u] − ⋃ Inc[child]` 会误删它。在物化 `Inc` 的实现中，每个节点再保留一张存直接 `doc_id` 的 `Local` bitmap：**递归读 `Inc`，非递归读 `Local`**。必须保留的是直接绑定信息；多父目录本身不使差集失效，祖先与后代同时直绑才会。
+**图 5｜TrieHI 要保留 `Local`。** 实际条目 `id=270` 同时直绑 `/Physics/nlin/` 与 `/Physics/nlin/nlin.SI/`。对前者做非递归查询，差集会把论文误删；每个目录额外存 `Local` bitmap 后，**递归读 `Inc`，非递归读 `Local`**。递归集合仍按 ID 取并，向量仍可只存一份。
 
-## 8. 现有系统能覆盖哪一步？
+**范围过滤要从单值改成多值或绑定表。** 同一条目的所有 `parent_pre` 都要保留。递归判定是“**存在**一个归属编号落入区间”，非递归是“**存在**一个归属编号等于锚点”。可按编号索引 `(parent_pre, doc_id)`，取到绑定后按 `doc_id` 去重，再搜索一次；若直接复用单值范围 ANN，则需索引绑定视图，且在截断至 `k` 个结果前处理重复文件。只选一个规范编号会漏掉另一处归属，用 `min/max` 把多个编号填成一整段则可能误纳中间目录。实测背景见 [[exp-20261128-dsq-triehi]]。
 
-| 案例中的一步 | 可参考的系统 |
-|---|---|
-| 复用历史材料 | Claude 的只读 store、Letta 的共享仓库、Memorix 的固定 generation 挂载 [5, 6, 11]。 |
-| 控制更正何时可见 | YoloFS 的暂存与提交；Governed Shared Memory 的可见性和版本替代 [3, 4]。 |
-| 在指定范围内检索 | OpenViking 以 schema 生成路径，TrieHI 解析目录候选；Redis 按 namespace 分组，AWS `namespacePath` 支持层级检索 [7–10]。 |
+## 4. Agent Memory：什么时候目录本身需要多父？
 
-这些资料分别对应复用、隔离和检索；未把图 5 的历史挂载、私有覆盖与目录 top-k 作为同一个查询评测。详见 [[filesystem-agent-memory]]。
+新项目 Orion 想在自己的递归搜索里读到历史项目 Atlas 的整套 Runbooks。普通树可以复制目录或额外查 Atlas；如果希望新旧项目通过各自路径看到**同一目录对象**，就让两个父目录引用同一个 `dir_id=C`。被允许跟随的目录边必须无环；这属于逻辑命名空间，不依赖 Linux 目录硬链接 [1, 2]。
+
+![历史手册可复制到两个目录，也可让 Atlas 和 Orion 共同引用一个目录](../attachments/fig-team-memory-project-paths.svg)
+
+**图 6｜从文件多归属到共享子目录。** 这里共享的是 Runbooks 目录本身。它的部署手册与回滚手册随同一目录引用进入 Orion 的递归 scope。若只有一个公用入口，不要求项目下也可递归访问，普通树就足够。
+
+![Orion 在私有目录追加部署版本，Atlas 原件保持不变](../attachments/fig-team-memory-project-append.svg)
+
+**图 7｜链接历史目录，更新另写。** Orion 把 `deploy.md@v2` 追加到自己的 `notes/`，不改 Atlas 的 `v1`。范围边负责可达性，`derived_from` 只记来源；写入私有层不等于向团队发布 [3, 4]。
+
+## 5. 把 DAG 展开成树，复用树上的检索
+
+![一个共享目录 C 展开成两条路径上的节点副本，DFS 分别编号为 3 和 5](../attachments/fig-team-memory-dag-unfolding.svg)
+
+**图 8｜复制路径节点，再编号。** 从根沿每条路径展开，共享目录 `C` 变成 `C@Atlas` 和 `C@Orion`，编号分别是 **3** 和 **5**，仍引用同一批文件 ID。Orion 子树因此又成为 `[4,6]`，可以复用图 3 的范围过滤，也可以直接在展开树上用 TrieHI。若锚点是一条路径，查对应的单个副本；若按 `dir_id` 查询其全部路径视图，则需覆盖所有匹配副本，并应用各自的可见性规则。向量按稳定文件版本存储，不必随路径复制；需要复制的是路径节点和绑定引用。
+
+![Orion 的部署与回滚查询在链接前、链接后和追加后的结果](../attachments/fig-team-memory-project-search.svg)
+
+**图 9｜同一个历史查询的结果。** 链接前 Orion 范围为空；链接后返回 Atlas 的部署与回滚文件；追加私有更正后，只将部署项换成 Orion 版。最终按快照和权限选择版本，再按 `memory_id` 去重排序。这个独立手算例未在 `/orion` 根下放 `handoff.md`。
+
+展开树的代价随**可达路径数**增长，共享子树嵌套时可能远多于原节点数。另一条基线是在原图上只遍历一次每个可达目录、按 ID 合并 `Local`，或物化 `Inc`；还可给原图做多区间过滤 [13, 14]。这些方案应使用同一允许集和排序规则对比。删边时若仍有另一条路径到 `C`，祖先的 `Inc` 不能直接减去 `Inc[C]`。若权限或覆盖随路径变化，缓存最终可见版本时也不能只用裸 `dir_id`。
+
+Claude、Letta 和 Memorix 提供共享材料或固定视图的参照 [5, 6, 11]；OpenViking、Redis 和 AWS 提供树状路径或 namespace 搜索的参照 [7–10]。这些接口不等于已经实现了上述多路径与历史版本联合检索。见 [[filesystem-agent-memory]] 与 [[directory-scope-filtering]]。
 
 ## 参考文献与产品文档
 
