@@ -16,6 +16,19 @@ tags: [concept, vector-db, filtered-retrieval]
 
 典型负载：代码库、企业 wiki、个人文件系统、agent 的 memory / resources / skills 命名空间。
 
+### 研究背景：共享文件和共享目录
+
+[Bohrium《无环图目录系统》](https://www.bohrium.com/sciencepedia/feynman/introduction_to_operating_systems_undergraduate-acyclic-graph_directory_systems) 用“多个名字指向同一对象”解释目录共享。同样是一个文件可从两条路径找到，对目录索引却有两种不同的含义：
+
+| 场景 | 哪一层发生共享 | 对目录查询的影响 |
+|---|---|---|
+| `/A/f` 和 `/B/g` 指向同一文件 | 两个目录项绑定同一个 `doc_id`；目录之间仍可以是树 | `A`、`B` 的非递归查询都应返回这个文件。只给向量存一个规范父目录，会漏掉另一处绑定。 |
+| `/A/C` 和 `/B/C` 指向同一目录 | 两个父目录引用同一个 `dir_id`；目录之间形成多父关系 | 若 `f` 只直接绑定在 `C`，递归查 `A`、`B` 都应命中它，非递归查二者都不应命中。从共同祖先递归查时，`f` 只占一个结果名额。 |
+
+**本文的 DSQ 口径：** 固定目录快照、起始目录和允许跟随的边，递归查询在所有可达的**不同文件对象**中按向量距离取 top-k；非递归只看起始目录的直接绑定。路径用于定位，对象用 `doc_id` 去重。这里讨论目录归属；若另有权限约束，还须求有效授权谓词，见 [[predicate-semantics-and-inheritance]]。
+
+这一定义约束返回哪些文件，不规定调用几次 ANN。预存 `Inc`，或先遍历目录并合并 `Local`，都可以把一张文件 bitmap 交给执行器搜一次；只有选择将 scope 拆成多个区间、再逐段调用单区间检索器时，才需要多次搜索并合并结果。
+
 ## 四种表示（成本画像）
 
 | 表示 | 递归 scope | 非递归 scope | MOVE（子树 m_u 个目录） | 存储 |
@@ -132,11 +145,9 @@ MOVE 的正确祖先更新协议：设 `A⁻`/`A⁺` 为去掉公共祖先后「
 
 ## 链接：物理树与路径 DAG 是两个东西
 
-TrieHI 的定义默认两件事：一条路径唯一确定一个对象；因此 scope 是一个子树。真实文件系统只保证前者的 **inode 版本**，后者不成立。
+抽象模型里的多父目录，不等于 Linux 允许用户给目录建立硬链接。[Linux `link(2)`](https://man7.org/linux/man-pages/man2/link.2.html) 明确规定：若 `oldpath` 是目录，调用返回 `EPERM`。因此，普通文件硬链接可作为“共享文件”的实例，不能单凭它证明目录本身多父。
 
-- POSIX 允许实现拒绝目录硬链接，Linux/macOS/Windows 实际都拒绝（`link(2)` 对目录 `EPERM`）。所以**目录的 inode 图仍是树**：每个目录只有一个真实父。
-- 打破「一路径一对象」的是**别名**：符号链接、Windows junction / reparse point、bind mount（`..` 在挂载点处按挂载命名空间解析，不是纯 inode 函数）、文件硬链接、快照、大小写不敏感与 Unicode 归一。它们让**路径图**变成 DAG，而不是让 inode 图变成 DAG。
-- 所以「一个目录挂在多个父下」在 inode 层是假命题；在路径层它是别名边。两者查询侧代价相同（scope 并上目标），写协议完全不同：别名是「加/删一条边」，不是「改一个父指针」。
+[Linux `symlink(7)`](https://man7.org/linux/man-pages/man7/symlink.7.html) 区分了硬链接和符号链接：后者保存目标路径，可以指向目录，也可以悬空。若子目录中的链接指回祖先，递归跟随会产生环。**无环是本研究对目录快照的输入约束**：只把选定且已确认无环的目录边纳入 DAG；不能把任意开启 follow 的文件系统直接当成 DAG。
 
 | 边 | 方向 | 闭合性 | 查询侧 | 写侧 |
 |---|---|---|---|---|
@@ -148,13 +159,13 @@ TrieHI 的定义默认两件事：一条路径唯一确定一个对象；因此 
 
 $$\mathrm{Reach}(v)=\mathrm{Local}(v)\cup\!\!\bigcup_{e=(v,w)\in E_c\cup E_a}\!\!\mathrm{Reach}(w),\qquad \mathrm{Scope}(p)=\bigcup_{v\in\rho(p)}\mathrm{Reach}(v)$$
 
-$\rho(p)$ 是路径 $p$ 解析出的节点集合（别名使它多值）。$|E_a|=0$ 时退化为 TrieHI 的 `Inc` 不变量；$|E_a|>0$ 时它是 DAG 上的可达性不动点。**式子不变，闭包与去重变了。**
+对固定快照和解析策略下的一条具体有效路径，$\rho(p)$ 取其解析到的目录节点构成的单元素集合；多个路径可以解析到同一节点。查询若显式给出多个起始目录，再对这些目录的可达集取并。在约定无环的边集上，树的 `Inc` 递推可以沿用，集合并会消除共享后代导致的重复命中。
 
 四个必须写死的语义开关：
 
 | 开关 | 取值 | 影响 |
 |---|---|---|
-| follow | nofollow / follow | nofollow 下路径图是树，TrieHI 精确；follow 下是可达性 |
+| follow | nofollow / follow | nofollow 不沿目录别名边展开；follow 将选定的别名边纳入可达性。两者均不改变文件的直接绑定关系。 |
 | 返回粒度 | 条目（路径）/ 对象（inode/内容） | 决定标签重数与去重口径 |
 | 递归 | 子树 / 仅直接子项 | 非递归只在「直接子项」层生效 |
 | 快照 | live / point-in-time | 链接在 crawl 与 query 之间变化时结果不同 |

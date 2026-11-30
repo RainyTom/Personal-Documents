@@ -85,3 +85,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-30 | slides | 50-writing/attribute-tree-range-search-v3.pptx：在 TrieHI 查询与 RFANN 之间加入 hnswlib v0.8.0 单层导航对照，标明节点资格、展开和输出区别，计数仅为手算示例。
 - 2026-11-30 | slides | 50-writing/attribute-tree-range-search-v4.pptx：重排为学术报告，补全 exact/ANN、混合过滤与路径展开的适用条件；文献移至对应页面，明确父子重复文件的位图反例与实验归因口径。
 - 2026-11-30 | design | 20-concepts/directory-scope-filtering.md：补充 TrieHI 静态 DAG 的节点字段、逆拓扑聚合和两种查询读法；澄清子聚合差集在祖先与后代重复绑定时失效。
+- 2026-11-30 | background | 20-concepts/directory-scope-filtering.md：补入 Bohrium 的共享目录背景与 Linux 手册依据，区分文件多绑定和目录多父，明确固定快照下按文件对象取 top-k 及无环输入约束。
