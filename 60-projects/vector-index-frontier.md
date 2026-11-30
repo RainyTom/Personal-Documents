@@ -86,6 +86,8 @@ flowchart TB
 | [[kim-2026-racorn]] | filtered | arXiv'26 | 桥机制修 ACORN 的结构性枯竭；DSM 无数字 | read |
 | [[wang-2026-directory-aware]] | filtered / dynamic | arXiv'26 | 目录语义做成算子；只优化元数据层，制品为空壳 | read |
 | [[zhou-2026-fs-memory]] | use/agent-memory | arXiv'26 | 评估论文：组织只买到检索经济性 | read |
+| [[zhang-2026-memorix]] | use/agent-memory | arXiv'26 | 历史目录视图可复用；未给出历史目录 ANN | read |
+| [[niksarli-2026-bitemporal-memory]] | use/agent-memory / filtered | arXiv'26 | 内容双时态；历史向量检索在全历史索引取候选后过滤 | read |
 | [Honeybee](https://arxiv.org/abs/2505.01538) | access-control | SIGMOD'26 | 角色级重叠分区 + 解析模型 + 贪心；13.5×/1.24× | skimmed |
 | [Veda/EffVeda](https://arxiv.org/abs/2605.01342) | access-control | arXiv'26 | 角色组合互斥块 + 访问格 copy/merge + pure-first 剪枝 | skimmed |
 | [SIEVE](https://www.vldb.org/pvldb/vol18/p4723-li.pdf) | access-control / filtered | PVLDB'25 | 按历史负载挑过滤组合建索引；未见过角色退化 | skimmed |
@@ -101,6 +103,7 @@ flowchart TB
 
 - 概念：[[multi-vector-retrieval]]、[[filtered-vector-search]]、[[directory-scope-filtering]]、[[filesystem-agent-memory]]
 - 上游问题来源：RAG 检索、agent 记忆（[[zhou-2026-fs-memory]]）、企业知识库
+- 时态共享记忆产品对照：[[letta-shared-memory]]、[[memory-engine-temporal-paths]]；四项证据对比见 [[filesystem-agent-memory#版本化共享记忆：本地材料对照]]。
 - 待建：`20-concepts/graph-ann`、`20-concepts/quantization-rabitq`、`20-concepts/candidate-generation`、`20-concepts/multi-metric-search`（前三块内容散在论文笔记里；第四个对应 [[ma-2026-sjg]] 打开的「加权多分量」问题族，词表暂无对应轴）
 - 想法：[[idea-scope-aligned-ann]]（静态层级 scope：让索引分区对齐 scope，而不是全局图 + 位图）
 - 实验：[[exp-20261128-dsq-triehi]]（TrieHI 发布数据集上的 DSQ：OV 基线 vs PE-ONLINE/PE-OFFLINE，含多归属差集失效证据）

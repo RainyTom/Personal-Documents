@@ -2,7 +2,7 @@
 type: concept
 status: solid
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-11-30
 aliases: [filesystem memory, agent memory as files, markdown memory store]
 sources: ["[[zhou-2026-fs-memory]]"]
 tags: [concept, agent-memory, filesystem]
@@ -62,6 +62,19 @@ tags: [concept, agent-memory, filesystem]
 2. **文件系统本身当索引**：grep/BM25 走文本，embedding 走 chunk 索引；文件树提供的是**可解释的导航**与**人工可编辑性**，不是召回率。
 
 工程取舍：文件系统赢在 inspectable / portable / 工具已就绪；输在没有事务、没有并发控制、没有一致性保证，规模上去后 scope 解析与重组成本会变成主要矛盾（这正是 [[directory-scope-filtering]] 想解决的问题）。
+
+## 版本化共享记忆：本地材料对照
+
+下列证据来自归档的论文、产品文档与可取得的源码。具体版本、哈希、页码及代码行号见各笔记；未启动系统或复现实验。
+
+| 系统 | 共享与时间的实际含义 | 向量检索边界 |
+|---|---|---|
+| [[letta-shared-memory]] | 多个 agent 挂接同一 Git 仓库，各自 checkout；提交历史记录仓库内容变化。 | 默认没有 MemFS 向量索引；可选扩展不等同于对历史挂接关系做 scoped ANN。 |
+| [[zhang-2026-memorix]] | 不可变 generation 能恢复历史目录成员和内容；同一 Derivation 可跨 Environment 复用。 | 论文允许挂载派生检索制品，但未给出历史目录内 ANN top-k；未找到可归属原型的公开源码。 |
+| [[memory-engine-temporal-paths]] | 当前记忆行仅有一个层级路径；事件历史记录每次变更时的路径。 | 服务端 SQL 支持当前子树带时间属性的向量搜索。查历史事件不会恢复当时整棵子树再排序。 |
+| [[niksarli-2026-bitemporal-memory]] | 内容版本同时记录事实有效时间和系统记录时间；没有目录成员边。 | 历史检索先在全历史 HNSW 取候选再按时间过滤；不是历史目录 scope 搜索。 |
+
+**用于 [[directory-scope-filtering]] 的判别查询：** 周一 `A` 已引用共享目录 `C`，周三才加入 `B → C`；记忆 `f` 始终直接挂在 `C`，内容不变。周五回查周二的 scope，应在 `A` 命中 `f`，在 `B` 不命中。这个例子只改变**目录边生效时间**，能区分“按对象时间过滤”与“恢复历史目录拓扑”。四项材料分别覆盖版本、共享或过滤，但本次阅读未核实其中有系统同时支持**同快照多父目录、历史可达性及按唯一记忆对象取向量 top-k**。
 
 ## 元观察
 
