@@ -10,7 +10,7 @@ venue: "Proceedings of the 1998 ACM SIGMOD International Conference on Managemen
 arxiv: ""
 doi: "10.1145/276304.276336"
 url: "https://doi.org/10.1145/276304.276336"
-pdf: "11-papers-pdf/filtered/chan-1998-bitmap-index-design.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/attribute/chan-1998-bitmap-index-design.pdf"
 code: ""
 rating: 4
 key_claim: "提出研究 selection-query bitmap 索引设计空间的统一框架，考察不同选择的磁盘空间与时间特征；摘要将设计空间描述为两个正交维度。"

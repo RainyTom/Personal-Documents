@@ -10,7 +10,7 @@ venue: "Proceedings of the 2004 ACM SIGMOD International Conference on Managemen
 arxiv: ""
 doi: "10.1145/1007568.1007686"
 url: "https://doi.org/10.1145/1007568.1007686"
-pdf: "11-papers-pdf/filtered/oneil-2004-ordpath.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/set/oneil-2004-ordpath.pdf"
 code: ""
 rating: 4
 key_claim: "摘要声明ORDPATH以压缩二进制标签支持文档序和祖先关系，并允许在XML树任意位置插入新节点而不重标任何旧节点。摘要还声明该方案实现于即将发布的Microsoft SQL Server版本；这是2004年论文的时点陈述。"

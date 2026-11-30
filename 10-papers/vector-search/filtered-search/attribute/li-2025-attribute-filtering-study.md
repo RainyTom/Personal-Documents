@@ -10,7 +10,7 @@ venue: "Proceedings of the ACM on Management of Data 3(6), Article 298"
 arxiv: "2508.16263"
 doi: "10.1145/3769763"
 url: "https://doi.org/10.1145/3769763"
-pdf: "11-papers-pdf/filtered/li-2025-attribute-filtering-study.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/attribute/li-2025-attribute-filtering-study.pdf"
 code: "https://github.com/lmccccc/FANNBench"
 rating: 3
 key_claim: "以统一接口和分类框架研究 Filtering ANN 的索引、剪枝、入口点和边过滤代价。"

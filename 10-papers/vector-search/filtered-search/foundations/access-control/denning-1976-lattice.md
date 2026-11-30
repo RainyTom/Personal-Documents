@@ -10,7 +10,7 @@ venue: "Communications of the ACM, 19(5), 236–243"
 arxiv: ""
 doi: "10.1145/360051.360056"
 url: "https://doi.org/10.1145/360051.360056"
-pdf: "11-papers-pdf/filtered/denning-1976-lattice.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/access-control/denning-1976-lattice.pdf"
 code: ""
 rating: 3
 key_claim: "用源自 security classes 的 lattice 结构刻画安全信息流需求，并以 information-flow semantics 论证它。"

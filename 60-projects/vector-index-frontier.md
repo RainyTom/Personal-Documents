@@ -66,11 +66,11 @@ flowchart TB
 
 | 对象 | 规则 | 例子 |
 |---|---|---|
-| 论文笔记 | `10-papers/<问题域>/<一作姓>-<年>-<关键词>` | `filtered/kim-2026-racorn` |
+| 论文笔记 | `10-papers/<问题域>/<一作姓>-<年>-<关键词>` | `vector-search/filtered-search/predicate-agnostic/kim-2026-racorn` |
 | 论文配图 | `attachments/fig-<论文slug>-<fig编号>.png` | `fig-kim-2026-racorn-1.png` |
 | 概念 | `20-concepts/<slug>` | `filtered-vector-search` |
 | 实验 | `40-experiments/exp-<YYYYMMDD>-<slug>` | — |
-| PDF | `11-papers-pdf/<问题域>/<论文slug>.pdf` | `11-papers-pdf/filtered/kim-2026-racorn.pdf` |
+| PDF | `11-papers-pdf/<问题域>/<论文slug>.pdf`；中文译本同目录加 `-cn` | `11-papers-pdf/vector-search/filtered-search/predicate-agnostic/kim-2026-racorn.pdf` |
 | 时空隐私论文 | `10-papers/spatiotemporal/privacy/<问题>/<论文slug>.md`；PDF 在 `11-papers-pdf/` 镜像同一层级 | `contact-tracing/lu-2025-epcqp`、`trajectory-matching/jiang-2026-ibftm` |
 
 > 关键词取方法名（首选）或问题名（次选），全小写；不复用已存在的 slug，先 `rg -l "<slug>"` 查重。
@@ -93,6 +93,11 @@ flowchart TB
 | [[niksarli-2026-bitemporal-memory]] | use/agent-memory / filtered | arXiv'26 | 内容双时态；历史向量检索在全历史索引取候选后过滤 | read |
 | [[zhong-2026-yolofs]] | use/agent-memory | SOSP'26 | 从文件误操作归纳可观测性与控制缺口，用暂存、快照和提交约束生效 | read |
 | [[margalit-2026-governed-shared-memory]] | use/agent-memory / access-control | arXiv'26 | 将共享记忆读写中的可见性、版本、溯源和传播变成可验证的语义 | read |
+| [[zhou-2026-chronos]] | use/agent-memory / dynamic | arXiv'26 | 文件、关系与向量存储共享分支可见性；不处理目录多父 | skimmed |
+| [[wu-2026-collabmem]] | use/agent-memory / eval | EMNLP'26 | 固定协作轨迹，诊断按角色读取、来源和版本 | skimmed |
+| [[kim-2026-matm]] | use/agent-memory | arXiv'26 | 跨 Agent 共享轨迹的 dense 召回与重排 | skimmed |
+| [[wang-2026-map-graph]] | use/agent-memory / access-control | arXiv'26 | 用派生谱系计算可读资格和信任；谱系边不是目录边 | skimmed |
+| [[pedada-2026-selective-persistent-memory]] | use/agent-memory | REALM'26 Workshop | 按工作区复用结构化任务约束与配置 | skimmed |
 | [Honeybee](https://arxiv.org/abs/2505.01538) | access-control | SIGMOD'26 | 角色级重叠分区 + 解析模型 + 贪心；13.5×/1.24× | skimmed |
 | [Veda/EffVeda](https://arxiv.org/abs/2605.01342) | access-control | arXiv'26 | 角色组合互斥块 + 访问格 copy/merge + pure-first 剪枝 | skimmed |
 | [SIEVE](https://www.vldb.org/pvldb/vol18/p4723-li.pdf) | access-control / filtered | PVLDB'25 | 按历史负载挑过滤组合建索引；未见过角色退化 | skimmed |

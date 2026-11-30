@@ -10,7 +10,7 @@ venue: "Proceedings of the 9th ACM Symposium on Access Control Models and Techno
 arxiv: ""
 doi: "10.1145/990036.990046"
 url: "https://doi.org/10.1145/990036.990046"
-pdf: "11-papers-pdf/filtered/fundulaki-2004-xpath-access-control.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/access-control/fundulaki-2004-xpath-access-control.pdf"
 code: ""
 rating: 5
 key_claim: "用 XPath 明确表述 XML 访问控制策略语义，使不同策略及实现可以比较。"

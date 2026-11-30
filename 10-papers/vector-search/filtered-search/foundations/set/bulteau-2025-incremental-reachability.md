@@ -10,7 +10,7 @@ venue: "23rd International Symposium on Experimental Algorithms (SEA 2025), LIPI
 arxiv: ""
 doi: "10.4230/LIPIcs.SEA.2025.9"
 url: "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SEA.2025.9"
-pdf: "11-papers-pdf/filtered/bulteau-2025-incremental-reachability.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/set/bulteau-2025-incremental-reachability.pdf"
 code: "https://doi.org/10.5281/zenodo.14792894"
 rating: 4
 key_claim: "摘要研究append-only DAG，将Jagadish静态索引与Felsner在线chain decomposition结合，使已存在节点的局部索引不因新增节点而改变；另提出更轻的anchor-based版本以调整时间/空间权衡。"

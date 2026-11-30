@@ -10,7 +10,7 @@ venue: "Software: Practice and Experience 46(5)"
 arxiv: "1402.6407"
 doi: "10.1002/spe.2325"
 url: "https://doi.org/10.1002/spe.2325"
-pdf: "11-papers-pdf/filtered/chambi-2016-roaring.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/set/chambi-2016-roaring.pdf"
 code: ""
 rating: 4
 key_claim: "用两级分块和稀疏/稠密容器表示整数集合，支持压缩集合的成员访问与逻辑运算。"

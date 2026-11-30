@@ -10,7 +10,7 @@ venue: "Computer, 29(2), 38–47"
 arxiv: ""
 doi: "10.1109/2.485845"
 url: "https://doi.org/10.1109/2.485845"
-pdf: "11-papers-pdf/filtered/sandhu-1996-rbac96.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/access-control/sandhu-1996-rbac96.pdf"
 code: ""
 rating: 4
 key_claim: "提出 RBAC 参考模型族；权限关联到角色、用户属于角色。"

@@ -10,7 +10,7 @@ venue: "33rd International Symposium on Computational Geometry (SoCG 2017), LIPI
 arxiv: ""
 doi: "10.4230/LIPIcs.SoCG.2017.28"
 url: "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2017.28"
-pdf: "11-papers-pdf/filtered/chan-2017-dynamic-orthogonal-range.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/range/chan-2017-dynamic-orthogonal-range.pdf"
 code: ""
 rating: 4
 key_claim: "研究二维动态正交范围 reporting，支持点的插入和删除；摘要报告 word-RAM 模型下查询与 amortized update 的理论界，而不是数据库或 ANN 基准结果。"

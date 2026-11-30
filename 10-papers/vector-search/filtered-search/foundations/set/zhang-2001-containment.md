@@ -10,7 +10,7 @@ venue: "Proceedings of the ACM SIGMOD International Conference on Management of 
 arxiv: ""
 doi: "10.1145/375663.375722"
 url: "https://doi.org/10.1145/375663.375722"
-pdf: "11-papers-pdf/filtered/zhang-2001-containment.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/set/zhang-2001-containment.pdf"
 code: ""
 rating: 5
 key_claim: "摘要比较专用倒排引擎与RDBMS原生执行containment queries，并把join算法和hardware cache utilization列为性能差异的原因；其结论不是一方在所有查询中更好。"

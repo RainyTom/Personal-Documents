@@ -10,7 +10,7 @@ venue: SIGMOD 2025
 arxiv: "2409.02571"
 doi: ""
 url: https://arxiv.org/abs/2409.02571
-pdf: 11-papers-pdf/filtered/xu-2024-irangegraph.pdf
+pdf: 11-papers-pdf/vector-search/filtered-search/range/xu-2024-irangegraph.pdf
 code: https://github.com/YuexuanXu7/iRangeGraph
 rating: 4
 key_claim: "只物化段树 O(log n) 层上的元素图，查询时按 RNG 规则即兴组装任意范围的专用图；空间 O(n·d·log n)，性能比理想专用索引慢 <2×"
@@ -33,7 +33,7 @@ tags: [paper, ann/filtered]
 - 每条目每层出现一次 → 每条目 O(log n) 个元素图；向量只存一份。
 - 静态；多属性扩展见 §4。
 
-## evidence（出处：中文译本 `11-papers-pdf/filtered/xu-2024-irangegraph-cn.md`）
+## evidence（出处：中文译本 `11-papers-pdf/vector-search/filtered-search/range/xu-2024-irangegraph-cn.md`）
 
 - 比理想专用索引（每范围一图，O(n²)）慢 **<2×** @0.9 recall（摘要）。
 - 总体优于现有方法（SeRF 家族压缩图、UNIFY 等）2–4×。

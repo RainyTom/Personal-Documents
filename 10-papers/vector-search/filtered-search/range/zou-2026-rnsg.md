@@ -10,7 +10,7 @@ venue: PVLDB 2026
 arxiv: "2603.12913"
 doi: "10.14778/3828612.3828636"
 url: https://arxiv.org/abs/2603.12913
-pdf: 11-papers-pdf/filtered/zou-2026-rnsg.pdf
+pdf: 11-papers-pdf/vector-search/filtered-search/range/zou-2026-rnsg.pdf
 code: https://github.com/fallleaves01/R-NSG
 rating: 4
 key_claim: "RRNG 单图同时满足单调可搜索性与结构遗传性——任意范围诱导子图仍是合法 RRNG，可直接在 scope 子图上束搜索；SIFT1M 0.95 recall 5645 QPS，存储比 iRangeGraph/UNIFY 少 3.9–23.4×"
@@ -33,7 +33,7 @@ tags: [paper, ann/filtered]
 - 查询：给定范围，直接在图上束搜索；出边按属性间隙排序可快速跳过范围外邻居（节点生成技术）。
 - 静态；单属性全序假设（论文未给多属性）。
 
-## evidence（出处：中文译本 `11-papers-pdf/filtered/zou-2026-rnsg-cn.md`）
+## evidence（出处：中文译本 `11-papers-pdf/vector-search/filtered-search/range/zou-2026-rnsg-cn.md`）
 
 - SIFT1M 0.95 recall：**5645 QPS**，vs iRangeGraph 2805（2×）、UNIFY 1401（4×）。
 - 索引大小（WIT）：**0.38GB** vs iRangeGraph 1.5GB、UNIFY 8.9GB（3.9–23.4× 更省）。

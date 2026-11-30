@@ -39,7 +39,17 @@ tags: [project, ann/filtered, ann/access-control]
 | 权限与分级 | [[damiani-2002-xml-access-control]] | XML 安全 | 结构/内容细粒度授权；仅摘要，PDF 未获取 |
 | 权限与分级 | [[fundulaki-2004-xpath-access-control]] | XML 安全/查询语义 | local/recursive 与允许/拒绝冲突解析 |
 
-原文及正式 DOI、作者、年份、阅读章节、适用前提均在各笔记中；PDF 位于 `11-papers-pdf/filtered/`。Damiani 2002 的官方 PDF 返回 HTTP 403，笔记保留摘要与入口，pdf 字段为空。Agrawal 1989 与 Denning 1976 的扫描原件已下载，但正文文本未成功读取，只记摘要。
+笔记与 PDF 分别归在 `10-papers/vector-search/filtered-search/` 和 `11-papers-pdf/vector-search/filtered-search/`，两边同层；`foundations/` 放支持向量过滤设计的非 ANN 文献。Damiani 2002 官方 PDF 返回 HTTP 403，保留原文入口，`pdf` 字段为空。Agrawal 1989 与 Denning 1976 已归档扫描原件，目前只记摘要。
+
+| 子目录 | 主分类口径 | 代表笔记 |
+| --- | --- | --- |
+| `range` | 有序数值上的单区间或多区间 | [[xu-2024-irangegraph]]、[[zou-2026-rnsg]] |
+| `attribute` | 属性值及复合元数据谓词 | [[li-2025-attribute-filtering-study]] |
+| `set` | 查询先确定允许的 ID 集合，再在集合内排序；包含目录 scope | [[wang-2026-directory-aware]] |
+| `predicate-agnostic` | 向量索引不为指定谓词预建专用结构，查询时接收资格谓词 | [[patel-2024-acorn]]、[[kim-2026-racorn]] |
+| `foundations` | 范围数据结构、属性索引、集合位图与结构/权限语义；不计作 ANN | [[chan-2017-dynamic-orthogonal-range]]、[[chambi-2016-roaring]]、[[pang-2019-zanzibar]] |
+
+前三类按候选约束归档；`predicate-agnostic` 按执行机制归档，能接收前三类谓词。每篇按主要贡献放一处。
 
 ## 先精读三篇
 

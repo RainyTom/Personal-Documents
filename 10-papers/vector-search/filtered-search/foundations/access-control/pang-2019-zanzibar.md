@@ -10,7 +10,7 @@ venue: "2019 USENIX Annual Technical Conference (USENIX ATC 19), 33–46"
 arxiv: ""
 doi: ""
 url: "https://www.usenix.org/conference/atc19/presentation/pang"
-pdf: "11-papers-pdf/filtered/pang-2019-zanzibar.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/access-control/pang-2019-zanzibar.pdf"
 code: ""
 rating: 4
 key_claim: "设计、实现并部署用于存储和评估 ACL 的全球系统；授权判定尊重用户操作因果顺序，以处理 ACL 与内容变化。"

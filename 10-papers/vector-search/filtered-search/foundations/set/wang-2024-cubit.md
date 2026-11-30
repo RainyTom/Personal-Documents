@@ -10,7 +10,7 @@ venue: "Proceedings of the VLDB Endowment 18(2)"
 arxiv: "2410.16929"
 doi: "10.14778/3705829.3705854"
 url: "https://doi.org/10.14778/3705829.3705854"
-pdf: "11-papers-pdf/filtered/wang-2024-cubit.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/set/wang-2024-cubit.pdf"
 code: "https://github.com/junchangwang/CUBIT"
 rating: 5
 key_claim: "提出 Concurrent Updatable Bitmap indexing，以 horizontal bitwise updates、轻量快照与 latch-free consolidation 支持可并发的实时更新。摘要明确称查询有 wait-free progress guarantee。"

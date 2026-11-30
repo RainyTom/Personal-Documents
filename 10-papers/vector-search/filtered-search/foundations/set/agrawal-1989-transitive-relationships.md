@@ -10,7 +10,7 @@ venue: "ACM SIGMOD Record 18(2), SIGMOD 1989 proceedings"
 arxiv: ""
 doi: "10.1145/66926.66950"
 url: "https://sigmodrecord.org/1989/06/15/efficient-management-of-transitive-relationships-in-large-data-and-knowledge-bases/"
-pdf: "11-papers-pdf/filtered/agrawal-1989-transitive-relationships.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/set/agrawal-1989-transitive-relationships.pdf"
 code: ""
 rating: 3
 key_claim: "摘要主张将传递闭包以压缩且局部的方式显式存储，并使base relation更新能够增量传播。"

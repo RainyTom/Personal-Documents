@@ -10,7 +10,7 @@ venue: "ACM Transactions on Database Systems 31(1)"
 arxiv: ""
 doi: "10.1145/1132863.1132864"
 url: "https://doi.org/10.1145/1132863.1132864"
-pdf: "11-papers-pdf/filtered/wu-2006-wah.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/set/wu-2006-wah.pdf"
 code: ""
 rating: 4
 key_claim: "提出 WAH 字对齐压缩位图，并分析压缩态集合运算与一维范围查询的代价。"

@@ -10,7 +10,7 @@ venue: "Proceedings of the ACM on Programming Languages, 8(OOPSLA1), Article 118
 arxiv: "2403.04651"
 doi: "10.1145/3649835"
 url: "https://doi.org/10.1145/3649835"
-pdf: "11-papers-pdf/filtered/cutler-2024-cedar.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/access-control/cutler-2024-cedar.pdf"
 code: "https://github.com/cedar-policy/cedar"
 rating: 4
 key_claim: "将授权逻辑外置为策略，由 Cedar evaluation engine 决定访问；支持 RBAC、ABAC、ReBAC，并以类型验证与形式化分析辅助策略安全性。"

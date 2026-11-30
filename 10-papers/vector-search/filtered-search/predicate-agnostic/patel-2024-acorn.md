@@ -10,7 +10,7 @@ venue: "Proceedings of the ACM on Management of Data 2(3), Article 120"
 arxiv: "2403.04871"
 doi: "10.1145/3654923"
 url: "https://doi.org/10.1145/3654923"
-pdf: "11-papers-pdf/filtered/patel-2024-acorn.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/predicate-agnostic/patel-2024-acorn.pdf"
 code: "https://github.com/stanford-futuredata/ACORN"
 rating: 3
 key_claim: "基于 HNSW 的 predicate subgraph traversal 支持 predicate-agnostic 混合向量与结构化谓词查询。"

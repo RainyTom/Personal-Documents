@@ -10,7 +10,7 @@ venue: "Combinatorial Pattern Matching (CPM 2012), Lecture Notes in Computer Sci
 arxiv: ""
 doi: "10.1007/978-3-642-31265-6_2"
 url: "https://link.springer.com/chapter/10.1007/978-3-642-31265-6_2"
-pdf: "11-papers-pdf/filtered/navarro-2012-wavelet-trees-for-all.pdf"
+pdf: "11-papers-pdf/vector-search/filtered-search/foundations/range/navarro-2012-wavelet-trees-for-all.pdf"
 code: ""
 rating: 4
 key_claim: "wavelet tree 可被视为序列、重排或点网格的表示；其空间可适应所编码数据的不同熵度量。摘要定位为 survey，不是声称发明 wavelet tree 的原始论文。"
