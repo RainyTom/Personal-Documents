@@ -100,3 +100,5 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md：聚焦 TencentDB 团队级记忆中心，按源码区分四种共享可见性和 Agent 绑定。
 - 2026-11-30 | concept | 20-concepts/tencentdb-agent-memory.md：按固定提交归档团队级记忆装配、向量化、跨 Agent 召回及后端索引；从项目、文件系统记忆概念和草稿链接。
 - 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md、20-concepts/directory-scope-filtering.md：明确目录多父与文件单归属的主设定，补场景成立条件、历史与更新判别用例。
+- 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md、20-concepts/directory-scope-filtering.md：归档规范树与别名表的统一多范围方案，记录目录多父和文件多归属的实验口径。
+- 2026-11-30 | figure | 50-writing/draft-team-memory-dag-search.md、attachments/fig-team-memory-link-multi-range.svg：用 Orion 与 ARXIV-Dir 双场景 SVG 展示链接如何转成多范围查询。
