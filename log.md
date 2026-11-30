@@ -94,3 +94,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md：整理 Team Memory 的 DAG 共享动机、工业架构、树与 DAG 检索及参考文献；关联项目阅读入口。
 - 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md：改为图解稿，绘制目录拓扑、写入发布、系统接口、索引与检索路径；新增区间碎片 SVG，保留参考文献。
 - 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md：用四张 SVG 替换 Mermaid，以 Orion 复用 Atlas 历史手册、私有追加版本及跨快照搜索为贯穿案例。
+- 2026-11-30 | writing | 50-writing/draft-team-memory-dag-search.md：改用相对路径 SVG；补递归/非递归 DSQ、DFS 先序范围图、ARXIV-Dir 学科绑定分布和 Local bitmap 反例。
