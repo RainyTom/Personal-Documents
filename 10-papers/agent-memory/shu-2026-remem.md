@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "REMem: Reasoning with Episodic Memory in Language Agent"
+title: "REMem: Reasoning with Episodic Memory in Language Agent ｜ REMem：语言智能体中的情景记忆推理"
 authors: ["Yiheng Shu","Saisri Padmaja Jonnalagedda","Xiang Gao","Bernal Jiménez Gutiérrez","Weijian Qi","Kamalika Das","Huan Sun","Yu Su"]
 year: 2026
 venue: ICLR

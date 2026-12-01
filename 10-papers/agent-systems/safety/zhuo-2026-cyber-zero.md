@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Cyber-Zero: Training Cybersecurity Agents without Runtime"
+title: "Cyber-Zero: Training Cybersecurity Agents without Runtime ｜ Cyber-Zero：无需运行时训练网络安全代理"
 authors: ["Terry Yue Zhuo","Dingmin Wang","Hantian Ding","Varun Kumar","Zijian Wang"]
 year: 2026
 venue: ICLR

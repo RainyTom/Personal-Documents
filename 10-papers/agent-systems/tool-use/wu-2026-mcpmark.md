@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MCPMark: A Benchmark for Stress-Testing Realistic and Comprehensive MCP Use"
+title: "MCPMark: A Benchmark for Stress-Testing Realistic and Comprehensive MCP Use ｜ MCPMark：用于压力测试真实且全面的MCP使用情况的基准"
 authors: ["Zijian Wu","Xiangyan Liu","xinyuan zhang","Lingjun Chen","Fanqing Meng","Lingxiao Du","Yiran Zhao","Fanshi Zhang","Yaoqi Ye","Jiawei Wang","Zirui Wang","Jinjie Ni","Yufan Yang","Arvin Xu","Michael Qizhe Shieh"]
 year: 2026
 venue: ICLR

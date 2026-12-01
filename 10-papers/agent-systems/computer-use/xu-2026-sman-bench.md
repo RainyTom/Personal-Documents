@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "SMAN-Bench: A Cross-System Benchmark for Mobile Agents under Single- and Multi-path, Ambiguous, and Noisy Tasks"
+title: "SMAN-Bench: A Cross-System Benchmark for Mobile Agents under Single- and Multi-path, Ambiguous, and Noisy Tasks ｜ SMAN-Bench：单路径、多路径、模糊和噪声任务下移动代理的跨系统基准测试"
 authors: ["Weikai Xu","Zhizheng Jiang","Yuxuan Liu","Pengzhi Gao","Wei Liu","Jian Luan","Yunxin Liu","Yuanchun Li","Bin Wang","Bo An"]
 year: 2026
 venue: ICLR

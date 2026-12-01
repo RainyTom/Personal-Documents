@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Can Language Models Discover Scaling Laws?"
+title: "Can Language Models Discover Scaling Laws? ｜ 语言模型能否发现缩放定律？"
 authors: ["Haowei Lin","Haotian Ye","Wenzheng Feng","Quzhe Huang","Yujun Li","Hubert Lim","Zhengrui Li","Xiangyu Wang","Jianzhu Ma","Yitao Liang","James Zou"]
 year: 2026
 venue: ICLR

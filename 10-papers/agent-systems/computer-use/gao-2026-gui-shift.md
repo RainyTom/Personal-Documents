@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "GUI-Shift: Enhancing VLM-Based GUI Agents through Self-supervised Reinforcement Learning"
+title: "GUI-Shift: Enhancing VLM-Based GUI Agents through Self-supervised Reinforcement Learning ｜ GUI-Shift：通过自监督强化学习提升基于视觉语言模型的GUI智能体"
 authors: ["Longxi Gao","Li Zhang","Pengzhi Gao","Wei Liu","Jian Luan","Mengwei Xu"]
 year: 2026
 venue: ICLR

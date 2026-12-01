@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "OSWorld-MCP: Benchmarking MCP Tool Invocation In Computer-Use Agents"
+title: "OSWorld-MCP: Benchmarking MCP Tool Invocation In Computer-Use Agents ｜ OSWorld-MCP：计算机使用代理中MCP工具调用的基准测试"
 authors: ["Hongrui Jia","Jitong Liao","Xi Zhang","Haiyang Xu","Tianbao Xie","Chaoya Jiang","Ming Yan","Si Liu","Wei Ye","Fei Huang"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Trade in Minutes! Rationality-Driven Agentic System for Quantitative Financial Trading"
+title: "Trade in Minutes! Rationality-Driven Agentic System for Quantitative Financial Trading ｜ 交易分钟！用于量化金融交易的理性驱动智能系统"
 authors: ["Zifan Song","Kaitao Song","Guosheng Hu","Ding Qi","Junyao Gao","Xiaohua Wang","Dongsheng Li","Cairong Zhao"]
 year: 2026
 venue: ICLR

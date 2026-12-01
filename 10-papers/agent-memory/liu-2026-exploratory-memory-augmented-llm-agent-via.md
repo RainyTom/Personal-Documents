@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Exploratory Memory-Augmented LLM Agent via Hybrid On- and Off-Policy Optimization"
+title: "Exploratory Memory-Augmented LLM Agent via Hybrid On- and Off-Policy Optimization ｜ 基于同策略与异策略混合优化的探索式记忆增强大语言模型智能体"
 authors: ["Zeyuan Liu","Jeonghye Kim","Xufang Luo","Dongsheng Li","Yuqing Yang"]
 year: 2026
 venue: ICLR

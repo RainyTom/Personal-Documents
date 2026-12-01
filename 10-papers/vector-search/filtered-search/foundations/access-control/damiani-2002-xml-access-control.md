@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "A fine-grained access control system for XML documents"
+updated: 2026-12-01
+title: "A fine-grained access control system for XML documents ｜ XML文档细粒度访问控制系统"
 authors: ["Ernesto Damiani","Sabrina De Capitani di Vimercati","Stefano Paraboschi","Pierangela Samarati"]
 year: 2002
 venue: "ACM Transactions on Information and System Security 5(2)"

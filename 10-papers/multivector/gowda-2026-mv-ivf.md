@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-22
-updated: 2026-11-22
-title: "MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering"
+updated: 2026-12-01
+title: "MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering ｜ MV-IVF：通过多向量聚类实现多向量检索"
 authors: [Gowda, Dhulipala, Gottesbüren, Jayaram]
 year: 2026
 venue: "arXiv preprint (cs.IR)"

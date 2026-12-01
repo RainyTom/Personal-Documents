@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MobileIPL: Enhancing Mobile Agents Thinking Process via Iterative Preference Learning"
+title: "MobileIPL: Enhancing Mobile Agents Thinking Process via Iterative Preference Learning ｜ MobileIPL：通过迭代偏好学习提升移动智能体思维过程"
 authors: ["Kun Huang","Weikai Xu","Yuxuan Liu","Quandong Wang","Pengzhi Gao","Wei Liu","Jian Luan","Bin Wang","Bo An"]
 year: 2026
 venue: ICLR

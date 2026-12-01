@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "An Information Theoretic Perspective on Agentic System Design"
+title: "An Information Theoretic Perspective on Agentic System Design ｜ 智能体系统设计的信息论视角"
 authors: ["Shizhe He","Avanika Narayan","Ishan S. Khare","Scott Linderman","Christopher Re","Dan Biderman"]
 year: 2026
 venue: ICLR

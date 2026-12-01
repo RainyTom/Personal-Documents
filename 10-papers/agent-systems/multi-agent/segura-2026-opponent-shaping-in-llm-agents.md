@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Opponent Shaping in LLM Agents"
+title: "Opponent Shaping in LLM Agents ｜ 大语言模型代理中的对手塑造"
 authors: ["Marta Emili García Segura","Stephen Hailes","Mirco Musolesi"]
 year: 2026
 venue: ICLR

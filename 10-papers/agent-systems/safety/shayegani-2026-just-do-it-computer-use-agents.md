@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Just Do It!? Computer-Use Agents Exhibit Blind Goal-Directedness"
+title: "Just Do It!? Computer-Use Agents Exhibit Blind Goal-Directedness ｜ “只管做！”计算机使用代理展现出盲目目标导向性"
 authors: ["Erfan Shayegani","Keegan Hines","Yue Dong","Nael Abu-Ghazaleh","Roman Lutz","Spencer Whitehead","Vidhisha Balachandran","Besmira Nushi","Vibhav Vineet"]
 year: 2026
 venue: ICLR

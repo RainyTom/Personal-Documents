@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "FlowSearcher: Synthesizing Memory-Guided Agentic Workflows for Web Information Seeking"
+title: "FlowSearcher: Synthesizing Memory-Guided Agentic Workflows for Web Information Seeking ｜ FlowSearcher：基于记忆的指导式智能工作流生成，用于网络信息搜索"
 authors: ["Keyi Xiang","Zeyu Feng","Zhuoyi Lin","Yueming Lyu","Shi Boyuan","Yew-Soon Ong","Ivor Tsang","Haiyan Yin"]
 year: 2026
 venue: ICLR

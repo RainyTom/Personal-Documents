@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "WebSeer: Training Deeper Search Agents through Reinforcement Learning with Self-Reflection"
+title: "WebSeer: Training Deeper Search Agents through Reinforcement Learning with Self-Reflection ｜ WebSeer：通过自我反思强化学习训练更深入的搜索智能体"
 authors: ["Guanzhong He","Zhen Yang","Jinxin Liu","Bin Xu","Lei Hou","Juanzi Li"]
 year: 2026
 venue: ICLR

@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Attribute Filtering in Approximate Nearest Neighbor Search: An In-depth Experimental Study"
+updated: 2026-12-01
+title: "Attribute Filtering in Approximate Nearest Neighbor Search: An In-depth Experimental Study ｜ 近似最近邻搜索中的属性筛选：深入实验研究"
 authors: ["Mocheng Li","Xiao Yan","Baotong Lu","Yue Zhang","James Cheng","Chenhao Ma"]
 year: 2025
 venue: "Proceedings of the ACM on Management of Data 3(6), Article 298"

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ToolTree: Efficient LLM Tool Planning via Dual-Feedback Monte Carlo Tree Search and Bidirectional Pruning"
+title: "ToolTree: Efficient LLM Tool Planning via Dual-Feedback Monte Carlo Tree Search and Bidirectional Pruning ｜ ToolTree：通过双反馈蒙特卡洛树搜索与双向修剪实现高效LLM工具规划"
 authors: ["Shuo Yang","Caren Han","Yihao Ding","Shuhe Wang","Eduard Hovy"]
 year: 2026
 venue: ICLR

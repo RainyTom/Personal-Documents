@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "SCUBA: Salesforce Computer Use Benchmark"
+title: "SCUBA: Salesforce Computer Use Benchmark ｜ SCUBA：Salesforce 计算机使用基准"
 authors: ["Yutong Dai","Krithika Ramakrishnan","Jing Gu","Matthew Fernandez","Yanqi Luo","Viraj Prabhu","Zhenyu Hu","silvio savarese","Caiming Xiong","Zeyuan Chen","Ran Xu"]
 year: 2026
 venue: ICLR

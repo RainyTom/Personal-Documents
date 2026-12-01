@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "VitaBench: Benchmarking LLM Agents with Versatile Interactive Tasks in Real-world Applications"
+title: "VitaBench: Benchmarking LLM Agents with Versatile Interactive Tasks in Real-world Applications ｜ VitaBench：基于真实应用场景的多功能交互式任务评估大型语言模型智能体"
 authors: ["Wei He","Yueqing Sun","Hongyan Hao","Xueyuan Hao","Zhikang Xia","Qi GU","Hui Su","Xunliang Cai"]
 year: 2026
 venue: ICLR

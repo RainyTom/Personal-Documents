@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "AlphaAgentEvo: Evolution-Oriented Alpha Mining via Self-Evolving Agentic Reinforcement Learning"
+title: "AlphaAgentEvo: Evolution-Oriented Alpha Mining via Self-Evolving Agentic Reinforcement Learning ｜ AlphaAgentEvo：通过自我演化智能强化学习实现的进化导向式Alpha采矿"
 authors: ["Ziyi Tang","Xuexiong Yin","Weixing Chen","Zechuan Chen","Yongsen Zheng","Wenxuan Ye","Keze Wang","Liang Lin"]
 year: 2026
 venue: ICLR

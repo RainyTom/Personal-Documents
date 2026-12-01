@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization"
+updated: 2026-12-01
+title: "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization ｜ Cedar：一种用于表达性、快速、安全且可分析授权的新语言"
 authors: ["Joseph W. Cutler","Craig Disselkoen","Aaron Eline","Shaobo He","Kyle Headley","Michael Hicks","Kesha Hietala","Eleftherios Ioannidis","John Kastner","Anwar Mamat","Darin McAdams","Matt McCutchen","Neha Rungta","Emina Torlak","Andrew M. Wells"]
 year: 2024
 venue: "Proceedings of the ACM on Programming Languages, 8(OOPSLA1), Article 118"

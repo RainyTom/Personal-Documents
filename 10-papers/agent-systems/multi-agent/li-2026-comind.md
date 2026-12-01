@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "CoMind: Towards Community-Driven Agents for Machine Learning Engineering"
+title: "CoMind: Towards Community-Driven Agents for Machine Learning Engineering ｜ CoMind：面向机器学习工程社区驱动智能体"
 authors: ["Sijie Li","Weiwei Sun","Shanda Li","Ameet Talwalkar","Yiming Yang"]
 year: 2026
 venue: ICLR

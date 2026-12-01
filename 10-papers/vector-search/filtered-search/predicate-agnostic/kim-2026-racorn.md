@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-19
-updated: 2026-11-19
-title: "RACORN: Robust Predicate-Agnostic Filtered Vector Search under Extreme Selectivity"
+updated: 2026-12-01
+title: "RACORN: Robust Predicate-Agnostic Filtered Vector Search under Extreme Selectivity ｜ RACORN：极端选择率下的稳健谓词无关过滤向量搜索"
 authors: [Kim, Choe]
 year: 2026
 venue: arXiv preprint (cs.DB)

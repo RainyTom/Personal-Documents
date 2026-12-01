@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "KRAMABENCH: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes"
+title: "KRAMABENCH: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes ｜ KRAMABENCH：数据湖上数据到洞察流程的AI系统基准测试"
 authors: ["Eugenie Lai","Gerardo Vitagliano","Ziyu Zhang","Om Chabra","SIVAPRASAD SUDHIR","Anna Zeng","Anton A. Zabreyko","Chenning Li","Ferdi Kossmann","Jialin Ding","Jun Chen","Markos Markakis","Matthew Russo","Weiyang Wang","Ziniu Wu","Mike Cafarella","Lei Cao","Samuel Madden","Tim Kraska"]
 year: 2026
 venue: ICLR

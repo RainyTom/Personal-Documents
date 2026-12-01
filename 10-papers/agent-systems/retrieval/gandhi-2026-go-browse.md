@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Go-Browse: Training Web Agents with Structured Exploration"
+title: "Go-Browse: Training Web Agents with Structured Exploration ｜ Go-Browse：使用结构化探索训练网页智能体"
 authors: ["Apurva Gandhi","Graham Neubig"]
 year: 2026
 venue: ICLR

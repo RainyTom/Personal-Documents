@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "IR-Agent: Expert-Inspired LLM Agents for Structure Elucidation from Infrared Spectra"
+title: "IR-Agent: Expert-Inspired LLM Agents for Structure Elucidation from Infrared Spectra ｜ IR-Agent：结构解析方法"
 authors: ["Heewoong Noh","Namkyeong Lee","Gyoung S. Na","Kibum Kim","Chanyoung Park"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "AgentFold: Long-Horizon Web Agents with Proactive Context Folding"
+title: "AgentFold: Long-Horizon Web Agents with Proactive Context Folding ｜ AgentFold：具有主动上下文折叠功能的长期网络智能体"
 authors: ["Rui Ye","Zhongwang Zhang","Kuan Li","Huifeng Yin","Zhengwei Tao","Yida Zhao","Liangcai Su","Liwen Zhang","Zile Qiao","Xinyu Wang","Pengjun Xie","Fei Huang","Jingren Zhou","Siheng Chen","Yong Jiang"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "OmniActor: A Generalist GUI and Embodied Agent for 2D&3D Worlds"
+title: "OmniActor: A Generalist GUI and Embodied Agent for 2D&3D Worlds ｜ OmniActor：适用于2D和3D世界的通用GUI与具身智能体"
 authors: ["Longrong Yang","Zhixiong Zeng","Yufeng Zhong","Huang Jing","Liming Zheng","Lei Chen","Haibo Qiu","Zequn Qin","Lin Ma","Xi Li"]
 year: 2026
 venue: ICLR

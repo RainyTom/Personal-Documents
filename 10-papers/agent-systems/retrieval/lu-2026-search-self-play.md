@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Search Self-Play: Pushing the Frontier of Agent Capability without Supervision"
+title: "Search Self-Play: Pushing the Frontier of Agent Capability without Supervision ｜ 搜索自我玩耍：在无监督情况下推动智能体能力前沿"
 authors: ["Hongliang Lu","Yuhang Wen","Pengyu Cheng","Ruijin Ding","Jiaqi Guo","Haotian Xu","Chutian Wang","Haonan Chen","xiaoxi jiang","guanjunjiang"]
 year: 2026
 venue: ICLR

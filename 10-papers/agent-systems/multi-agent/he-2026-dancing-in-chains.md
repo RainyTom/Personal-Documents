@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Dancing in Chains: Strategic Persuasion in Academic Rebuttal via Theory of Mind"
+title: "Dancing in Chains: Strategic Persuasion in Academic Rebuttal via Theory of Mind ｜ 链式舞蹈：通过心智理论实现学术反驳中的策略性说服"
 authors: ["Zhitao He","Zongwei LYU","Yi R. Fung"]
 year: 2026
 venue: ICLR

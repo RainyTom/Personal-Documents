@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "VideoMind: A Chain-of-LoRA Agent for Temporal-Grounded Video Reasoning"
+title: "VideoMind: A Chain-of-LoRA Agent for Temporal-Grounded Video Reasoning ｜ VideoMind：一种用于时间约束视频推理的链式LoRA智能体"
 authors: ["Ye Liu","Kevin Qinghong Lin","Chang Wen Chen","Mike Zheng Shou"]
 year: 2026
 venue: ICLR

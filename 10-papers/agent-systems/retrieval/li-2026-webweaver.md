@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "WebWeaver: Structuring Web-Scale Evidence with Dynamic Outlines for Open-Ended Deep Research"
+title: "WebWeaver: Structuring Web-Scale Evidence with Dynamic Outlines for Open-Ended Deep Research ｜ WebWeaver：通过动态大纲构建网络规模证据以支持开放式深度研究"
 authors: ["Zijian Li","Xin Guan","Bo Zhang","Shen Huang","Houquan Zhou","Shaopeng Lai","Ming Yan","Yong Jiang","Pengjun Xie","Fei Huang","Jun Zhang","Jingren Zhou"]
 year: 2026
 venue: ICLR

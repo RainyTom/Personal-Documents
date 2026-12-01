@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "LLMs are Greedy Agents: Effects of RL Fine-tuning on Decision-Making Abilities"
+title: "LLMs are Greedy Agents: Effects of RL Fine-tuning on Decision-Making Abilities ｜ 大型语言模型是贪婪代理：强化学习微调对决策能力的影响"
 authors: ["Thomas Schmied","Jörg Bornschein","Jordi Grau-Moya","Markus Wulfmeier","Razvan Pascanu"]
 year: 2026
 venue: ICLR

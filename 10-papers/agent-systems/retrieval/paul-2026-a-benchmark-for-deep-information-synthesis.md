@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "A Benchmark for Deep Information Synthesis"
+title: "A Benchmark for Deep Information Synthesis ｜ 深度信息合成的基准测试"
 authors: ["Debjit Paul","Daniel Murphy","Milan Gritta","Ronald Cardenas","Victor Prokhorov","Lena Sophia Bolliger","Aysim Toker","Roy Miles","Andreea-Maria Oncescu","Jasivan Alex Sivakumar","Philipp Borchert","Ismail Elezi","Meiru Zhang","Ka Yiu Lee","Guchun Zhang","Jun Wang","Gerasimos Lampouras"]
 year: 2026
 venue: ICLR

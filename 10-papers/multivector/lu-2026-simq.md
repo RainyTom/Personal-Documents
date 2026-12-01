@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-19
-updated: 2026-11-19
-title: "SIMQ: A Single Graph-based Index for Multi-Vector Query"
+updated: 2026-12-01
+title: "SIMQ: A Single Graph-based Index for Multi-Vector Query ｜ SIMQ：一种用于多向量查询的单图索引"
 authors: [Lu, Jin, Zhong, Cheng, Wang, Li, Chen, Chen, Xi, Shen]
 year: 2026
 venue: arXiv preprint (cs.IR)

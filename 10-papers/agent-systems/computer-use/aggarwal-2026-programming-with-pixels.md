@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Programming with Pixels: Can Computer-Use Agents do Software Engineering?"
+title: "Programming with Pixels: Can Computer-Use Agents do Software Engineering? ｜ 像素编程：计算机使用智能体能否进行软件工程？"
 authors: ["Pranjal Aggarwal","Sean Welleck"]
 year: 2026
 venue: ICLR

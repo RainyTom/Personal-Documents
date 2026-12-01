@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Zanzibar: Google’s Consistent, Global Authorization System"
+updated: 2026-12-01
+title: "Zanzibar: Google’s Consistent, Global Authorization System ｜ Zanzibar：谷歌的一致全球授权系统"
 authors: ["Ruoming Pang","Ramón Cáceres","Mike Burrows","Zhifeng Chen","Pratik Dave","Nathan Germer","Alexander Golynski","Kevin Graney","Nina Kang","Lea Kissner","Jeffrey L. Korn","Abhishek Parmar","Christina D. Richards","Mengzhi Wang"]
 year: 2019
 venue: "2019 USENIX Annual Technical Conference (USENIX ATC 19), 33–46"

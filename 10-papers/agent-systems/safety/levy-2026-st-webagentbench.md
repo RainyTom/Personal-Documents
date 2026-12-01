@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents"
+title: "ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents ｜ ST-WebAgentBench：用于评估Web代理安全性与可信度的基准测试"
 authors: ["Ido Levy","Ben wiesel","Sami Marreed","Alon Oved","Avi Yaeli","Segev Shlomov"]
 year: 2026
 venue: ICLR

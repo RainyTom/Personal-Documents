@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Scaling Synthetic Task Generation for Agents via Exploration"
+title: "Scaling Synthetic Task Generation for Agents via Exploration ｜ 通过探索为智能体扩展合成任务生成规模"
 authors: ["Ram Ramrakhya","Andrew Szot","Omar Attia","Bogdan Mazoure","Anh Tuan Nguyen","Yuhao Yang","Zhe Gan","Harsh Agrawal","Alexander T Toshev"]
 year: 2026
 venue: ICLR

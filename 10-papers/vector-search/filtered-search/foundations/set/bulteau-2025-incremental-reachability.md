@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Incremental Reachability Index"
+updated: 2026-12-01
+title: "Incremental Reachability Index ｜ 增量可达性指数"
 authors: ["Laurent Bulteau","Pierre-Yves David","Florian Horn","Euxane Tran-Girard"]
 year: 2025
 venue: "23rd International Symposium on Experimental Algorithms (SEA 2025), LIPIcs 338"

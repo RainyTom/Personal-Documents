@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "On Supporting Containment Queries in Relational Database Management Systems"
+updated: 2026-12-01
+title: "On Supporting Containment Queries in Relational Database Management Systems ｜ 关系型数据库管理系统中支持包含查询"
 authors: ["Chun Zhang","Jeffrey Naughton","David DeWitt","Qiong Luo","Guy Lohman"]
 year: 2001
 venue: "Proceedings of the ACM SIGMOD International Conference on Management of Data (SIGMOD 2001)"

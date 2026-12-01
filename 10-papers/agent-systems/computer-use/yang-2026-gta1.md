@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "GTA1: GUI Test-time Scaling Agent"
+title: "GTA1: GUI Test-time Scaling Agent ｜ GTA1：GUI测试时间缩放代理"
 authors: ["Yan Yang","Dongxu Li","Yutong Dai","Yuhao Yang","Ziyang Luo","Zirui Zhao","Zhiyuan Hu","JUNZHE HUANG","Amrita Saha","Zeyuan Chen","Ran Xu","Liyuan Pan","Caiming Xiong","Junnan Li"]
 year: 2026
 venue: ICLR

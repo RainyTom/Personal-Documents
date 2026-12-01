@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Open Data Synthesis for Deep Research"
+title: "Open Data Synthesis for Deep Research ｜ 深度研究用开放数据合成"
 authors: ["Ziyi Xia","Kun Luo","Hongjin Qian","Siqi Bao","Zheng Liu"]
 year: 2026
 venue: ICLR

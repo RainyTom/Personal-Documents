@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Expanding the Capability Frontier of LLM Agents with ZPD-Guided Data Synthesis"
+title: "Expanding the Capability Frontier of LLM Agents with ZPD-Guided Data Synthesis ｜ 利用ZPD引导数据合成扩展LLM代理的能力前沿"
 authors: ["Xuanzhong Chen","Zile Qiao","Guoxin Chen","Liangcai Su","Zhen Zhang","Xinyu Wang","Pengjun Xie","Fei Huang","Jingren Zhou","Yong Jiang","Ting Chen"]
 year: 2026
 venue: ICLR

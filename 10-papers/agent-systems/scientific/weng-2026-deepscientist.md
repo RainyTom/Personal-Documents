@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "DeepScientist: Advancing Frontier-Pushing Scientific Findings Progressively"
+title: "DeepScientist: Advancing Frontier-Pushing Scientific Findings Progressively ｜ DeepScientist：逐步推进前沿科学发现"
 authors: ["Yixuan Weng","Minjun Zhu","Qiujie Xie","QiYao Sun","Zhen Lin","Sifan Liu","Yue Zhang"]
 year: 2026
 venue: ICLR

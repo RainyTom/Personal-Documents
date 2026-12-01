@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-20
-updated: 2026-11-20
-title: "Filesystem-Based Memory for LLM Agents: Organization, Evolution, and Sustainability"
+updated: 2026-12-01
+title: "Filesystem-Based Memory for LLM Agents: Organization, Evolution, and Sustainability ｜ 基于文件系统的LLM代理内存：组织、演变与可持续性"
 authors: [Zhou, Yu, Wei, Wu, Ouyang, Jiao, Pan, McAuley, Zhang, Yu, Han]
 year: 2026
 venue: arXiv preprint (cs.CL)

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MemGen: Weaving Generative Latent Memory for Self-Evolving Agents"
+title: "MemGen: Weaving Generative Latent Memory for Self-Evolving Agents ｜ MemGen：为自我演化智能体编织生成式潜在记忆"
 authors: ["Guibin Zhang","Muxin Fu","Shuicheng YAN"]
 year: 2026
 venue: ICLR

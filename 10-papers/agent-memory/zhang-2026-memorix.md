@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-30
-updated: 2026-11-30
-title: "Memorix: Managing Memory Selections for AI Agents"
+updated: 2026-12-01
+title: "Memorix: Managing Memory Selections for AI Agents ｜ Memorix：AI智能体记忆选择管理"
 authors: [Jing Zhang, Xiaguannan Song, Dong Du, Erhu Feng, Yubin Xia]
 year: 2026
 venue: arXiv preprint (cs.OS, cs.AI)

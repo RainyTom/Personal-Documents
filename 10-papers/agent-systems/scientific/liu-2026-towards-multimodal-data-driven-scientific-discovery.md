@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Towards Multimodal Data-Driven Scientific Discovery Powered by LLM Agents"
+title: "Towards Multimodal Data-Driven Scientific Discovery Powered by LLM Agents ｜ 基于LLM代理的多模态数据驱动科学发现"
 authors: ["Fan Liu","Xiaozhao Zeng","Hao Liu"]
 year: 2026
 venue: ICLR

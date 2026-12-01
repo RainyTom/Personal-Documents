@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-11-30
-title: "Privacy-Preserving Contact Query Processing Over Trajectory Data in Mobile Cloud Computing"
+updated: 2026-12-01
+title: "Privacy-Preserving Contact Query Processing Over Trajectory Data in Mobile Cloud Computing ｜ 移动云计算中轨迹数据上的隐私保护查询处理"
 authors: [Qu Lu, Hua Dai, Pengyue Li, Shuyan Wan, Geng Yang, Yang Xiang, Fu Xiao]
 year: 2025
 venue: "IEEE Transactions on Mobile Computing 24(3), 1818–1832"

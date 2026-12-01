@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ReVeal: Self-Evolving Code Agents via Reliable Self-Verification"
+title: "ReVeal: Self-Evolving Code Agents via Reliable Self-Verification ｜ ReVeal：通过可靠自我验证实现自我演进的代码代理"
 authors: ["Yiyang Jin","Kunzhao Xu","Hang Li","Xueting Han","Yanmin Zhou","Cheng Li","Jing Bai"]
 year: 2026
 venue: ICLR

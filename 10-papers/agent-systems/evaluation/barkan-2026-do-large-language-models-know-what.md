@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Do Large Language Models Know What They Are Capable Of?"
+title: "Do Large Language Models Know What They Are Capable Of? ｜ 大型语言模型是否了解自己的能力范围？"
 authors: ["Casey O. Barkan","Sidney Black","Oliver Sourbut"]
 year: 2026
 venue: ICLR

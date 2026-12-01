@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ToolWeaver: Weaving Collaborative Semantics for Scalable Tool Use in Large Language Models"
+title: "ToolWeaver: Weaving Collaborative Semantics for Scalable Tool Use in Large Language Models ｜ ToolWeaver：为大型语言模型构建可扩展的工具使用协作语义"
 authors: ["Bowen Fang","Wen Ye","Yunyue Su","Jinghao Zhang","Qiang Liu","Yesheng Liu","Xin Sun","Shu Wu","Jiabing Yang","Baole Wei","Liang Wang"]
 year: 2026
 venue: ICLR

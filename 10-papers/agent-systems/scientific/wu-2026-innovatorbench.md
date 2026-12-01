@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "InnovatorBench: Evaluating Agents’ Ability to Conduct Innovative AI Research"
+title: "InnovatorBench: Evaluating Agents’ Ability to Conduct Innovative AI Research ｜ InnovatorBench：评估智能体进行创新AI研究的能力"
 authors: ["Yunze Wu","Dayuan Fu","Weiye Si","Zhen Huang","Mohan Jiang","Keyu Li","Shijie Xia","Jie Sun","Tianze Xu","Yang Xiao","Pengrui Lu","Xiaojie Cai","Lyumanshan Ye","Wenhong Zhu","Xiangkun Hu","Pengfei Liu"]
 year: 2026
 venue: ICLR

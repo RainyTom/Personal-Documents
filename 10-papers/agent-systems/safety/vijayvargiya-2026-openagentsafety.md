@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "OpenAgentSafety: A Comprehensive Framework For Evaluating Real-World AI Agent Safety"
+title: "OpenAgentSafety: A Comprehensive Framework For Evaluating Real-World AI Agent Safety ｜ OpenAgentSafety：用于评估真实世界AI代理安全性的综合框架"
 authors: ["Sanidhya Vijayvargiya","Aditya Bharat Soni","Xuhui Zhou","Zora Zhiruo Wang","Nouha Dziri","Graham Neubig","Maarten Sap"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "WARC-Bench: Web Archive based Benchmark for GUI Subtask Executions"
+title: "WARC-Bench: Web Archive based Benchmark for GUI Subtask Executions ｜ WARC-Bench：基于网络存档的GUI子任务执行基准"
 authors: ["Sanjari Srivastava","Gang Li","Cheng Chang","Rishu Garg","Manpreet Kaur","Charlene Y. Lee","Yuezhang Li","Yining Mao","Ignacio Cases","Yanan Xie","Peng Qi"]
 year: 2026
 venue: ICLR

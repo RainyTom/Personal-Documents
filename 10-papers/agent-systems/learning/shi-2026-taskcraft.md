@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "TaskCraft: Automated Generation of Agentic Tasks"
+title: "TaskCraft: Automated Generation of Agentic Tasks ｜ TaskCraft：自动生成自主任务"
 authors: ["Dingfeng Shi","Jingyi Cao","Qianben Chen","Weichen Sun","Weizhen Li","Hongxuan Lu","Fangchen Dong","Tianrui Qin","King Zhu","Minghao Liu","Yuchen Eleanor Jiang","Jian Yang","Ge Zhang","Jiaheng Liu","Changwang Zhang","Jun Wang","Wangchunshu Zhou"]
 year: 2026
 venue: ICLR

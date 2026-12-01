@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "GPS: Graph-guided Proactive Information Seeking in Large Language Models"
+title: "GPS: Graph-guided Proactive Information Seeking in Large Language Models ｜ GPS：大语言模型中的图引导主动信息检索"
 authors: ["Ruiqing Li","Yifeng Xu","Xinke Jiang","Zhibang Yang","Xinyu Ma","Yue Fang","Junfeng Zhao","Yasha Wang","Xu Chu"]
 year: 2026
 venue: ICLR

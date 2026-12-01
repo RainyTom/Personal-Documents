@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "K²-Agent: Co-Evolving Know-What and Know-How for Hierarchical Mobile Device Control"
+title: "K²-Agent: Co-Evolving Know-What and Know-How for Hierarchical Mobile Device Control ｜ K²-Agent：用于分层移动设备控制的共演化知识-技能系统"
 authors: ["Zhe Wu","Donglin Mo","Hongjin Lu","Junliang Xing","Jianheng Liu","Yuheng Jing","Kai Li","Kun Shao","Jianye HAO","Yuanchun Shi"]
 year: 2026
 venue: ICLR

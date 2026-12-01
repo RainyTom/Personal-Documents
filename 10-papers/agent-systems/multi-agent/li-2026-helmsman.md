@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Helmsman: Autonomous Synthesis of Federated Learning Systems via Collaborative LLM Agents"
+title: "Helmsman: Autonomous Synthesis of Federated Learning Systems via Collaborative LLM Agents ｜ Helmsman：通过协作式大语言模型智能体自主构建联邦学习系统"
 authors: ["Haoyuan Li","Mathias Funk","Aaqib Saeed"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "When AI Agents Collude Online: Financial Fraud Risks by Collaborative LLM Agents on Social Platforms"
+title: "When AI Agents Collude Online: Financial Fraud Risks by Collaborative LLM Agents on Social Platforms ｜ 在线AI智能体合谋：社交平台上协作式LLM智能体引发的金融欺诈风险"
 authors: ["Qibing Ren","Zhijie Zheng","Jiaxuan Guo","Junchi Yan","Lizhuang Ma","Jing Shao"]
 year: 2026
 venue: ICLR

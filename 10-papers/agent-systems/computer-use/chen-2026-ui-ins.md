@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "UI-Ins: Enhancing GUI Grounding with Multi-Perspective Instruction as Reasoning"
+title: "UI-Ins: Enhancing GUI Grounding with Multi-Perspective Instruction as Reasoning ｜ UI-Ins：通过多视角指令提升GUI锚定能力作为推理"
 authors: ["Liangyu Chen","Hanzhang Zhou","chenglin cai","Jianan Zhang","Panrong Tong","Xu Zhang","Quyu Kong","Chen Liu","Yuqi Liu","Wenxuan Wang","Yue Wang","Qin Jin","Steven HOI"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Scaling Agent Learning via Experience Synthesis"
+title: "Scaling Agent Learning via Experience Synthesis ｜ 通过经验合成缩放智能体学习"
 authors: ["Zhaorun Chen","Zhuokai Zhao","Kai Zhang","Bo Liu","Qi Qi","Yifan Wu","Tarun Kalluri","Xuefei Cao","Yuanhao Xiong","Haibo Tong","Huaxiu Yao","Hengduo Li","Jiacheng Zhu","Xian Li","Dawn Song","Bo Li","Jason E Weston","Dat Huynh"]
 year: 2026
 venue: ICLR

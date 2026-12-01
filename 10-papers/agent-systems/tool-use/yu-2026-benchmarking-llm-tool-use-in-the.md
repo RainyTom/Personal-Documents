@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Benchmarking LLM Tool-Use in the Wild"
+title: "Benchmarking LLM Tool-Use in the Wild ｜ 真实世界中的大型语言模型工具使用基准测试"
 authors: ["Peijie Yu","Wei Liu","Yifan Yang","Jinjian Li","Zelong Zhang","Xiao Feng","feng zhang"]
 year: 2026
 venue: ICLR

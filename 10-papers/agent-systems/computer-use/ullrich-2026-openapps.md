@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "OpenApps: Simulating Environment Variations to Measure UI Agent Reliability"
+title: "OpenApps: Simulating Environment Variations to Measure UI Agent Reliability ｜ OpenApps：模拟环境变化以衡量UI代理可靠性"
 authors: ["Karen Ullrich","Jingtong Su","Claudia Shi","Arjun Subramonian","Amir Bar","Ivan Evtimov","Nikolaos Tsilivis","Randall Balestriero","Julia Kempe","Mark Ibrahim"]
 year: 2026
 venue: ICLR

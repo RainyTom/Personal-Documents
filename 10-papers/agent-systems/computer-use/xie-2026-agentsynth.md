@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "AgentSynth: Scalable Task Generation for Generalist Computer-Use Agents"
+title: "AgentSynth: Scalable Task Generation for Generalist Computer-Use Agents ｜ AgentSynth：通用计算机使用代理的可扩展任务生成方法"
 authors: ["Jingxu Xie","Dylan Xu","Xuandong Zhao","Dawn Song"]
 year: 2026
 venue: ICLR

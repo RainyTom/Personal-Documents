@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Bitmap Index Design and Evaluation"
+updated: 2026-12-01
+title: "Bitmap Index Design and Evaluation ｜ 位图索引设计与评估"
 authors: ["Chee-Yong Chan","Yannis E. Ioannidis"]
 year: 1998
 venue: "Proceedings of the 1998 ACM SIGMOD International Conference on Management of Data"

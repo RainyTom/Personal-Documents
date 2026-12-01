@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "How Dark Patterns Manipulate Web Agents"
+title: "How Dark Patterns Manipulate Web Agents ｜ 暗模式如何操控网络代理"
 authors: ["Phil Cuvin","Hao Zhu","Diyi Yang"]
 year: 2026
 venue: ICLR

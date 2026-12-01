@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Real-Time Reasoning Agents in Evolving Environments"
+title: "Real-Time Reasoning Agents in Evolving Environments ｜ 动态环境中的实时推理代理"
 authors: ["Yule Wen","Yixin Ye","Yanzhe Zhang","Diyi Yang","Hao Zhu"]
 year: 2026
 venue: ICLR

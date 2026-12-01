@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "WebSailor-V2: Bridging the Chasm to Proprietary Agents via Synthetic Data and Scalable Reinforcement Learning"
+title: "WebSailor-V2: Bridging the Chasm to Proprietary Agents via Synthetic Data and Scalable Reinforcement Learning ｜ WebSailor-V2：通过合成数据和可扩展强化学习跨越专有代理的鸿沟"
 authors: ["Kuan Li","Zhongwang Zhang","Huifeng Yin","Rui Ye","Yida Zhao","Liwen Zhang","Litu Ou","Ding-Chu Zhang","Xixi Wu","Xinmiao Yu","Jialong Wu","Xinyu Wang","Zile Qiao","Zhen Zhang","Yong Jiang","Pengjun Xie","Fei Huang","Zhi-Qin John Xu","Shuai Wang","Minhao Cheng","Jingren Zhou"]
 year: 2026
 venue: ICLR

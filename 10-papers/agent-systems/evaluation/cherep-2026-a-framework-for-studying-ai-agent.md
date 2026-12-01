@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "A Framework for Studying AI Agent Behavior: Evidence from Consumer Choice Experiments"
+title: "A Framework for Studying AI Agent Behavior: Evidence from Consumer Choice Experiments ｜ 研究AI智能体行为的方法框架：消费者选择实验证据"
 authors: ["Manuel Cherep","Chengtian Ma","Abigail Xu","Maya Shaked","Patricia Maes","Nikhil Singh"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Your Agent May Misevolve: Emergent Risks in Self-evolving LLM Agents"
+title: "Your Agent May Misevolve: Emergent Risks in Self-evolving LLM Agents ｜ 你的代理可能演化：自我演化LLM代理中的涌现风险"
 authors: ["Shuai Shao","Qihan Ren","Dongrui Liu","Chen Qian","Boyi Wei","Dadi Guo","Yang JingYi","Xinhao Song","Linfeng Zhang","Weinan Zhang","Jing Shao"]
 year: 2026
 venue: ICLR

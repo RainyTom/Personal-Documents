@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "DreamPhase: Offline Imagination and Uncertainty-Guided Planning for Large-Language-Model Agents"
+title: "DreamPhase: Offline Imagination and Uncertainty-Guided Planning for Large-Language-Model Agents ｜ DreamPhase：面向大型语言模型代理的离线想象与不确定性引导规划"
 authors: ["Shayan Mohajer Hamidi","Linfeng Ye","Konstantinos N. Plataniotis"]
 year: 2026
 venue: ICLR

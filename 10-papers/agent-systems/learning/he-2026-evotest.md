@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "EvoTest: Evolutionary Test-Time Learning for Self-Improving Agentic Systems"
+title: "EvoTest: Evolutionary Test-Time Learning for Self-Improving Agentic Systems ｜ EvoTest：用于自我改进智能系统的进化式测试时学习方法"
 authors: ["Yufei He","Juncheng Liu","Yue Liu","Yibo Li","Tri Cao","Zhiyuan Hu","Xinxing Xu","Bryan Hooi"]
 year: 2026
 venue: ICLR

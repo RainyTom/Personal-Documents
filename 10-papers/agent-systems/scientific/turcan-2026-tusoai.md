@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "TusoAI: Agentic Optimization for Scientific Methods"
+title: "TusoAI: Agentic Optimization for Scientific Methods ｜ TusoAI：科学方法代理优化"
 authors: ["Alistair Turcan","Kexin Huang","Lei Li","Martin Jinye Zhang"]
 year: 2026
 venue: ICLR

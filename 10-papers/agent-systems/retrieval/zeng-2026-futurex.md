@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "FutureX: An Advanced Live Benchmark for LLM Agents in Future Prediction"
+title: "FutureX: An Advanced Live Benchmark for LLM Agents in Future Prediction ｜ FutureX：用于未来预测的先进实时基准测试"
 authors: ["Zhiyuan Zeng","Jiashuo Liu","Siyuan Chen","Tianci He","Yali Liao","Yixiao Tian","wangjinpeng.levi","Zaiyuan Wang","YangYang","Lingyue Yin","Mingren Yin","Zhu Zhenwei","Tianle Cai","Xinjie Chen","Zehui Chen","Jiecao Chen","Yantao Du","Xiang Gao","Jiacheng Guo","LIANG HU","Jianpeng Jiao","Xiangsheng Li","Jingkai Liu","nishuang","Zhoufutu Wen","Ge Zhang","Kaiyuan Zhang","周欣","Jose Blanchet","Xipeng Qiu","Mengdi Wang","Wenhao Huang"]
 year: 2026
 venue: ICLR

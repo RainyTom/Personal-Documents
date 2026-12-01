@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Zephyrus: An Agentic Framework for Weather Science"
+title: "Zephyrus: An Agentic Framework for Weather Science ｜ Zephyrus：一个用于气象科学的智能框架"
 authors: ["Sumanth Varambally","Marshall Fisher","Jas Thakker","Yiwei Chen","Zhirui Xia","Yasaman Jafari","Ruijia Niu","Manas Jain","Veeramakali Vignesh Manivannan","Zachary Novack","Luyu Han","Srikar Eranky","Salva Rühling Cachay","Taylor Berg-Kirkpatrick","Duncan Watson-Parris","Yian Ma","Rose Yu"]
 year: 2026
 venue: ICLR

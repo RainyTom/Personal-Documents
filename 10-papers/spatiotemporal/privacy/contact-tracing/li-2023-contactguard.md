@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-11-30
-title: "Accurate and Efficient Trajectory-based Contact Tracing with Secure Computation and Geo-Indistinguishability"
+updated: 2026-12-01
+title: "Accurate and Efficient Trajectory-based Contact Tracing with Secure Computation and Geo-Indistinguishability ｜ 安全计算与地理不可区分性下的精确高效轨迹接触追踪"
 authors: [Maocheng Li, Yuxiang Zeng, Libin Zheng, Lei Chen, Qing Li]
 year: 2023
 venue: "DASFAA 2023, LNCS 13943, 300–316"

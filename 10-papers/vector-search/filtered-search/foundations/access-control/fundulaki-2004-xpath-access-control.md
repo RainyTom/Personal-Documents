@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Specifying Access Control Policies for XML Documents with XPath"
+updated: 2026-12-01
+title: "Specifying Access Control Policies for XML Documents with XPath ｜ 使用XPath 为 XML 文档指定访问控制策略"
 authors: ["Irini Fundulaki","Maarten Marx"]
 year: 2004
 venue: "Proceedings of the 9th ACM Symposium on Access Control Models and Technologies (SACMAT 2004)"

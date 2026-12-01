@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "TRAJECT-Bench:A Trajectory-Aware Benchmark for Evaluating Agentic Tool Use"
+title: "TRAJECT-Bench:A Trajectory-Aware Benchmark for Evaluating Agentic Tool Use ｜ TRAJECT-Bench：用于评估智能工具使用的轨迹感知基准"
 authors: ["Pengfei He","Zhenwei Dai","Bing He","Hui Liu","Xianfeng Tang","Hanqing Lu","Juanhui Li","Jiayuan Ding","Subhabrata Mukherjee","Suhang Wang","Yue Xing","Jiliang Tang","Benoit Dumoulin"]
 year: 2026
 venue: ICLR

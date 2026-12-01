@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-26
-updated: 2026-11-26
-title: "SJG: A Skyline Joint Graph for Multi-Component Approximate Nearest Neighbor Search"
+updated: 2026-12-01
+title: "SJG: A Skyline Joint Graph for Multi-Component Approximate Nearest Neighbor Search ｜ SJG：多组件近似最近邻搜索的天际线联合图"
 authors: [Ma, Mao]
 year: 2026
 venue: arXiv preprint (cs.DB)

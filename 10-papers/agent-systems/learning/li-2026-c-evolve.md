@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "C-Evolve: Consensus-based Evolution for Prompt Groups"
+title: "C-Evolve: Consensus-based Evolution for Prompt Groups ｜ C-Evolve：基于共识的提示词群演化"
 authors: ["Tiancheng Li","Yuhang Wang","Zhiyang Chen","Zijun Wang","Liyuan Ma","Guo-Jun Qi"]
 year: 2026
 venue: ICLR

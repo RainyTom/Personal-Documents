@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Type-Compliant Adaptation Cascades"
+title: "Type-Compliant Adaptation Cascades ｜ 类型合规适应级联"
 authors: ["Chu-Cheng Lin","Daiyi Peng","Yifeng Lu","Ming Zhang","Eugene Ie"]
 year: 2026
 venue: ICLR

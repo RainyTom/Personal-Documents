@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Efficient Agent Training for Computer Use"
+title: "Efficient Agent Training for Computer Use ｜ 计算机使用高效智能体训练"
 authors: ["Yanheng He","Jiahe Jin","Pengfei Liu"]
 year: 2026
 venue: ICLR

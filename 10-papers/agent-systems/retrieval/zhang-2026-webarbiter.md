@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "WebArbiter: A Generative Reasoning Process Reward Model for Web Agents"
+title: "WebArbiter: A Generative Reasoning Process Reward Model for Web Agents ｜ WebArbiter：用于网络代理的生成推理过程奖励模型"
 authors: ["Yao Zhang","Shijie Tang","Zeyu Li","Zhen Han","Volker Tresp"]
 year: 2026
 venue: ICLR

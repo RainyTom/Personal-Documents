@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Unlocking Long-Horizon Agentic Search with Large-Scale End-to-End RL"
+title: "Unlocking Long-Horizon Agentic Search with Large-Scale End-to-End RL ｜ 利用大规模端到端强化学习解锁长期自主搜索"
 authors: ["Jiaxuan Gao","Wei Fu","Minyang Xie","Shusheng Xu","Chuyi He","Zhiyu Mei","Banghua Zhu","Yi Wu"]
 year: 2026
 venue: ICLR

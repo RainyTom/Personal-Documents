@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-28
-updated: 2026-11-28
-title: "RNSG: A Range-Aware Graph Index for Efficient Range-Filtered Approximate Nearest Neighbor Search"
+updated: 2026-12-01
+title: "RNSG: A Range-Aware Graph Index for Efficient Range-Filtered Approximate Nearest Neighbor Search ｜ RNSG：一种用于高效范围过滤近似最近邻搜索的范围感知图索引"
 authors: [Zou, Yin, Li, Qin, Dai, Wang]
 year: 2026
 venue: PVLDB 2026

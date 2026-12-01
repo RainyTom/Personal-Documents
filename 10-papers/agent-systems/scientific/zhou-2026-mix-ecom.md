@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Mix-Ecom: Towards Mixed-Type E-Commerce Dialogues with Complex Domain Rules"
+title: "Mix-Ecom: Towards Mixed-Type E-Commerce Dialogues with Complex Domain Rules ｜ Mix-Ecom：面向复杂领域规则的混合类型电子商务对话"
 authors: ["Chenyu Zhou","Xiaoming Shi","Hui Qiu","Yankai Jiang","ShaoGuo Liu","Tingting Gao","Haitao Leng","Xiawu Zheng","Rongrong Ji"]
 year: 2026
 venue: ICLR

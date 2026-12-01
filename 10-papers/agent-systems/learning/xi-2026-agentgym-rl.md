@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "AgentGym-RL: An Open-Source Framework to Train LLM Agents for Long-Horizon Decision Making via Multi-Turn RL"
+title: "AgentGym-RL: An Open-Source Framework to Train LLM Agents for Long-Horizon Decision Making via Multi-Turn RL ｜ AgentGym-RL：通过多回合强化学习训练大语言模型代理进行长期决策的开源框架"
 authors: ["Zhiheng Xi","Jixuan Huang","Chenyang Liao","Baodai Huang","Jiaqi Liu","Honglin Guo","yajie yang","Rui Zheng","Junjie Ye","Jiazheng Zhang","Wenxiang Chen","Wei He","Yiwen Ding","Guanyu Li","Zehui Chen","Zhengyin Du","Xuesong Yao","Yufei Xu","Jiecao Chen","Tao Gui","Zuxuan Wu","Qi Zhang","Xuanjing Huang","Yu-Gang Jiang"]
 year: 2026
 venue: ICLR

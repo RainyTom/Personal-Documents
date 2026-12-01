@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Sculptor: Empowering LLMs with Cognitive Agency via Active Context Management"
+title: "Sculptor: Empowering LLMs with Cognitive Agency via Active Context Management ｜ Sculptor：通过主动上下文管理赋能大语言模型的认知能动性"
 authors: ["Mo Li","L.H. Xu","Qitai Tan","Long Ma","Flood Sung","Ting Cao","Yunxin Liu"]
 year: 2026
 venue: ICLR

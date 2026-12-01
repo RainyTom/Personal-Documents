@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-19
-updated: 2026-11-19
-title: "Directory-Aware Query and Maintenance in Vector Databases"
+updated: 2026-12-01
+title: "Directory-Aware Query and Maintenance in Vector Databases ｜ 向量数据库中的目录感知查询与维护"
 authors: [Wang, Gong, Hu, Fu, Sheng, Chen, Zhu]
 year: 2026
 venue: ICDE 2027 (accepted)

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs"
+title: "Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs ｜ 深度无知：通过筛选预训练数据为开放权重大语言模型构建可抵御篡改的安全保障"
 authors: ["Kyle O'Brien","Stephen Casper","Quentin Gregory Anthony","Tomek Korbak","Robert Kirk","Xander Davies","Ishan Mishra","Geoffrey Irving","Yarin Gal","Stella Biderman"]
 year: 2026
 venue: ICLR

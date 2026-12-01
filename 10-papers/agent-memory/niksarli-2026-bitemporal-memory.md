@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-30
-updated: 2026-11-30
-title: "A Graph-Native Bitemporal Memory Store for Conversational AI Agents"
+updated: 2026-12-01
+title: "A Graph-Native Bitemporal Memory Store for Conversational AI Agents ｜ 用于对话式AI代理的图原生双时间记忆存储"
 authors: [Alp Niksarli, Gopesh Baheti]
 year: 2026
 venue: arXiv preprint (cs.DB)

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "SR-Scientist: Scientific Equation Discovery With Agentic AI"
+title: "SR-Scientist: Scientific Equation Discovery With Agentic AI ｜ SR-Scientist：基于智能代理的科学方程发现"
 authors: ["Shijie Xia","Yuhan Sun","Pengfei Liu"]
 year: 2026
 venue: ICLR

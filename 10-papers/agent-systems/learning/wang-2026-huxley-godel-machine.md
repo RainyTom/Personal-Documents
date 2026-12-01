@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine"
+title: "Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine ｜ 赫克勒-哥德尔机器：通过最优自我改进机近似法开发人类水平编码代理"
 authors: ["Wenyi Wang","Piotr Piękos","Li Nanbo","Firas Laakom","Yimeng Chen","Mateusz Ostaszewski","Mingchen Zhuge","Jürgen Schmidhuber"]
 year: 2026
 venue: ICLR

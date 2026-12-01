@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Shoot First, Ask Questions Later? Building Rational Agents that Explore and Act Like People"
+title: "Shoot First, Ask Questions Later? Building Rational Agents that Explore and Act Like People ｜ 先开枪，后提问？构建像人一样探索和行动的理性智能体"
 authors: ["Gabriel Grand","Valerio Pepe","Joshua B. Tenenbaum","Jacob Andreas"]
 year: 2026
 venue: ICLR

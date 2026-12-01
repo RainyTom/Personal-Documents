@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks via MCP Servers"
+title: "MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks via MCP Servers ｜ MCP-Bench：通过MCP服务器对使用LLM代理处理复杂现实任务进行基准测试的工具"
 authors: ["Zhenting Wang","Qi Chang","Hemani Patel","Shashank Biju","Cheng-En Wu","Quan Liu","Aolin Ding","Alireza Rezazadeh","Ankit Shah","Yujia Bao","Eugene Siow"]
 year: 2026
 venue: ICLR

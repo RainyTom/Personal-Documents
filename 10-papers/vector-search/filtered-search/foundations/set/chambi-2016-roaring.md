@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Better bitmap performance with Roaring bitmaps"
+updated: 2026-12-01
+title: "Better bitmap performance with Roaring bitmaps ｜ 使用Roaring位图提升位图性能"
 authors: ["Samy Chambi","Daniel Lemire","Owen Kaser","Robert Godin"]
 year: 2016
 venue: "Software: Practice and Experience 46(5)"

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Memory-T1: Reinforcement Learning for Temporal Reasoning in Multi-session Agents"
+title: "Memory-T1: Reinforcement Learning for Temporal Reasoning in Multi-session Agents ｜ Memory-T1：多会话智能体中的时序推理强化学习"
 authors: ["Yiming Du","Baojun Wang","Yifan Xiang","Zhaowei Wang","Wenyu Huang","Boyang XUE","Bin Liang","Xingshan Zeng","Fei Mi","Haoli Bai","Lifeng Shang","Jeff Z. Pan","Yuxin Jiang","Kam-Fai Wong"]
 year: 2026
 venue: ICLR

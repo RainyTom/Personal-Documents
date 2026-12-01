@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-11-30
-title: "Chronos: Efficient Bolt-on Branching Across Data Stores for Stateful Agentic Applications"
+updated: 2026-12-01
+title: "Chronos: Efficient Bolt-on Branching Across Data Stores for Stateful Agentic Applications ｜ Chronos：跨数据存储的高效可附加分支，用于状态化智能应用"
 authors: ["Xinjing Zhou","Jason Mohoney","Samuel Madden","Michael Stonebraker","Lei Cao"]
 year: 2026
 venue: "arXiv"

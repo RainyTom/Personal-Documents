@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-11-30
-title: "Shared Selective Persistent Memory for Agentic LLM Systems"
+updated: 2026-12-01
+title: "Shared Selective Persistent Memory for Agentic LLM Systems ｜ 用于智能LLM系统的共享选择性持久内存"
 authors: ["Sanjana Pedada","Aditya Dhavala","Neelraj J. Patil"]
 year: 2026
 venue: "REALM Workshop"

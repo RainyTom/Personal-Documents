@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "PolySkill: Learning Generalizable Skills Through Polymorphic Abstraction For Continual Learning"
+title: "PolySkill: Learning Generalizable Skills Through Polymorphic Abstraction For Continual Learning ｜ PolySkill：通过多态抽象学习可泛化技能以支持持续学习"
 authors: ["Simon Yu","Gang Li","Weiyan Shi","Peng Qi"]
 year: 2026
 venue: ICLR

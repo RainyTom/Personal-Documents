@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MedAgent-Pro: Towards Evidence-based Multi-modal Medical Diagnosis via Reasoning Agentic Workflow"
+title: "MedAgent-Pro: Towards Evidence-based Multi-modal Medical Diagnosis via Reasoning Agentic Workflow ｜ MedAgent-Pro：通过推理式代理工作流实现基于证据的多模态医学诊断"
 authors: ["Ziyue Wang","Junde Wu","Linghan Cai","Chang Han Low","Xihong Yang","Qiaxuan Li","Yueming Jin"]
 year: 2026
 venue: ICLR

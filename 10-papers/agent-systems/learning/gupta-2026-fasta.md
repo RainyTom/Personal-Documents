@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "FaSTA*: Fast-Slow Toolpath Agent with Subroutine Mining for Efficient Multi-turn Image Editing"
+title: "FaSTA*: Fast-Slow Toolpath Agent with Subroutine Mining for Efficient Multi-turn Image Editing ｜ FaSTA*：用于高效多轮图像编辑的带子程序挖掘的快慢工具路径智能体"
 authors: ["Advait Gupta","Rishie Raj","Dang Nguyen","Tianyi Zhou"]
 year: 2026
 venue: ICLR

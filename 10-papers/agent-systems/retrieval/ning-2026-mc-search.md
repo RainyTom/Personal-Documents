@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MC-Search: Evaluating and Enhancing Multimodal Agentic Search with Structured Long Reasoning Chains"
+title: "MC-Search: Evaluating and Enhancing Multimodal Agentic Search with Structured Long Reasoning Chains ｜ MC-Search：通过结构化长推理链评估与提升多模态智能搜索"
 authors: ["Xuying Ning","Dongqi Fu","Tianxin Wei","Mengting Ai","Jiaru Zou","Ting-Wei Li","Hanghang Tong","Yada Zhu","Hendrik Hamann","Jingrui He"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Reducing Belief Deviation in Reinforcement Learning for Active Reasoning of LLM Agents"
+title: "Reducing Belief Deviation in Reinforcement Learning for Active Reasoning of LLM Agents ｜ 强化学习中减少信念偏差以实现大语言模型代理的主动推理"
 authors: ["Deyu Zou","Yongqiang Chen","Jianxiang Wang","Garry YANG","Mufei Li","Qing Da","James Cheng","Pan Li","Yu Gong"]
 year: 2026
 venue: ICLR

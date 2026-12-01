@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Wavelet Trees for All"
+updated: 2026-12-01
+title: "Wavelet Trees for All ｜ 适用于所有的小波树"
 authors: ["Gonzalo Navarro"]
 year: 2012
 venue: "Combinatorial Pattern Matching (CPM 2012), Lecture Notes in Computer Science 7354"

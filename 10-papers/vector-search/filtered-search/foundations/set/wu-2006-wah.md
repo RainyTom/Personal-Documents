@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Optimizing bitmap indices with efficient compression"
+updated: 2026-12-01
+title: "Optimizing bitmap indices with efficient compression ｜ 通过高效压缩优化位图索引"
 authors: ["Kesheng Wu","Ekow J. Otoo","Arie Shoshani"]
 year: 2006
 venue: "ACM Transactions on Database Systems 31(1)"

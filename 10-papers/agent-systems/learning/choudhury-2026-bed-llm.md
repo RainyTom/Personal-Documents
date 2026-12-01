@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "BED-LLM: Intelligent Information Gathering with LLMs and Bayesian Experimental Design"
+title: "BED-LLM: Intelligent Information Gathering with LLMs and Bayesian Experimental Design ｜ BED-LLM：结合LLM与贝叶斯实验设计的智能信息收集方法"
 authors: ["Deepro Choudhury","Sinead Williamson","Adam Golinski","Ning Miao","Freddie Bickford Smith","Michael Kirchhof","Yizhe Zhang","Tom Rainforth"]
 year: 2026
 venue: ICLR

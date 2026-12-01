@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Tree Search for LLM Agent Reinforcement Learning"
+title: "Tree Search for LLM Agent Reinforcement Learning ｜ 用于大型语言模型智能体的树搜索强化学习"
 authors: ["Yuxiang Ji","Ziyu Ma","Yong Wang","Guanhua Chen","Xiangxiang Chu","Liaoni Wu"]
 year: 2026
 venue: ICLR

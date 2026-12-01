@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Seeing, Listening, Remembering, and Reasoning: A Multimodal Agent with Long-Term Memory"
+title: "Seeing, Listening, Remembering, and Reasoning: A Multimodal Agent with Long-Term Memory ｜ 观察、聆听、记忆与推理：具有长期记忆的跨模态智能体"
 authors: ["Lin Long","Yichen He","Wentao Ye","Yiyuan Pan","Yuan Lin","Hang Li","Junbo Zhao","Wei Li"]
 year: 2026
 venue: ICLR

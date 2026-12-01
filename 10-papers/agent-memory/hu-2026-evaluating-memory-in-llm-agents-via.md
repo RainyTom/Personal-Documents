@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions"
+title: "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions ｜ 通过增量式多轮交互评估大语言模型代理的记忆能力"
 authors: ["Yuanzhe Hu","Yu Wang","Julian McAuley"]
 year: 2026
 venue: ICLR

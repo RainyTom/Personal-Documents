@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Dyna-Mind: Learning to Simulate from Experience for Better AI Agents"
+title: "Dyna-Mind: Learning to Simulate from Experience for Better AI Agents ｜ Dyna-Mind：通过经验学习模拟以构建更优AI智能体"
 authors: ["Xiao Yu","Baolin Peng","Michel Galley","Hao Cheng","Qianhui Wu","Janardhan Kulkarni","Suman Nath","Zhou Yu","Jianfeng Gao"]
 year: 2026
 venue: ICLR

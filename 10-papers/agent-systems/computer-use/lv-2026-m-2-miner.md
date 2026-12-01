@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "M$^2$-Miner: Multi-Agent Enhanced MCTS for Mobile GUI Agent Data Mining"
+title: "M$^2$-Miner: Multi-Agent Enhanced MCTS for Mobile GUI Agent Data Mining ｜ M$^2$-Miner：用于移动GUI代理数据挖掘的多智能体增强MCTS"
 authors: ["Rui Lv","Juncheng Mo","Tianyi Chu","Chen Rao","Hongyi Jing","Jiajie Teng","Jiafu Chen","Shiqi Zhang","Liangzi Ding","Shuo Fang","Huaizhong Lin","Ziqiang Dang","Chenguang Ma","Lei Zhao"]
 year: 2026
 venue: ICLR

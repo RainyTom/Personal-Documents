@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-11-30
-title: "Multi-Agent Transactive Memory"
+updated: 2026-12-01
+title: "Multi-Agent Transactive Memory ｜ 多智能体交互记忆"
 authors: ["To Eun Kim","Xuhong He","Dishank Jain","Ambuj Agrawal","Negar Arabzadeh","Fernando Diaz"]
 year: 2026
 venue: "arXiv"

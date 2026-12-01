@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "SimuHome: A Temporal- and Environment-Aware Benchmark for Smart Home LLM Agents"
+title: "SimuHome: A Temporal- and Environment-Aware Benchmark for Smart Home LLM Agents ｜ SimuHome：智能家居LLM代理的时间与环境感知基准"
 authors: ["Gyuhyeon Seo","Jungwoo Yang","Junseong Pyo","Nalim Kim","Jonggeun Lee","Yohan Jo"]
 year: 2026
 venue: ICLR

@@ -107,3 +107,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-11-30 | translation | 11-papers-pdf/agent-memory/：用本机 Index-Translate-2B 经 PyMuPDF、Pandoc 和 XeLaTeX 生成九份中文 PDF，原先已有的 Filesystem-Based Memory 译本保留。自动排版有个别缺字，公式、图和表以原文为准。
 - 2026-12-01 | literature | 60-projects/iclr-2026-agent-reading.md、10-papers/agent-memory/、10-papers/agent-systems/：收录 ICLR 2026 LLM Agent 清单的 162 条书目，与 ICLR 官方目录交叉核对；仅建待读笔记，不下载 PDF、不翻译。
 - 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base：复用核心 Bases 自动收录论文并按研究目录分组；提供已读/未读视图，保留原状态字段，评论写入单篇论文正文。
+- 2026-12-01 | dashboard | 10-papers/、index.md、90-meta/bases/reading.base：为论文题名补充中文译名（本机 Index-Translate-2B），主页显示中英题名；文件名和正文原标题不变。

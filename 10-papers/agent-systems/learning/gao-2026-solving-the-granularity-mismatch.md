@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Solving the Granularity Mismatch: Hierarchical Preference Learning for Long-Horizon LLM Agents"
+title: "Solving the Granularity Mismatch: Hierarchical Preference Learning for Long-Horizon LLM Agents ｜ 解决粒度不匹配问题：用于长期LLM代理的层级偏好学习"
 authors: ["Heyang Gao","Zexu Sun","Erxue Min","Hengyi Cai","Shuaiqiang Wang","Dawei Yin","Xu Chen"]
 year: 2026
 venue: ICLR

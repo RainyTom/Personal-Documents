@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "InfoMosaic-Bench: Evaluating Multi-Source Information Seeking in Tool-Augmented Agents"
+title: "InfoMosaic-Bench: Evaluating Multi-Source Information Seeking in Tool-Augmented Agents ｜ InfoMosaic-Bench：评估工具增强智能体中的多源信息检索"
 authors: ["Yaxin Du","Yuanshuo Zhang","Xiyuan Yang","Yifan Zhou","Cheng Wang","Gongyi Zou","Xianghe Pang","WenHao Wang","Menglan Chen","Shuo Tang","Siheng Chen"]
 year: 2026
 venue: ICLR

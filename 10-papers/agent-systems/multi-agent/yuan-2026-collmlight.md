@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "CoLLMLight: Cooperative Large Language Model Agents for Network-Wide Traffic Signal Control"
+title: "CoLLMLight: Cooperative Large Language Model Agents for Network-Wide Traffic Signal Control ｜ CoLLMLight：用于网络级交通信号控制的协作式大型语言模型智能体"
 authors: ["Zirui Yuan","Siqi Lai","Hao Liu"]
 year: 2026
 venue: ICLR

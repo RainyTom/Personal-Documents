@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ToolACE-MT: Non-Autoregressive Generation for Agentic Multi-Turn Interaction"
+title: "ToolACE-MT: Non-Autoregressive Generation for Agentic Multi-Turn Interaction ｜ ToolACE-MT：用于智能多轮交互的非自回归生成方法"
 authors: ["Xingshan Zeng","Weiwen Liu","Lingzhi Wang","Liangyou Li","Fei Mi","Yasheng Wang","Lifeng Shang","Xin Jiang","Qun Liu"]
 year: 2026
 venue: ICLR

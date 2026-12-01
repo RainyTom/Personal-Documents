@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "LongHorizonUI: A Unified Framework for Robust long-horizon Task Automation of GUI Agent"
+title: "LongHorizonUI: A Unified Framework for Robust long-horizon Task Automation of GUI Agent ｜ LongHorizonUI：GUI代理的稳健长期任务自动化统一框架"
 authors: ["Bin Kang","Shaoguo Wen","Yifei Bi","Shunlong Wu","Xinbin Yuan","Rui Shao","Junle Wang","Zhuotao Tian"]
 year: 2026
 venue: ICLR

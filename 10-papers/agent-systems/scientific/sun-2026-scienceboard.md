@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows"
+title: "ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows ｜ ScienceBoard：评估多模态自主智能体在真实科学工作流中的表现"
 authors: ["Qiushi Sun","Zhoumianze Liu","Chang Ma","Zichen Ding","Fangzhi Xu","Zhangyue Yin","Haiteng Zhao","Zhenyu Wu","Kanzhi Cheng","Zhaoyang Liu","Jianing Wang","Qintong Li","Xiangru Tang","Tianbao Xie","Xiachong Feng","Xiang Li","Ben Kao","Wenhai Wang","Biqing Qi","Lingpeng Kong","Zhiyong Wu"]
 year: 2026
 venue: ICLR

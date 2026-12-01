@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Look Back to Reason Forward: Revisitable Memory for Long-Context LLM Agents"
+title: "Look Back to Reason Forward: Revisitable Memory for Long-Context LLM Agents ｜ 回顾以推演未来：可重访的记忆用于长上下文LLM智能体"
 authors: ["Yaorui Shi","Yuxin Chen","Siyuan Wang","Sihang Li","Hengxing Cai","Qi GU","Xiang Wang","An Zhang"]
 year: 2026
 venue: ICLR

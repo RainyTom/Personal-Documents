@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "AutoFigure: Generating and Refining Publication-Ready Scientific Illustrations"
+title: "AutoFigure: Generating and Refining Publication-Ready Scientific Illustrations ｜ AutoFigure：生成与优化可出版科学插图"
 authors: ["Minjun Zhu","Zhen Lin","Yixuan Weng","Panzhong Lu","Qiujie Xie","Yifan Wei","Sifan Liu","QiYao Sun","Yue Zhang"]
 year: 2026
 venue: ICLR

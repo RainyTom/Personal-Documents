@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Pushing Test-Time Scaling Limits of Deep Search with Asymmetric Verification"
+title: "Pushing Test-Time Scaling Limits of Deep Search with Asymmetric Verification ｜ 通过不对称验证提升深度搜索的测试时间扩展极限"
 authors: ["Weihao Zeng","Keqing He","Chuqiao Kuang","Xiaoguang Li","Junxian He"]
 year: 2026
 venue: ICLR

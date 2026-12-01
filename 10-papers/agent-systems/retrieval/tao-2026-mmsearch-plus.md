@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MMSearch-Plus: Benchmarking Provenance-Aware Search for Multimodal Browsing Agents"
+title: "MMSearch-Plus: Benchmarking Provenance-Aware Search for Multimodal Browsing Agents ｜ MMSearch-Plus：多模态浏览代理的溯源感知搜索基准测试"
 authors: ["Xijia Tao","Teng Yihua","Xinxing Su","Xinyu Fu","Jihao Wu","Chaofan Tao","Ziru Liu","Haoli Bai","Rui Liu","Lingpeng Kong"]
 year: 2026
 venue: ICLR

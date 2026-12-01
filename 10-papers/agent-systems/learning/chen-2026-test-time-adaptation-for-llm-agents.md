@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Test-Time Adaptation for LLM Agents via Environment Interaction"
+title: "Test-Time Adaptation for LLM Agents via Environment Interaction ｜ 通过环境交互实现大语言模型代理的测试时自适应"
 authors: ["Arthur Chen","Zuxin Liu","Jianguo Zhang","Akshara Prabhakar","Zhiwei Liu","Shelby Heinecke","Silvio Savarese","Victor Zhong","Caiming Xiong"]
 year: 2026
 venue: ICLR

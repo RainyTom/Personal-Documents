@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "PhyScensis: Physics-Augmented LLM Agents for Complex Physical Scene Arrangement"
+title: "PhyScensis: Physics-Augmented LLM Agents for Complex Physical Scene Arrangement ｜ PhyScensis：用于复杂物理场景布置的物理增强大语言模型智能体"
 authors: ["Yian Wang","Han Yang","Minghao Guo","Xiaowen Qiu","Tsun-Hsuan Wang","Wojciech Matusik","Joshua B. Tenenbaum","Chuang Gan"]
 year: 2026
 venue: ICLR

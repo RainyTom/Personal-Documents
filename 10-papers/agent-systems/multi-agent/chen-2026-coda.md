@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "CoDA: Agentic Systems for Collaborative Data Visualization"
+title: "CoDA: Agentic Systems for Collaborative Data Visualization ｜ CoDA：协作式数据可视化代理系统"
 authors: ["Zichen Chen","Jiefeng Chen","Sercan O Arik","Misha Sra","Tomas Pfister","Jinsung Yoon"]
 year: 2026
 venue: ICLR

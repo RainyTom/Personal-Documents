@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-20
-updated: 2026-11-20
-title: "IGP: Efficient Multi-Vector Retrieval via Proximity Graph Index"
+updated: 2026-12-01
+title: "IGP: Efficient Multi-Vector Retrieval via Proximity Graph Index ｜ IGP：基于邻近图索引的高效多向量检索"
 authors: [Bian, Yiu, Tang]
 year: 2025
 venue: SIGIR '25 (Padua)

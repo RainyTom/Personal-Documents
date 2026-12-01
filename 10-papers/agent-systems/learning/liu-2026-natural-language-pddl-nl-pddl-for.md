@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Natural Language PDDL (NL-PDDL) for Open-world Goal-oriented Commonsense Regression Planning in Embodied AI"
+title: "Natural Language PDDL (NL-PDDL) for Open-world Goal-oriented Commonsense Regression Planning in Embodied AI ｜ 用于具身AI开放世界目标导向常识回归规划的NL-PDDL自然语言PDDL"
 authors: ["Xiaotian Liu","Armin Toroghi","Jiazhou Liang","David Courtis","Ruiwen Li","Ali Pesaranghader","Jaehong Kim","Tanmana Sadhu","Hyejeong Jeon","Scott Sanner"]
 year: 2026
 venue: ICLR

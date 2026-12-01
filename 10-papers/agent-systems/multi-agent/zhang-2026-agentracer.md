@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "AgenTracer: Who Is Inducing Failure in the LLM Agentic Systems?"
+title: "AgenTracer: Who Is Inducing Failure in the LLM Agentic Systems? ｜ AgenTracer：谁在诱导LLM代理系统的失败？"
 authors: ["Guibin Zhang","Junhao Wang","Junjie Chen","Wangchunshu Zhou","Kun Wang","Shuicheng YAN"]
 year: 2026
 venue: ICLR

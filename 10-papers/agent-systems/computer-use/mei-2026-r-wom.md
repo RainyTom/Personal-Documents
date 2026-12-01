@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "R-WoM: Retrieval-augmented World Model For Computer-use Agents"
+title: "R-WoM: Retrieval-augmented World Model For Computer-use Agents ｜ R-WoM：用于计算机使用代理的检索增强世界模型"
 authors: ["Kai Mei","Jiang Guo","Shuaichen Chang","Mingwen Dong","Dongkyu Lee","Xing Niu","Jiarong Jiang"]
 year: 2026
 venue: ICLR

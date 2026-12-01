@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Grounding Computer Use Agents on Human Demonstrations"
+title: "Grounding Computer Use Agents on Human Demonstrations ｜ 基于人类示范的计算机使用代理构建"
 authors: ["Aarash Feizi","Shravan Nayak","Xiangru Jian","Kevin Qinghong Lin","Kaixin Li","Rabiul Awal","Xing Han Lù","Johan Obando-Ceron","Juan A. Rodriguez","Nicolas Chapados","David Vazquez","Adriana Romero-Soriano","Reihaneh Rabbany","Perouz Taslakian","Christopher Pal","Spandana Gella","Sai Rajeswar"]
 year: 2026
 venue: ICLR

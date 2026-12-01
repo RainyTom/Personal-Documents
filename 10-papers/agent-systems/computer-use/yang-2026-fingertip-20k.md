@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "FingerTip 20K: A Benchmark for Proactive and Personalized Mobile LLM Agents"
+title: "FingerTip 20K: A Benchmark for Proactive and Personalized Mobile LLM Agents ｜ FingerTip 20K：主动与个性化移动LLM代理基准"
 authors: ["Qinglong Yang","Haoming Li","Haotian Zhao","Xiaokai Yan","Jingtao Ding","Fengli Xu","Yong Li"]
 year: 2026
 venue: ICLR

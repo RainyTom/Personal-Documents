@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "NewtonBench: Benchmarking Generalizable Scientific Law Discovery in LLM Agents"
+title: "NewtonBench: Benchmarking Generalizable Scientific Law Discovery in LLM Agents ｜ NewtonBench：大语言模型智能体中可泛化科学定律的基准测试"
 authors: ["Tianshi Zheng","Kelvin Kiu Wai Tam","Newt Nguyen Kim Hue Nam","Baixuan Xu","Zhaowei Wang","Cheng Jiayang","Hong Ting Tsang","Weiqi Wang","Jiaxin Bai","Tianqing Fang","Yangqiu Song","Ginny Wong","Simon See"]
 year: 2026
 venue: ICLR

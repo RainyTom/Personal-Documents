@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "GTool: Graph Enhanced Tool Planning with Large Language Model"
+title: "GTool: Graph Enhanced Tool Planning with Large Language Model ｜ GTool：基于大型语言模型的图增强工具规划"
 authors: ["Wenjie Chen","Di Yao","Wenbin Li","Xuying Meng","Chang Gong","Jingping Bi"]
 year: 2026
 venue: ICLR

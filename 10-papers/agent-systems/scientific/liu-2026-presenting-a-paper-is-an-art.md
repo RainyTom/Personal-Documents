@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Presenting a Paper is an Art: Self-Improvement Aesthetic Agents for Academic Presentations"
+title: "Presenting a Paper is an Art: Self-Improvement Aesthetic Agents for Academic Presentations ｜ 论文呈现是一门艺术：学术演讲的自我提升美学工具"
 authors: ["Chengzhi Liu","Yuzhe YANG","Kaiwen Zhou","Zhen Zhang","Yue Fan","Yanan Xie","Peng Qi","Xin Eric Wang"]
 year: 2026
 venue: ICLR

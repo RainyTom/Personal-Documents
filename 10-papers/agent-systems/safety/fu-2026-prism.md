@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "PRISM: Festina Lente Proactivity—Risk-Sensitive, Uncertainty-Aware Deliberation for Proactive Agents"
+title: "PRISM: Festina Lente Proactivity—Risk-Sensitive, Uncertainty-Aware Deliberation for Proactive Agents ｜ PRISM：快速反应主动决策——面向主动代理的风险敏感与不确定性意识审议方法"
 authors: ["Yuxuan Fu","Xiaoyu Tan","Teqi Hao","Chen Zhan","Xihe Qiu"]
 year: 2026
 venue: ICLR

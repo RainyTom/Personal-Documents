@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Orak: A Foundational Benchmark for Training and Evaluating LLM Agents on Diverse Video Games"
+title: "Orak: A Foundational Benchmark for Training and Evaluating LLM Agents on Diverse Video Games ｜ Orak：用于训练和评估多类型视频游戏中的LLM代理的基础基准"
 authors: ["Dongmin Park","Minkyu Kim","Beongjun Choi","Junhyuck Kim","Keon Lee","Jonghyun Lee","Inkyu Park","Byeong-Uk Lee","Jaeyoung Hwang","Jaewoo Ahn","Ameya Sunil Mahabaleshwarkar","Bilal Kartal","Pritam Biswas","Yoshi Suhara","Kangwook Lee","Jaewoong Cho"]
 year: 2026
 venue: ICLR

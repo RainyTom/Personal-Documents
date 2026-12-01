@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Nemotron-Research-Tool-N1: Exploring Tool-Using Language Models with Reinforced Reasoning"
+title: "Nemotron-Research-Tool-N1: Exploring Tool-Using Language Models with Reinforced Reasoning ｜ Nemotron-Research-Tool-N1：强化推理工具使用语言模型探索"
 authors: ["Shaokun Zhang","Yi Dong","Jieyu Zhang","Jan Kautz","Bryan Catanzaro","Andrew Tao","Qingyun Wu","Zhiding Yu","Guilin Liu"]
 year: 2026
 venue: ICLR

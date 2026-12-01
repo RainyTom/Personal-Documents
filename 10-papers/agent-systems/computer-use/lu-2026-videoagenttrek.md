@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "VideoAgentTrek: Computer-Use Pretraining from Unlabeled Videos"
+title: "VideoAgentTrek: Computer-Use Pretraining from Unlabeled Videos ｜ VideoAgentTrek：来自无标签视频的计算机使用预训练"
 authors: ["Dunjie Lu","Yiheng Xu","Junli Wang","Haoyuan Wu","Xinyuan Wang","Zekun Wang","Junlin Yang","Hongjin SU","Jixuan Chen","Junda Chen","Yuchen Mao","Junyang Lin","Binyuan Hui","Tao Yu"]
 year: 2026
 venue: ICLR

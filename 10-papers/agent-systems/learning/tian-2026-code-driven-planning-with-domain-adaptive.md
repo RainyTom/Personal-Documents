@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Code Driven Planning with Domain-Adaptive Selector"
+title: "Code Driven Planning with Domain-Adaptive Selector ｜ 基于代码的规划与领域自适应选择器"
 authors: ["Zikang Tian","Shaohui Peng","Di Huang","Jiaming Guo","Ruizhi Chen","Rui Zhang","Xishan Zhang","Yuxuan Guo","Zidong Du","Qi Guo","Ling Li","Yewen Pu","Xing Hu","Yunji Chen"]
 year: 2026
 venue: ICLR

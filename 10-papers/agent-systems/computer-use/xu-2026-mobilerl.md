@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MobileRL: Online Agentic Reinforcement Learning for Mobile GUI Agents"
+title: "MobileRL: Online Agentic Reinforcement Learning for Mobile GUI Agents ｜ MobileRL：移动GUI代理在线智能强化学习"
 authors: ["Yifan Xu","Xiao Liu","Xinghan Liu","Jiaqi Fu","Jiayu Huang","Hanchen Zhang","Bohao Jing","Shudan Zhang","Yuting Wang","Zhao wenyi","Yuxiao Dong"]
 year: 2026
 venue: ICLR

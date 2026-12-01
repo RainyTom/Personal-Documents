@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "A lattice model of secure information flow"
+updated: 2026-12-01
+title: "A lattice model of secure information flow ｜ 安全信息流格模型"
 authors: ["Dorothy E. Denning"]
 year: 1976
 venue: "Communications of the ACM, 19(5), 236–243"

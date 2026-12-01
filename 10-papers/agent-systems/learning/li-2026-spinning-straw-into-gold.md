@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Spinning Straw into Gold: Relabeling LLM Agent Trajectories in Hindsight for Successful Demonstrations"
+title: "Spinning Straw into Gold: Relabeling LLM Agent Trajectories in Hindsight for Successful Demonstrations ｜ 将稻草纺成金：事后重命名LLM智能体轨迹以实现成功演示"
 authors: ["Zichao Li","Gang Wu","Zichao Wang","Ruiyi Zhang","Wanrong Zhu","Ryan A. Rossi","Vlad I Morariu","Jihyung Kil"]
 year: 2026
 venue: ICLR

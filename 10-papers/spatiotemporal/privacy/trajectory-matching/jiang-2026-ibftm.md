@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-11-30
-title: "Quantum-Resistant Identity-Based Federated Trajectory Matching in Cloud"
+updated: 2026-12-01
+title: "Quantum-Resistant Identity-Based Federated Trajectory Matching in Cloud ｜ 云环境中的量子抗性身份基联邦轨迹匹配"
 authors: [Mingfeng Jiang, Hua Dai, Rui Gao, Huaqun Wang, Zhengkai Zhang, Yi Dou, Geng Yang]
 year: null
 venue: "本地稿件 v8；发表信息未验证"

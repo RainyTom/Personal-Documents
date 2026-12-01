@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ChinaTravel: An Open-Ended Travel Planning Benchmark with Compositional Constraint Validation for Language Agents"
+title: "ChinaTravel: An Open-Ended Travel Planning Benchmark with Compositional Constraint Validation for Language Agents ｜ ChinaTravel：一种用于语言代理的开放式旅行规划基准，包含组合约束验证"
 authors: ["Jie-Jing Shao","Bo-Wen Zhang","Xiao-Wen Yang","Baizhi Chen","Siyu Han","Pang Jinghao","Wen-Da Wei","Guohao Cai","Zhenhua Dong","Lan-Zhe Guo","Yu-Feng Li"]
 year: 2026
 venue: ICLR

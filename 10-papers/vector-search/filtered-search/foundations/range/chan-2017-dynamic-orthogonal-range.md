@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Dynamic Orthogonal Range Searching on the RAM, Revisited"
+updated: 2026-12-01
+title: "Dynamic Orthogonal Range Searching on the RAM, Revisited ｜ RAM 上的动态正交范围搜索，再研究"
 authors: ["Timothy M. Chan","Konstantinos Tsakalidis"]
 year: 2017
 venue: "33rd International Symposium on Computational Geometry (SoCG 2017), LIPIcs 77"

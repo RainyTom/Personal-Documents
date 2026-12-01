@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ProRe: A Proactive Reward System for GUI Agents via Reasoner–Actor Collaboration"
+title: "ProRe: A Proactive Reward System for GUI Agents via Reasoner–Actor Collaboration ｜ ProRe：基于推理-执行者协作的GUI代理主动奖励系统"
 authors: ["Gaole Dai","Shiqi Jiang","Ting Cao","Yuqing Yang","Yuanchun Li","Rui Tan","Mo Li","Lili Qiu"]
 year: 2026
 venue: ICLR

@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-30
-updated: 2026-11-30
-title: "Governed Shared Memory for Multi-Agent LLM Systems"
+updated: 2026-12-01
+title: "Governed Shared Memory for Multi-Agent LLM Systems ｜ 面向多智能体大语言模型系统的受治理共享记忆"
 authors: [Yanki Margalit, Nurit Cohen-Inger, Erni Avram, Ran Taig, Oded Margalit]
 year: 2026
 venue: arXiv

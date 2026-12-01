@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Meta-RL Induces Exploration in Language Agents"
+title: "Meta-RL Induces Exploration in Language Agents ｜ 元强化学习为语言智能体引入探索"
 authors: ["Yulun Jiang","Liangze Jiang","Damien Teney","Michael Moor","Maria Brbic"]
 year: 2026
 venue: ICLR

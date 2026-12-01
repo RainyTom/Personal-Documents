@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Collaborative Gym: A Framework for Enabling and Evaluating Human-Agent Collaboration"
+title: "Collaborative Gym: A Framework for Enabling and Evaluating Human-Agent Collaboration ｜ 协作健身房：支持并评估人机协作的框架"
 authors: ["Yijia Shao","Vinay Samuel","Yucheng Jiang","John Yang","Diyi Yang"]
 year: 2026
 venue: ICLR

@@ -11,7 +11,7 @@ properties:
   formula.category:
     displayName: 研究分类
   formula.paper:
-    displayName: 论文
+    displayName: 论文（中英题名）
   formula.read_state:
     displayName: 已读 / 未读
   note.year:
@@ -38,7 +38,7 @@ views:
       - venue
     sort:
       - property: formula.read_state
-        direction: DESC
+        direction: ASC
       - property: year
         direction: DESC
       - property: title
@@ -57,9 +57,14 @@ views:
       - status
       - year
       - venue
+      - created
+      - tags
     sort:
       - property: year
         direction: DESC
+    columnSize:
+      formula.paper: 238
+      note.venue: 150
   - type: table
     name: 已读
     filters:

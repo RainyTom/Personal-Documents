@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "EXP-Bench: Can AI Conduct AI Research Experiments?"
+title: "EXP-Bench: Can AI Conduct AI Research Experiments? ｜ EXP-Bench：AI能否进行AI研究实验？"
 authors: ["Patrick Tser Jern Kon","Qiuyi Ding","Jiachen Liu","Xinyi Zhu","Jingjia Peng","Jiarong Xing","Yibo Huang","Yiming Qiu","Jayanth Srinivasa","Myungjin Lee","Mosharaf Chowdhury","Matei Zaharia","Ang Chen"]
 year: 2026
 venue: ICLR

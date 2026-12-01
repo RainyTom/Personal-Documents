@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models"
+title: "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models ｜ 智能上下文工程：用于自我改进语言模型的动态上下文"
 authors: ["Qizheng Zhang","Changran Hu","Shubhangi Upasani","Boyuan Ma","Fenglu Hong","Vamsidhar Kamanuru","Jay Rainton","Chen Wu","Mengmeng Ji","Hanchen Li","Urmish Thakker","James Zou","Kunle Olukotun"]
 year: 2026
 venue: ICLR

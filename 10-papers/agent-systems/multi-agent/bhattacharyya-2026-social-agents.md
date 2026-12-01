@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Social Agents: Collective Intelligence Improves LLM Predictions"
+title: "Social Agents: Collective Intelligence Improves LLM Predictions ｜ 社交智能：集体智能提升大语言模型预测效果"
 authors: ["Aanisha Bhattacharyya","Abhilekh Borah","Yaman Kumar Singla","Rajiv Ratn Shah","Changyou Chen","Balaji Krishnamurthy"]
 year: 2026
 venue: ICLR

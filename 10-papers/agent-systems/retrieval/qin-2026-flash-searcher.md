@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Flash-Searcher: Fast and Effective Web Agents via DAG-Based Parallel Execution"
+title: "Flash-Searcher: Fast and Effective Web Agents via DAG-Based Parallel Execution ｜ Flash-Searcher：快速有效的网页代理系统"
 authors: ["Tianrui Qin","Qianben Chen","Sinuo Wang","He Xing","King Zhu","He Zhu","Dingfeng Shi","Xinxin Liu","Ge Zhang","Jiaheng Liu","Xitong Gao","Yuchen Eleanor Jiang","Wangchunshu Zhou"]
 year: 2026
 venue: ICLR

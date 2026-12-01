@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ROGA: Scaling Generalist Agents for Office Productivity Tasks via Tool Generation"
+title: "ROGA: Scaling Generalist Agents for Office Productivity Tasks via Tool Generation ｜ ROGA：通过工具生成实现通用智能体在办公生产力任务上的扩展"
 authors: ["Mugeng Liu","Xiaojun Ma","Yuhang Xie","Qin Chen","Xuanzhe Liu","Yun Ma"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Towards Scalable Oversight via Partitioned Human Supervision"
+title: "Towards Scalable Oversight via Partitioned Human Supervision ｜ 通过分块人工监督实现可扩展的监督"
 authors: ["Ren Yin","Takashi Ishida","Masashi Sugiyama"]
 year: 2026
 venue: ICLR

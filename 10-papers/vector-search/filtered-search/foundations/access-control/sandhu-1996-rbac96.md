@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Role-Based Access Control Models"
+updated: 2026-12-01
+title: "Role-Based Access Control Models ｜ 基于角色的访问控制模型"
 authors: ["Ravi S. Sandhu","Edward J. Coyne","Hal L. Feinstein","Charles E. Youman"]
 year: 1996
 venue: "Computer, 29(2), 38–47"

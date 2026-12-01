@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "Efficient Management of Transitive Relationships in Large Data and Knowledge Bases"
+updated: 2026-12-01
+title: "Efficient Management of Transitive Relationships in Large Data and Knowledge Bases ｜ 大规模数据和知识库中传递关系的高效管理"
 authors: ["Rakesh Agrawal","Alexander Borgida","H. V. Jagadish"]
 year: 1989
 venue: "ACM SIGMOD Record 18(2), SIGMOD 1989 proceedings"

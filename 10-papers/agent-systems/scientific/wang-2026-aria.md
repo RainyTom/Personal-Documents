@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Aria: an Agent for Retrieval and Iterative Auto-Formalization via Dependency Graph"
+title: "Aria: an Agent for Retrieval and Iterative Auto-Formalization via Dependency Graph ｜ Aria：基于依赖图的可检索与迭代自动形式化代理"
 authors: ["Hanyu Wang","Ruohan Xie","Yutong Wang","Guoxiong Gao","XintaoYu","Bin Dong"]
 year: 2026
 venue: ICLR

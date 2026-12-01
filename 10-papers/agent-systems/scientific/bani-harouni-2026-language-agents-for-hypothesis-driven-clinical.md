@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Language Agents for Hypothesis-driven Clinical Decision Making with Reinforcement Learning"
+title: "Language Agents for Hypothesis-driven Clinical Decision Making with Reinforcement Learning ｜ 强化学习驱动的假设式临床决策语言代理"
 authors: ["David Bani-Harouni","Chantal Pellegrini","Ege Özsoy","Nassir Navab","Matthias Keicher"]
 year: 2026
 venue: ICLR

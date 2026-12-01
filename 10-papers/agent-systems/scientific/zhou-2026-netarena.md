@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "NetArena: Dynamic Benchmarks for AI Agents in Network Automation"
+title: "NetArena: Dynamic Benchmarks for AI Agents in Network Automation ｜ NetArena：网络自动化中AI代理的动态基准测试"
 authors: ["Yajie Zhou","Jiajun Ruan","Eric S. Wang","Sadjad Fouladi","Francis Y. Yan","Kevin Hsieh","Zaoxing Liu"]
 year: 2026
 venue: ICLR

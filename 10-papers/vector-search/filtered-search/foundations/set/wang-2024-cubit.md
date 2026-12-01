@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "CUBIT: Concurrent Updatable Bitmap Indexing"
+updated: 2026-12-01
+title: "CUBIT: Concurrent Updatable Bitmap Indexing ｜ CUBIT：并发可更新位图索引"
 authors: ["Junchang Wang","Manos Athanassoulis"]
 year: 2024
 venue: "Proceedings of the VLDB Endowment 18(2)"

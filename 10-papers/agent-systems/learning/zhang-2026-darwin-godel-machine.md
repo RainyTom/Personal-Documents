@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents"
+title: "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents ｜ 达尔文-哥德尔机器：自我改进代理的开放演化"
 authors: ["Jenny Zhang","Shengran Hu","Cong Lu","Robert Tjarko Lange","Jeff Clune"]
 year: 2026
 venue: ICLR

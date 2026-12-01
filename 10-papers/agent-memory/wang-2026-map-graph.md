@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-11-30
-title: "MAP-Graph: Provenance-Aware Shared Memory for Multi-Agent Workflows"
+updated: 2026-12-01
+title: "MAP-Graph: Provenance-Aware Shared Memory for Multi-Agent Workflows ｜ MAP-Graph：面向多智能体工作流的溯源感知共享记忆"
 authors: ["Yiqi Wang","Zihao Yan","Jiaqi Zhang","Zhangkai Wu","Mingkai Zheng","Zequn Sun","Yanming Zhu","Taotao Cai"]
 year: 2026
 venue: "arXiv"

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "WALT: Web Agents that Learn Tools"
+title: "WALT: Web Agents that Learn Tools ｜ WALT：能学习工具的网页代理"
 authors: ["Viraj Prabhu","Yutong Dai","Matthew Fernandez","Krithika Ramakrishnan","Jing Gu","Yanqi Luo","silvio savarese","Caiming Xiong","Junnan Li","Zeyuan Chen","Ran Xu"]
 year: 2026
 venue: ICLR

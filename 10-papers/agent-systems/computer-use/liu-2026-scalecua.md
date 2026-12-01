@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ScaleCUA: Scaling Open-Source Computer Use Agents with Cross-Platform Data"
+title: "ScaleCUA: Scaling Open-Source Computer Use Agents with Cross-Platform Data ｜ ScaleCUA：跨平台数据支持开源计算机使用代理的扩展"
 authors: ["Zhaoyang Liu","JingJing Xie","Zichen Ding","Zehao Li","Bowen Yang","Zhenyu Wu","Xuehui Wang","Qiushi Sun","Shi Liu","Weiyun Wang","Shenglong Ye","Qingyun Li","Zeyue Tian","Gen Luo","Xiangyu Yue","Biqing Qi","Kai Chen","Bowen Zhou","Yu Qiao","Qifeng Chen","Wenhai Wang"]
 year: 2026
 venue: ICLR

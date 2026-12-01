@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MATHMO: Automated Mathematical Modeling Through Adaptive Search"
+title: "MATHMO: Automated Mathematical Modeling Through Adaptive Search ｜ MATHMO：自适应搜索驱动的自动数学建模"
 authors: ["Tennison Liu","Mihaela van der Schaar"]
 year: 2026
 venue: ICLR

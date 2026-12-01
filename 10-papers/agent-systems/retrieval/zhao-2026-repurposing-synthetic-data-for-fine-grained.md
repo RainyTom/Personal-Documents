@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Repurposing Synthetic Data for Fine-grained Search Agent Supervision"
+title: "Repurposing Synthetic Data for Fine-grained Search Agent Supervision ｜ 用于精细搜索智能体监督的合成数据再利用"
 authors: ["Yida Zhao","Kuan Li","Xixi Wu","Liwen Zhang","Ding-Chu Zhang","Baixuan Li","Maojia Song","Zhuo Chen","Chenxi Wang","Xinyu Wang","Kewei Tu","Pengjun Xie","Fei Huang","Jingren Zhou","Yong Jiang"]
 year: 2026
 venue: ICLR

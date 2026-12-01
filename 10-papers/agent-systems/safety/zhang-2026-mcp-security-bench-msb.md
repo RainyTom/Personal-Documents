@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MCP Security Bench (MSB): Benchmarking Attacks Against Model Context Protocol in LLM Agents"
+title: "MCP Security Bench (MSB): Benchmarking Attacks Against Model Context Protocol in LLM Agents ｜ MCP安全基准（MSB）：大语言模型代理中模型上下文协议攻击基准测试"
 authors: ["Dongsen Zhang","Zekun Li","Xu Luo","Xuannan Liu","Pei Pei Li","Wenjun Xu"]
 year: 2026
 venue: ICLR

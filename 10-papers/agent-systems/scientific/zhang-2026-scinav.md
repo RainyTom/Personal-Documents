@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "SciNav: A General Agent Framework for Scientific Coding Tasks"
+title: "SciNav: A General Agent Framework for Scientific Coding Tasks ｜ SciNav：用于科学编码任务的通用智能体框架"
 authors: ["TIANSHU ZHANG","Huan Sun"]
 year: 2026
 venue: ICLR

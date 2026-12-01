@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-22
-updated: 2026-11-22
-title: "MUVERA: Multi-Vector Retrieval via Fixed Dimensional Encodings"
+updated: 2026-12-01
+title: "MUVERA: Multi-Vector Retrieval via Fixed Dimensional Encodings ｜ MUVERA：通过固定维度的编码实现多向量检索"
 authors: [Dhulipala, Hadian, Jayaram, Lee, Mirrokni]
 year: 2024
 venue: "NeurIPS 2024 (Advances in NeurIPS 37)"

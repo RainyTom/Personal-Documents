@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "A$^2$FM: An Adaptive Agent Foundation Model for Tool-Aware Hybrid Reasoning"
+title: "A$^2$FM: An Adaptive Agent Foundation Model for Tool-Aware Hybrid Reasoning ｜ A$^2$FM：一种工具感知混合推理自适应智能体基础模型"
 authors: ["Qianben Chen","Jingyi Cao","Jiayu Zhang","Tianrui Qin","LiXiaowan","King Zhu","Dingfeng Shi","He Zhu","Minghao Liu","Xiaobo Liang","Ge Zhang","Jian Yang","Yuchen Eleanor Jiang","Wangchunshu Zhou"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "PerfGuard: A Performance-Aware Agent for Visual Content Generation"
+title: "PerfGuard: A Performance-Aware Agent for Visual Content Generation ｜ PerfGuard：一种性能感知式视觉内容生成代理"
 authors: ["Zhipeng Chen","zhongrui zhang","Chao Zhang","Yifan Xu","LAN YANG","Jun Liu","Ke Li","Yi-Zhe Song"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "FeatureBench: Benchmarking Agentic Coding for Complex Feature Development"
+title: "FeatureBench: Benchmarking Agentic Coding for Complex Feature Development ｜ FeatureBench：用于复杂特征开发的智能编码基准测试"
 authors: ["Qixing Zhou","JiaCheng Zhang","Haiyang Wang","Rui Hao","Jiahe Wang","Minghao Han","Yuxue Yang","Shuzhe Wu","Feiyang Pan","Lue Fan","Dandan Tu","Zhaoxiang Zhang"]
 year: 2026
 venue: ICLR

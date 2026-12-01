@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "In-the-Flow Agentic System Optimization for Effective Planning and Tool Use"
+title: "In-the-Flow Agentic System Optimization for Effective Planning and Tool Use ｜ 有效规划与工具使用的流式智能系统优化"
 authors: ["Zhuofeng Li","Haoxiang Zhang","Seungju Han","Sheng Liu","Jianwen Xie","Yu Zhang","Yejin Choi","James Zou","Pan Lu"]
 year: 2026
 venue: ICLR

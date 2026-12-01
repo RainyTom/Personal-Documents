@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "STARK: Strategic Team of Agents for Refining Kernels"
+title: "STARK: Strategic Team of Agents for Refining Kernels ｜ STARK：用于优化内核的策略性智能体团队"
 authors: ["Juncheng Dong","Yang Yang","Tao Liu","Yang Wang","Feng Qi","Vahid Tarokh","Kaushik Rangadurai","Shuang Yang"]
 year: 2026
 venue: ICLR

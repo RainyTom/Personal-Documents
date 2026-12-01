@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ViMo: A Generative Visual GUI World Model for App Agents"
+title: "ViMo: A Generative Visual GUI World Model for App Agents ｜ ViMo：用于应用代理的生成式视觉GUI世界模型"
 authors: ["Dezhao Luo","Bohan Tang","Kang Li","Georgios Papoudakis","Jifei Song","Shaogang Gong","Jianye HAO","Jun Wang","Kun Shao"]
 year: 2026
 venue: ICLR

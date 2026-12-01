@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments"
+title: "Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments ｜ Gaia2：在动态异步环境中对LLM代理进行基准测试"
 authors: ["Romain Froger","Pierre Andrews","Matteo Bettini","Amar Budhiraja","Ricardo Silveira Cabral","Virginie Do","Emilien Garreau","Jean-Baptiste Gaya","Hugo Laurençon","Maxime Lecanu","Kunal Malkan","Dheeraj Mekala","Pierre Menard","Gerard Moreno-Torres Bertran","Ulyana Piterbarg","Mikhail Plekhanov","Mathieu Rita","Andrey Rusakov","Vladislav Vorotilov","Mengjue Wang","Ian Yu","Amine Benhalloum","Grégoire Mialon","Thomas Scialom"]
 year: 2026
 venue: ICLR

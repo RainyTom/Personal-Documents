@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "ORDPATHs: Insert-Friendly XML Node Labels"
+updated: 2026-12-01
+title: "ORDPATHs: Insert-Friendly XML Node Labels ｜ ORDPATHs：插入友好XML节点标签"
 authors: ["Patrick O'Neil","Elizabeth O'Neil","Shankar Pal","Istvan Cseri","Gideon Schaller","Nigel Westbury"]
 year: 2004
 venue: "Proceedings of the 2004 ACM SIGMOD International Conference on Management of Data (SIGMOD 2004)"

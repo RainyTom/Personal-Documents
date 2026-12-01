@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Agent Data Protocol: Unifying Datasets for Diverse, Effective Fine-tuning of LLM Agents"
+title: "Agent Data Protocol: Unifying Datasets for Diverse, Effective Fine-tuning of LLM Agents ｜ Agent数据协议：统一数据集以实现LLM代理的多样化有效微调"
 authors: ["Yueqi Song","Ketan Ramaneti","Zaid Sheikh","Ziru Chen","Boyu Gou","Tianbao Xie","Yiheng Xu","Danyang Zhang","Apurva Gandhi","Fan Yang","Joseph Liu","Tianyue Ou","Zhihao Yuan","Frank F. Xu","Shuyan Zhou","Xingyao Wang","Xiang Yue","Tao Yu","Huan Sun","Yu Su","Graham Neubig"]
 year: 2026
 venue: ICLR

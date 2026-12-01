@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-28
-updated: 2026-11-28
-title: "iRangeGraph: Improvising Range-dedicated Graphs for Range-filtering Nearest Neighbor Search"
+updated: 2026-12-01
+title: "iRangeGraph: Improvising Range-dedicated Graphs for Range-filtering Nearest Neighbor Search ｜ iRangeGraph：为范围过滤最近邻搜索改进专用范围图"
 authors: [Xu, Gao, Long, Jensen]
 year: 2024
 venue: SIGMOD 2025

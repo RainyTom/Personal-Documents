@@ -2,8 +2,8 @@
 type: paper
 status: read
 created: 2026-11-30
-updated: 2026-11-30
-title: "Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems"
+updated: 2026-12-01
+title: "Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems ｜ 别让AI代理自动处理你的文件：代理原生文件系统中的信息与控制"
 authors: [Shawn Wanxiang Zhong, Junxuan Liao, Jing Liu, Mai Zheng, Andrea C. Arpaci-Dusseau, Remzi H. Arpaci-Dusseau]
 year: 2026
 venue: SOSP 2026

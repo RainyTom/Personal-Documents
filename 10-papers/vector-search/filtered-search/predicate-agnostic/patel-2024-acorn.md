@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-11-29
-title: "ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data"
+updated: 2026-12-01
+title: "ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data ｜ ACORN：向量嵌入与结构化数据上的高性能、属性无关搜索"
 authors: ["Liana Patel","Peter Kraft","Carlos Guestrin","Matei Zaharia"]
 year: 2024
 venue: "Proceedings of the ACM on Management of Data 2(3), Article 120"

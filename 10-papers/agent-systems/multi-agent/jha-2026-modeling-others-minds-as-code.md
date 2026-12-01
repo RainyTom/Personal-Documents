@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Modeling Others' Minds as Code"
+title: "Modeling Others' Minds as Code ｜ 将他人思维建模为代码"
 authors: ["Kunal Jha","Aydan Yuenan Huang","Eric Ye","Natasha Jaques","Max Kleiman-Weiner"]
 year: 2026
 venue: ICLR

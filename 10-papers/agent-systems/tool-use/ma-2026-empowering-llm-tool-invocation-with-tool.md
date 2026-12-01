@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Empowering LLM Tool Invocation with Tool-call Reward Model"
+title: "Empowering LLM Tool Invocation with Tool-call Reward Model ｜ 使用工具调用奖励模型赋能LLM工具调用"
 authors: ["Da Ma","Ziyue Yang","Hongshen Xu","Haotian Fang","Kai Yu","Lu Chen"]
 year: 2026
 venue: ICLR

@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "WebFactory: Automated Compression of Foundational Language Intelligence into Grounded Web Agents"
+title: "WebFactory: Automated Compression of Foundational Language Intelligence into Grounded Web Agents ｜ WebFactory：将基础语言智能自动压缩为扎根网络智能体"
 authors: ["Sicheng Fan","Qingyun Shi","Shengze Xu","Shengbo Cai","Tieyong Zeng","LI LING","Yanyi Shang","Dehan Kong"]
 year: 2026
 venue: ICLR

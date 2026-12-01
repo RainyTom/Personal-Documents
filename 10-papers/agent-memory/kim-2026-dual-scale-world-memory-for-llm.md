@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "Dual-Scale World Memory for LLM Agents towards Hard-Exploration Problems"
+title: "Dual-Scale World Memory for LLM Agents towards Hard-Exploration Problems ｜ 用于解决困难探索问题的LLM代理双尺度世界记忆"
 authors: ["Minsoo Kim","seung-won hwang"]
 year: 2026
 venue: ICLR

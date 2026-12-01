@@ -2,8 +2,8 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-11-30
-title: "COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM Systems"
+updated: 2026-12-01
+title: "COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM Systems ｜ COLLABMEM：多智能体LLM系统中协作记忆操作的诊断基准"
 authors: ["Shun Wu","Di Wu","XueYou Zhang","Kang Liu"]
 year: 2026
 venue: "EMNLP"

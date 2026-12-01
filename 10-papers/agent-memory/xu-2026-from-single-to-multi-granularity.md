@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "From Single to Multi-Granularity: Toward Long-Term Memory Association and Selection of Conversational Agents"
+title: "From Single to Multi-Granularity: Toward Long-Term Memory Association and Selection of Conversational Agents ｜ 从单一粒度到多粒度：迈向对话代理的长期记忆关联与选择"
 authors: ["Derong Xu","Yi Wen","Pengyue Jia","Yingyi Zhang","Wenlin Zhang","Yichao Wang","Huifeng Guo","Ruiming Tang","Xiangyu Zhao","Enhong Chen","Tong Xu"]
 year: 2026
 venue: ICLR

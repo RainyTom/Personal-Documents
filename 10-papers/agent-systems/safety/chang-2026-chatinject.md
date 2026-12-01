@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "ChatInject: Abusing Chat Templates for Prompt Injection in LLM Agents"
+title: "ChatInject: Abusing Chat Templates for Prompt Injection in LLM Agents ｜ ChatInject：利用聊天模板对LLM代理进行提示注入"
 authors: ["Hwan Chang","Yonghyun Jun","Hwanhee Lee"]
 year: 2026
 venue: ICLR

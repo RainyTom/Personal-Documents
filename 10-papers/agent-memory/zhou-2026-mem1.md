@@ -3,7 +3,7 @@ type: paper
 status: inbox
 created: 2026-12-01
 updated: 2026-12-01
-title: "MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents"
+title: "MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents ｜ MEM1：学习整合记忆与推理以实现高效长期智能体"
 authors: ["Zijian Zhou","Ao Qu","Zhaoxuan Wu","Sunghwan Kim","Alok Prakash","Daniela Rus","Bryan Kian Hsiang Low","Paul Pu Liang"]
 year: 2026
 venue: ICLR

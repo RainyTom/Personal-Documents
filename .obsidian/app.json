@@ -7,7 +7,7 @@
   "alwaysUpdateLinks": true,
   "showUnsupportedFiles": false,
   "trashOption": "local",
-  "readableLineLength": true,
+  "readableLineLength": false,
   "strictLineBreaks": false,
   "userIgnoreFilters": [
     "90-meta/templates/",
