@@ -93,132 +93,104 @@ tags: [writing, use/agent-memory, ann/filtered]
 
 **待检验判断：** 少数目录链接指向大子树时，归一化后可能只剩少量区间；大量离散的文件归属可能使逐段 ANN 的调用开销超过位图过滤。若在匹配选择率与 recall 后，区间段数的变化不能解释差异，就不能把性能归因于区间碎片。当前只归档方案与实验口径，未跑实验，也不把这一归约写成已有的新颖性结论。
 
-### 方案：逆拓扑合并目录内的导航图
+### 当前方案：逆拓扑合并，发布唯一邻接
 
-**我的判断：** 先把研究目标定为：从查询目录自己的入口出发，用一张可跨越多层目录的向量图搜索，但在打分前就排除不可达文件。**可以从 Orion 的一个子目录跳到 Orion 的另一个子目录；不能因为共享的 Runbooks 也属于 Atlas，就继续走到 Atlas 的私有目录。** 限制来自最初的查询锚点，不来自当前向量点的规范父目录。目录边有向且无环；向量边可以双向、单向或成环。把向量边全都朝目录树下方定向，会让已经进入一个分支的搜索无法返回它的兄弟分支。
+**查询契约。** 目录 DAG 只参与构建和作用域解析。递归查询使用 $S_u=L_u\cup\bigcup_{c\in children(u)}S_c$，非递归查询使用 $L_u$；$L_u$ 包含直属文件链接，$c$ 包含规范子目录和目录链接。文件向量按唯一 ID 存一次。若 `Dir1 → Dir2 → Dir3` 且三者都直接绑定 `F1`，三个 `Local` 都必须含 `F1`；对 `Inc` 做父减子会误删它。当前原型固定快照，不加入路径 ACL 与版本替代。
 
-**输入与查询。** 先做静态、无路径权限差异的快照。把文件视作带唯一向量的一元叶目录；内部目录只持索引，不假设它自带向量。若内部节点也有正文，用其唯一 payload 叶表示。非递归作用域 $L_u$ 是直属文件（含直属文件链接）；递归作用域 $S_u=L_u\cup\bigcup_{c}S_c$，其中 $c$ 包括规范子目录和被链接的子目录。返回唯一文件 ID。对 `Dir1 → Dir2 → Dir3 → F1`，若前两者各自也直链 `F1`，三个 `Local` 都含它；`Inc[Dir1] − Inc[Dir2]` 错删它。两种基线如何保证相同语义，见 [[directory-scope-filtering]]。
+![共享手册的直边能在 Orion 经私有文件替代，在 Atlas 不能](../attachments/fig-dag-rng-witness.svg)
 
-![共享手册中相同的两份文件，在 Orion 可用私有追加版中转，在 Atlas 必须保留直达边](../attachments/fig-dag-rng-witness.svg)
+**图 7b｜见证必须在当前作用域里。** `x=0, z=1, y=2` 时，`z` 能让 Orion 从 `x` 更接近 `y`，但 Atlas 看不到 `z`。在构建子图时直接按 Orion 的判定删除共享直边，会让 Atlas 的两份文件断路。
 
-**图 7b｜剪边的作用域。** 取一维手算例 `x=0, z=1, y=2`。`z` 能让从 `x` 到 `y` 的下一跳更接近 `y`，但 Atlas 看不到 `z`。若在共享子图里原地删除 `x→y`，Atlas 的两个文件之间就断路。反过来，永远保留每个父目录的全部边虽能避免这次断路，却可能让高度共享的文件积累大量邻居。
+![Atlas、Orion 的临时文件图合并成唯一邻接 x:&#91;y,z\]，发布表没有掩码](../attachments/fig-dag-rng-build.svg)
 
-![从输入目录 DAG 到带作用域掩码的向量边](../attachments/fig-dag-rng-build.svg)
+**图 7c｜以 Atlas 和 Orion 为例分配全局出边。** 小作用域 `{x,y}` 先得到 `x→y`；Orion 的候选 `x→z` 若无合法几何见证且还有预算，也保留。右侧是同一份邻接。临时子图只服务候选生成，发布后不保留；索引中没有目录 ID、分视图邻接或边掩码。向量边可成环，不必顺目录下行。
 
-**图 7c｜建索引。** 共享 Runbooks 只建一次；Orion 新增私有目录 P，得到在其视图中可替代 `x→y` 的 `z`。边表中的一条有向边只存一份，按查询视图激活。此图与图 7d 使用同一个坐标例（`x=0,z=7,y=8`），与图 7b 的最小反例是不同实例。
+![同一个 Orion 查询从 x 展开唯一邻接，打分 y 和 z；对照展示范围搜索和逐子图搜索](../attachments/fig-dag-rng-query.svg)
 
-![同一个 Orion 查询在合并导航图、iRangeGraph 和逐子图上的执行轨迹](../attachments/fig-dag-rng-query.svg)
-
-**图 7d｜从查询入口跨分支导航。** 为演示跨组路径，固定诊断入口 `x`（默认均值入口在此例会选 `z`）。递归查 Orion 时，`x→z→y` 对库外查询 `q=8.1` 的距离依次为 `8.1、1.1、0.1`；取 $\alpha=2$、$B\ge2$，不在小集合分支短路。`z` 是 Orion 私有分支里的桥，`y` 要经挂接才能到达。Atlas 私有文件 `8.05` 虽比 `y` 更近，也不会打分。非递归查 Orion 若无直属文件则直接返回空。图中的 `k=1` 只用于演示，小例不证明耗时更低。
-
-**拟研究的机制：用多见证覆盖压缩父视图的剪枝决策。** 保留共享的物理边表，每条有向边 `e=(x,y)` 只存一次，再配激活掩码 `M(e)`；同一张目录分别有 `local`、`rec` 两个视图 ID。不要用 `含 x 的视图 ∩ 含 y 的视图` 当激活掩码：那只能判断端点合法，不能判定一条边是否已经有可走替代。对同一个候选边，多个已激活的首跳 `x→z_i` 可以共同覆盖待处理视图，每个视图由其中任一首跳见证即可。比如 `A/B/C` 都有 `x、y`，见证 `z₁` 只在 `A/B` 可走，`z₂` 只在 `B/C` 可走，二者并起来就能覆盖三个视图，无需找一个全局见证。**逆拓扑提供候选，跨作用域见证覆盖决定怎么共享物理边。** 仅把已有图取并、按目录打标签或给每目录存独立图都不是本研究的主张。
-
-**数据结构与确定性。** 输入为目录包含边、目录挂接边、文件绑定与 `(file_id, vector)`；先验证目录 DAG、统一稳定 ID、去重边和文件绑定。对每个视图存候选集合（原型用 Roaring）、入口 `entry` 与选中的文件级邻接。最终发布 `(source_id, target_id, mask_ref)`，相同位图可驻留共用；查询按 `source_id` 定位邻接，并检查掩码后再读向量。向量只存一份。初版固定快照、度预算、入口和随机种子；不同视图的出边预算分别计数，物理邻接长度可能显著大于单视图度数。空集合不建入口；小集合直接打分，仍可作为构建父图的候选来源。
+**图 7d｜Orion 查询从 `x` 一跳触达共享手册。** 手算例固定入口 `x`，查询 `q=8.1、k=1`；读 `Adj[x]=[y,z]`，两个端点都在 Orion 的允许集，打分后 `y` 排在 `z` 前。Atlas 递归查同一行时允许 `y`、拒绝 `z`。若遇到指向 Atlas 私有文件 `8.05` 的边，Orion 在打分前拒绝该端点。图中距离为欧氏距离，原型用 squared L2 排名；轨迹不是延迟实测。
 
 #### 建索引伪代码
 
 ```text
-BUILD(dirs, dir_edges, direct_file_bindings, vectors, α, B, C, small, seed):
-    topo ← topological_order_or_reject_cycle(dirs, dir_edges)
-    for u in reverse(topo):
-        L[u] ← unique(direct_file_bindings[u])
-        S[u] ← L[u] ∪ union(S[c] for c in children(u))
-        groups ← distinct nonempty views [local(u), rec(c) for c in children(u)]
-        for mode, scope in [(local, L[u]), (rec, S[u])]:
-            a ← (u, mode)
-            entry[a] ← nearest data point to mean(scope), or NONE
-            for x in scope when |scope| > small:
-                if mode == local:
-                    Cand[a,x] ← bounded ANN construction pool in L[u]
-                else:
-                    Cand[a,x] ← union of active child neighbors of x
-                    for g in groups:
-                        Cand[a,x] ∪= top-C CROSS_SEARCH(g, vectors[x], exclude=x)
-                Cand[a,x] ← unique(Cand[a,x]) ∩ (scope − {x})
-                TEMP_ADJ[a,x] ← per-view PRUNE(x, Cand[a,x], α, B)
+BUILD(directory_DAG, direct_bindings, vectors, M, efConstruction, α, seed):
+    L, S ← 直属位图和逆拓扑可达并集
+    entry[A] ← 用固定种子分层抽样，选离样本均值最近的样本；空集无入口
+    按目录并行：
+        temp[L[u]] ← hnswlib 的第 0 层邻居，再按距离与 ID 做 α-RNG 剪枝，最多 M 条
+    for u in reverse_topological_order:
+        if u 无子目录: 复用 temp[L[u]] 作为 temp[S[u]]; continue
+        groups ← 非空 L[u] 及非空 S[c]
+        for x in S[u]:
+            inherited ← x 所在各组的临时邻接并集
+            near ← 以各组入口和 inherited 为种子，在组内邻接上运行一条共享 beam
+                   查询向量为 x，排除 x，beam 宽度为 efConstruction
+            temp[S[u],x] ← α-RNG_PRUNE(inherited ∪ near, M)
 
-    # 第二遍：保留首遍的候选；重算相同决策并共享边与见证检查。
-    for each source x:
-        count[a] ← 0 for candidate-bearing views a
-        for y in union_a Cand[a,x], ordered by (d(x,y), file_id(y)):
-            T ← {a : y ∈ Cand[a,x]}
-            Cover ← empty mask
-            for previously active (x,z) with d(z,y) < d(x,y)
-                    and α·d(z,y) ≤ d(x,y):
-                Cover ← Cover ∪ M(x,z)
-            Need ← T − Cover
-            M(x,y) ← {a ∈ Need : count[a] < B}
-            log uncertified drops in Need − M(x,y)
-            increment count[a] for a ∈ M(x,y)
-            store (x,y,M(x,y)) only if M(x,y) is nonempty
-    return vectors, view scopes, entries, masked edge table
+    for x in file_ids:
+        picked ← []
+        demands[y] ← 临时邻接中提供 x→y 的全部作用域
+        for A in 非空临时行的作用域，按 (作用域大小, 作用域 ID) 升序:
+            if 任一 picked 端点属于 A: continue
+            if |picked| == M: 记录 exit_budget_misses; continue
+            picked.append(temp[A,x] 的第一条边的目标)
+        for y in 未选目标，按 (D(x,y), y) 升序:
+            if |picked| == M: 累加 |demands[y]| 到 budget_unchecked_pairs; continue
+            W ← {z ∈ picked : D(z,y) < D(x,y) 且 α²·D(z,y) ≤ D(x,y)}
+            if 有 A ∈ demands[y] 使 W ∩ A 为空: picked.append(y)
+        append picked to global_CSR[x]
+    发布 vectors + global_CSR；丢弃临时文件图
 ```
 
-`PRUNE` 按同样的 `(距离, ID)` 次序、严格距离条件和度预算运行。`CROSS_SEARCH` 在已构建的单个视图中做 beam，若它是小视图就精确扫；候选池 size `C` 和局部图构建预算都要落进配置。第一遍先用简单的 per-view 邻接构建父候选，第二遍只压缩输出，不改变选择，便于建立等价性对照；临时邻接和候选池都计入构建峰值，发布后不保留。高扇出和重叠严重时，首遍跨组搜索可能成为主耗时；本设计不声称相对每作用域独立建图有普适构建加速。
+`D` 是 squared L2。不同来源作用域可以由不同的已选端点见证；`picked` 中的边不必由被覆盖的作用域提出，只要目标端点属于该作用域，运行时就能走。临时剪枝和发布剪枝分别受限；`efConstruction` 控制父级共享队列宽度，不包括额外并入的继承候选。查询侧目录元数据由外部保管，可缓存 `(allowed bitmap, entry)`，不进入图结构。
 
 #### 查询伪代码
 
 ```text
-SEARCH(index, q, u, recursive, k, beam):
-    a ← (resolve(u), rec if recursive else local)
-    scope ← scope[a]
-    m ← min(k, |scope|)
-    if m == 0: return []
-    if |scope| ≤ small: return EXACT_TOP_M(q, scope, m)
-    seen ← empty set
-    best ← bounded max-heap of capacity max(beam, m), ordered by (d(q,x), id(x))
-    todo ← min-heap of unexpanded accepted candidates with the same ordering
-    OFFER(entry[a])
-    while todo is not empty:
-        x ← pop_min(todo)
-        if x is no longer in best: continue
-        for (x,y,mask) in adjacency[x]:
-            if a ∈ mask: OFFER(y)
-    return best's first m in sorted order
+SEARCH(graph, q, allowed, entry, k, beam):
+    if k == 0 or allowed 为空: return []
+    require entry ∈ allowed
+    seen ← {}
+    best ← 容量 max(k, beam) 的大顶堆，按 (D(q,id), id) 排序
+    frontier ← 同序的小顶堆
+    OFFER(entry)
+    while frontier 非空且 min(frontier) ≤ max(best):
+        x ← pop_min(frontier)
+        for y in global_CSR[x]:
+            if y ∈ allowed: OFFER(y)
+    return best 中最靠前的至多 k 个唯一 ID
 
-    OFFER(y):
-        if y not in scope or y in seen: return
-        add y to seen
-        key ← (d(q,y), file_id(y))
-        if best has room or key < worst(best):
-            insert y into best (evict worst if full)
-            push y into todo
+OFFER(y):
+    if y ∈ seen: return
+    seen.add(y)
+    key ← (D(q,y), y)
+    if best 未满 or key < max(best):
+        push key into frontier and best；best 超容量时弹出最差项
 ```
 
-入口始终取自查询视图，`OFFER` 在碰向量前查成员，且每个点只打分一次。`beam` 有限时，图搜索即使返回满 `m` 条也不代表精确；连通性由小图验证，随机重启和精确补扫另报开销。首版不在搜索过程中切换作用域或沿目录边逐层下钻。
+递归与非递归只差 `allowed` 和 `entry`。原型在查询中不展开目录、不建边、不切换作用域，也没有小集合精确扫或不足 `k` 时的补扫。精确打分只用于实验真值。
 
-#### 理论：把“相同导航”与“更少工作”拆开证明
+#### 能保证什么
 
-**掩码等价命题。** 固定每个视图的候选池、候选排序、$\alpha$ 和独立的度预算 $B$。对给定源点，从近到远处理候选作归纳：处理 `y` 前，`M(x,z)` 在视图 `a` 上为真，当且仅当独立 `PRUNE(a,x)` 已保留 `x→z`。因此 `Cover` 投影到 `a` 后恰等于该次独立剪枝存在见证；`Need` 和该视图剩余度预算给出同一 keep/drop 决策。结论：**压缩图和独立存储逐视图图拥有完全相同的激活邻接**。在相同入口、距离、tie-break 和 beam 下，搜索轨迹与结果也相同；如果实现邻接枚举顺序不同，需要统一成上述排序。此结论不要求候选池完备，也不把未见证截断当成理论安全。
+- **出度和过滤。** 物理出度不超过 `M`；只有允许集内的向量会打分或展开。同一向量在任何作用域都读同一行。父视图与独立图不再有逐边等价性。
+- **条件导航。** 若在某作用域内，每对 `x≠y` 都有直边或至少一个合法首跳使到库内目标 `y` 的距离严格下降，则有限步可达 `y`。这一前提要求覆盖全部点对；工程版只检查临时邻接提出的边，且预算耗尽后的候选不会检查，不由此推出 top-k 召回或概率保证。
+- **预算下界。** 若有 `M+1` 个合法作用域分别只包含 `{x,yᵢ}`，固定从 `x` 开始又禁止越界导航，要在每个作用域都能到达 `yᵢ`，就必须为 `x` 保留 `M+1` 条不同出边。一条合法出口也不保证较大作用域连通。核心取舍是有限全局出度怎样分配给不同作用域的后续路由。
 
-**理想导航。** 若候选为作用域内所有不同点且无度截断，每个被删的 `x→y` 都有激活的 `x→z` 使 $d(z,y)<d(x,y)$。固定任何库内目标 `y`，每一步都能从保持合法的点严格下降，有限次内到达 `y`。当 $\alpha>1$ 且不同向量距离为正，选择对 `y` 最接近的邻居时，非直达每步至多剩前一步距离的 $1/\alpha$；从初始距离 $D$ 降到小于最小正间隔 $\Delta_y$ 后，只可能已到达 `y`，因此跳数至多 $\lfloor\log_\alpha(D/\Delta_y)\rfloor+1$。这个界针对**已知库内目标**且使用完整候选；它不给任意库外查询的有限 beam 保召回。重复向量仍按唯一 ID 排名；几何跳数界不覆盖零距离同点。
+#### 对照与实测
 
-**库外查询的可证边界。** 若同一理想图满足 $\alpha>1$，使用真实欧氏距离而不是 squared L2，贪心走到相对查询 $q$ 没有更近出邻居的点 $p$。设 $y$ 是真最近邻；若没有直边，就有 $d(z,y)\le d(p,y)/\alpha$ 的见证。由停止条件和三角不等式，$d(p,q)\le d(z,q)\le (d(p,q)+d(q,y))/\alpha+d(q,y)$，故 $d(p,q)\le(\alpha+1)/(\alpha-1)\cdot d(q,y)$；有直边时停止条件已给出最优距离。这是理想图对 **1‑NN 距离**的近似界，不是工程版 top-k 的概率界。若固定图、查询和 beam，范围内 $n$ 个入口中有 $b$ 个能单独找全 top-k，则独立均匀有放回重启 $r$ 次后仍漏至少一个的概率至多 $(1-b/n)^r$；$b$ 可能为零，不能拿重复入口、共享 beam 或估计值冒充保证。确定性无漏需要另对剩余合法文件精确补扫，最坏扫描全范围。
+| 对照 | 当前方案的结构差异与待测项 |
+| --- | --- |
+| 独立作用域图或带掩码边表 | 发布邻接不随作用域分表，每个源点最多读取 `M` 条边；代价是预算竞争可能破坏某个作用域的路由。需同时看召回、发布字节与合法边占比。 |
+| 主范围 iRangeGraph + 外部精确打分 | 若导航成功，可在同一队列中跨主范围和零散候选，不必先打分所有外部 ID；需在相同召回下检验实际打分数和延迟。 |
+| 逐子图查询后合并 | 查询仅启动一次，由离线补出的跨组边连接分支；若这些边在发布时被裁掉，单入口会漏分支。 |
+| 目录路径展开 | 只作理论对照（见图 8），不实现、不做节点拷贝实验。 |
 
-**处理成本。** 对固定 `x`，同一个满足候选次序的 `(z,y)` 距离测试在共享遍中只做一次，再通过位图并集更新覆盖。独立遍可能在多个视图中重复做同一测试，也可能较早短路；因此只比较实际测试数，不宣称共享遍一定更快。由于首版已有逐视图临时遍，不能把第二遍的共享距离计算记成端到端构建加速。
+**文献定位。** [iRangeGraph §3.2.2](https://arxiv.org/html/2409.02571#S3.SS2.SSS2) 提供子段邻居复用与跨段补候选的参照；[RNSG §3–4](https://arxiv.org/html/2603.12913v2#S3) 的区间见证条件不能直接迁移到重叠 DAG 作用域；[Filtered-DiskANN §3–4](https://harsha-simhadri.org/pubs/Filtered-DiskANN23.pdf) 已做逐标签拼图和带标签的剪枝，适合作近邻对照。这里待检验的机制是：逆拓扑生成候选，在**同一物理度预算**内，先分配窄作用域出口，再用合法见证决定剩余边。当前不主张新颖性已经成立。
 
-**可证的资源差异与工程代价。**
+**当前证据。** [C++ 构建与发布](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/sift_dag_recall/cpp/src/index.cpp) · [查询实现](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/sift_dag_recall/cpp/src/search.cpp) · [12k 原始结果](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/sift_dag_recall/runs/sift-dag-cpp-single-12k.json) · [SIFT10M 全量日志](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/sift_dag_recall/runs/sift-dag-cpp-single-sift10m.log)。
 
-| 对照 | 在什么条件下有结构性收益 | 不作何种承诺 |
-|---|---|---|
-| 每视图各存一张图 | 激活图完全相同。若边 `e` 在 $m_e$ 个视图可用，独立存储写 $m_e$ 份边记录；共享边表只写一份边记录再付掩码开销。只有全部掩码加索引的字节小于去掉的重复边字节才省内存。 | 共享表按源点扫描可能读到更多未激活边；必须分别计邻接扫描和向量打分。 |
-| iRangeGraph 多范围，或主范围 + 外部精确打分 | 后一种按定义要打分全部 $|E|$ 个离散候选；若共享 beam 在等召回下只打分 $d_E<|E|$ 个外部文件，则外部分支少做 $|E|-d_E$ 次距离计算。逐范围基线需要为每个非空段执行搜索或扫描；合并图查询固定一个 frontier。 | 图的总距离计算还包括主范围内访问；少做外部打分不推出端到端更快。单连续范围可能仍由 iRangeGraph 占优。 |
-| 子视图各自查，再合并 | 若成功路径有父级补出的跨分支边，就能用同一个 frontier 扩展多个子视图，且共享文件只打分一次；逐视图结果也可全局缓存距离，因此主要比较多队列成本与按组必查成本。 | 不保证所有查询都用得上捷径；没有跨组边时，合并的不连通组件可能必须独立启动。 |
-| 目录展开后复制节点 | 只作理论对照：路径数会决定复制对象的数量。例：连续 $h$ 个菱形，每层分两路后汇合，只有 $O(h)$ 个目录，末端却有 $2^h$ 条根路径。用 DAG 引用可以避免此类按路径复制。 | **不实现、不运行节点拷贝实验**；也不将其开销当作实测数据。独立视图的边数仍可能很大。 |
+冒烟实验使用 SIFT10M 前 12,000 个向量、400 个目录、119 条目录链接、12 条递归查询，`seed=20261201`、`M=64`、`efConstruction=200`、`beam=128`、`k=100`。平均 recall@100 为 **28.69%**，12 条查询均有漏解；单线程 **7,805 QPS** 是这 12 条查询的观测值，不能当作全量吞吐或等召回对照。`exit_budget_misses=0`，但 **4,290,645** 个「边–来源作用域」候选因度预算耗尽未做见证检查；该计数不是漏解数，也不单独证明归因。全量运行已载入 1,000 万条向量和 100 条查询；本次更新时未取得全量指标。
 
-**新颖性边界。** [Filtered-DiskANN §3–4](https://harsha-simhadri.org/pubs/Filtered-DiskANN23.pdf) 已做过逐标签图拼接，以及按标签集合约束的 `FilteredRobustPrune`；不能把“标签参与剪枝”当创新。[UNG](https://doi.org/10.1145/3698822) 的标签导航也是近邻路线。这里要检验的是：**重叠且可继承的目录作用域上，通过多个首跳掩码覆盖保留必要边，并与独立父视图的导航严格等价**。比单一全局见证更灵活；是否省空间并改善等召回的查询成本有待实验。StitchedVamana 要用同一套 `local/rec` 作用域 ID 作文件标签纳入近邻对照；不拿缺乏过滤语义的全局图作唯一基线。现阶段不声称首创。
-
-
-#### 与现有工作的分界
-
-| 已核对的工作 | 能借用什么 | DAG 仍需解决什么 |
-|---|---|---|
-| [iRangeGraph §3.2.2](https://arxiv.org/html/2409.02571#S3.SS2.SSS2) | 对含源点的子段复用邻居，向另一子段搜索候选，再做 RNG 剪枝。 | 两个子段互斥，而 DAG 子作用域可重叠并有多个父视图；不可把父剪枝写回共享子图。 |
-| [RNSG §3，定理 3.4、3.6；§4](https://arxiv.org/html/2603.12913v2#S3) | 理想 RRNG 要求剪边见证在属性序上位于两端之间，从而在连续区间内仍合法；工程版 RNSG 只检查有限候选。 | DAG 没有保证见证可见的单一属性序；图 7b 是反例。应检查作用域中的见证，而非借用原文的区间遗传性定理。 |
-| [FGIM，方法概述](https://arxiv.org/html/2603.21710v2) | 以跨图查询补充邻居候选，再把合并后的近邻结构转为可搜索图。 | 应作“普通图合并”对照；合成一张图本身没有解决多个锚点需同时保留不同路由的问题。 |
-| [Navigable Graphs for High-Dimensional Nearest Neighbor Search，§1.2–1.3](https://arxiv.org/html/2405.18680#S1.SS2) | 区分任意库内目标的贪心可导航性与库外查询的近似检索；给出高维实例上的稀疏性限制。 | 不从短路径、固定度数或随机入口直接推出外部查询的高召回。 |
-
-**决定性实验（未运行）。** 先在共享 Runbooks 的受控 DAG 上复现单见证失效与多见证覆盖；以穷举的独立图核对掩码投影、库内目标的下降路径和越界打分。再固定向量与目录作用域，增加共享扇入和分支重叠，比较逐视图独立同构图、StitchedVamana（作用域 ID 作标签）、子图边直接取并、iRangeGraph 主范围 + 外部精确打分及 `Local/Inc` + 过滤 ANN。用库外查询和合法集合内精确 top-k 作真值。预先设定判据：共享图相对逐视图独立同构图至少少 20% 发布图字节，且同参数轨迹相同；相对 iRangeGraph 只在匹配 recall@10 和内存后检验 p95，若未降低至少 10%，不宣称端到端优势。两个百分比是实验决策阈值，不是结果。单列位图字节、物理邻接扫描数、跨组探测和构建峰值。ARXIV-Dir 单独验证真实文件多归属；内部目录共享用受控 DAG。**不做节点拷贝实验。**
+**下一项判别。** 在同一入口检查允许集诱导子图中真值点是否可达，再对可达但没返回的真值检查实际 beam 路径。这样可以区分全局裁边导致的结构性漏解与有限队列导致的漏解，再决定是否改变出边分配。
 
 ### 仅作理论对照：先展开路径，再复用单区间查询
 
