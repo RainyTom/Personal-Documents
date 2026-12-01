@@ -116,3 +116,6 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-01 | design | 20-concepts/directory-scope-filtering.md、50-writing/draft-team-memory-dag-search.md、attachments/fig-dag-rng-witness.svg：固定规范文件 DFS 基线，设计父作用域内逆拓扑合并与剪枝，记录共享见证反例、理论条件和判别实验（未运行）。
 - 2026-12-01 | design | 50-writing/draft-team-memory-dag-search.md、attachments/fig-dag-rng-build.svg、attachments/fig-dag-rng-query.svg：细化多见证掩码、构建和查询伪代码与理论对照；节点拷贝只作阐述，不纳入实验。
 - 2026-12-01 | design | 50-writing/draft-team-memory-dag-search.md、attachments/fig-dag-rng-build.svg、attachments/fig-dag-rng-query.svg：同步唯一邻接、度预算取舍、位图查询与 SIFT10M 冒烟证据；全量指标未取得。
+- 2026-12-02 | write | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-report-20261202-*.svg：按"纯图形+极简图注"重绘全部 5 张汇报 SVG（HNSW 分层 efSearch、跨目录绕路、MOVE/MERGE 改动面、三种 DAG 路线结构形态、逆拓扑/倒排 Entry Point/多父保护/QPS 差距四象限），文档正文压缩为图注。
+- 2026-12-02 | write | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-report-20261202-{arch-build,build-stage-1-2,build-stage-3-4,index-structure}.svg：新增方案四张核心图解（总体架构/阶段①②建图/阶段③④合并与边选择/索引结构与查询），每图配 BUILD/merge_candidates/publish/certified/SEARCH 伪代码对照，正文扩充至 19KB 保留全部原始文字。
+- 2026-12-02 | review | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-report-20261202-*.svg：简化汇报示例图并高亮伪代码，区分当前与旧构建路径；记录代码审计、逐查询导航诊断及沿引用链核对的论文定位。

@@ -122,6 +122,7 @@ flowchart TB
 - 实验：[[exp-20261128-dsq-triehi]]（TrieHI 发布数据集上的 DSQ：OV 基线 vs PE-ONLINE/PE-OFFLINE，含多归属差集失效证据）
 - 汇报： [report-tree-dag-scope.html](../50-writing/report-tree-dag-scope.html)（14 页：树 → 区间 → 软链接 DAG → MOVE / MERGE）
 - 学术报告：[目录约束下的向量近邻检索](../50-writing/attribute-tree-range-search-v4.pptx)（全库 ANN、过滤次序与图可达性、目录作用域、DFS 区间与多归属的配对实验；文献随页列出）。
+- 2026-12-02 组会汇报提纲：[[draft-report-20261202-dag-scope-ann]]（HNSW/hnswlib 目录过滤无效导航 → TrieHI 下层 ANN 瓶颈 → 树上 DFS 转 iRangeGraph → ARXIV 多归属与 DAG 多范围碎片化 → 逆拓扑合并唯一有界图方案）。
 
 ## 跨领域过滤文献
 
