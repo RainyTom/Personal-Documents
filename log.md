@@ -114,3 +114,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-01 | appearance | attachments/obsidian-global-glass.css：新增可选的 Obsidian 全局毛玻璃 CSS snippet，覆盖编辑区、侧栏、标签栏与弹层，不修改 .obsidian。
 - 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base、attachments/obsidian-research-home/：论文清单显示会议或期刊、CCF 第七版评级和年份；未匹配项留空，不新增论文属性。
 - 2026-12-01 | design | 20-concepts/directory-scope-filtering.md、50-writing/draft-team-memory-dag-search.md、attachments/fig-dag-rng-witness.svg：固定规范文件 DFS 基线，设计父作用域内逆拓扑合并与剪枝，记录共享见证反例、理论条件和判别实验（未运行）。
+- 2026-12-01 | design | 50-writing/draft-team-memory-dag-search.md、attachments/fig-dag-rng-build.svg、attachments/fig-dag-rng-query.svg：细化多见证掩码、构建和查询伪代码与理论对照；节点拷贝只作阐述，不纳入实验。
