@@ -1,0 +1,69 @@
+/* Optional Obsidian snippet. Uses the active theme's palette, not an OS backdrop. */
+@media screen {
+  body {
+    --vault-glass-canvas: var(--background-secondary);
+    --vault-glass-accent: color-mix(in srgb, var(--interactive-accent) 25%, transparent);
+    --vault-glass-ink: color-mix(in srgb, var(--text-accent) 16%, transparent);
+    --vault-glass-pane: color-mix(in srgb, var(--background-primary) 78%, transparent);
+    --vault-glass-chrome: color-mix(in srgb, var(--background-secondary) 69%, transparent);
+    --vault-glass-popup: color-mix(in srgb, var(--background-primary) 90%, transparent);
+    --vault-glass-edge: color-mix(in srgb, var(--text-normal) 15%, transparent);
+    --vault-glass-blur: blur(18px) saturate(125%);
+  }
+
+  body.theme-dark {
+    --vault-glass-pane: color-mix(in srgb, var(--background-primary) 73%, transparent);
+    --vault-glass-chrome: color-mix(in srgb, var(--background-secondary) 66%, transparent);
+  }
+
+  .app-container {
+    background:
+      radial-gradient(ellipse at 7% 7%, var(--vault-glass-accent), transparent 62%),
+      radial-gradient(ellipse at 95% 92%, var(--vault-glass-ink), transparent 59%),
+      var(--vault-glass-canvas);
+  }
+
+  /* Clear opaque layers between the canvas and its translucent panes. */
+  .app-container :is(.horizontal-main-container, .workspace, .workspace-root, .workspace-tabs, .workspace-tab-container, .workspace-leaf) {
+    background-color: transparent;
+  }
+
+  .app-container .workspace-root .workspace-leaf-content {
+    background: var(--vault-glass-pane);
+    backdrop-filter: var(--vault-glass-blur);
+  }
+
+  .app-container .workspace-root .workspace-leaf-content > .view-content,
+  .app-container .workspace-root :is(.markdown-preview-view, .markdown-source-view, .cm-editor, .cm-scroller, .bases-view) {
+    background-color: transparent;
+  }
+
+  .app-container :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split, .workspace-ribbon) {
+    background: var(--vault-glass-chrome);
+    backdrop-filter: var(--vault-glass-blur);
+  }
+
+  .app-container :is(.mod-left-split, .mod-right-split) :is(.workspace-leaf-content, .view-content) {
+    background-color: transparent;
+  }
+
+  :is(.titlebar, .app-container .workspace-tab-header-container, .app-container .view-header, .status-bar) {
+    background: var(--vault-glass-chrome);
+    border-color: var(--vault-glass-edge);
+  }
+
+  :is(.modal, .menu, .suggestion-container, .popover.hover-popover) {
+    background: var(--vault-glass-popup);
+    border-color: var(--vault-glass-edge);
+    backdrop-filter: var(--vault-glass-blur);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    body, body.theme-dark {
+      --vault-glass-pane: var(--background-primary);
+      --vault-glass-chrome: var(--background-secondary);
+      --vault-glass-popup: var(--background-primary);
+      --vault-glass-blur: none;
+    }
+  }
+}

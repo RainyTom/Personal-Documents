@@ -3,7 +3,8 @@
   "theme": "moonstone",
   "cssTheme": "AnuPpuccin",
   "enabledCssSnippets": [
-    "research"
+    "research",
+    "obsidian-global-glass"
   ],
   "baseFontSize": 16,
   "baseFontSizeAction": true,

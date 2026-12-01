@@ -1,21 +1,31 @@
 ---
 type: paper
-status: read
+status: inbox
 created: 2026-11-30
 updated: 2026-12-01
-title: "Governed Shared Memory for Multi-Agent LLM Systems ｜ 面向多智能体大语言模型系统的受治理共享记忆"
-authors: [Yanki Margalit, Nurit Cohen-Inger, Erni Avram, Ran Taig, Oded Margalit]
+title: Governed Shared Memory for Multi-Agent LLM Systems ｜ 面向多智能体大语言模型系统的受治理共享记忆
+authors:
+  - Yanki Margalit
+  - Nurit Cohen-Inger
+  - Erni Avram
+  - Ran Taig
+  - Oded Margalit
 year: 2026
 venue: arXiv
-arxiv: "2606.24535v1"
-doi: "10.48550/arXiv.2606.24535"
+arxiv: 2606.24535v1
+doi: 10.48550/arXiv.2606.24535
 url: https://arxiv.org/abs/2606.24535v1
 pdf: 11-papers-pdf/agent-memory/margalit-2026-governed-shared-memory.pdf
 code: https://github.com/caura-ai/argusfleet
 rating: 4
-key_claim: "在多 agent 共享记忆中，语义相关性不足以保证返回结果有权读取且仍然有效；MemClaw 的生产测量发现了访问范围执行不一致，以及去重抢在冲突解决之前的问题。"
+key_claim: 在多 agent 共享记忆中，语义相关性不足以保证返回结果有权读取且仍然有效；MemClaw 的生产测量发现了访问范围执行不一致，以及去重抢在冲突解决之前的问题。
 project: vector-index-frontier
-tags: [paper, use/agent-memory, ann/access-control, ann/eval, venue/arxiv]
+tags:
+  - paper
+  - use/agent-memory
+  - ann/access-control
+  - ann/eval
+  - venue/arxiv
 ---
 
 # Governed Shared Memory for Multi-Agent LLM Systems

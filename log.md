@@ -110,3 +110,6 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-01 | dashboard | 10-papers/、index.md、90-meta/bases/reading.base：为论文题名补充中文译名（本机 Index-Translate-2B），主页显示中英题名；文件名和正文原标题不变。
 - 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base、attachments/obsidian-research-home/：提供可手动启用的毛玻璃 Bases 视图，滑块写回原有论文 status；未写入 .obsidian。
 - 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base、attachments/obsidian-research-home/：论文阅读台分列显示中文名、英文名、状态；原生表格和毛玻璃布局同步，未编辑已安装插件。
+- 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base：主页明确嵌入毛玻璃视图，原生视图只显示中文已读/未读；保留原有 status 和客户端配置。
+- 2026-12-01 | appearance | attachments/obsidian-global-glass.css：新增可选的 Obsidian 全局毛玻璃 CSS snippet，覆盖编辑区、侧栏、标签栏与弹层，不修改 .obsidian。
+- 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base、attachments/obsidian-research-home/：论文清单显示会议或期刊、CCF 第七版评级和年份；未匹配项留空，不新增论文属性。

@@ -1,21 +1,30 @@
 ---
 type: paper
-status: read
+status: inbox
 created: 2026-11-30
 updated: 2026-12-01
 title: "Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems ｜ 别让AI代理自动处理你的文件：代理原生文件系统中的信息与控制"
-authors: [Shawn Wanxiang Zhong, Junxuan Liao, Jing Liu, Mai Zheng, Andrea C. Arpaci-Dusseau, Remzi H. Arpaci-Dusseau]
+authors:
+  - Shawn Wanxiang Zhong
+  - Junxuan Liao
+  - Jing Liu
+  - Mai Zheng
+  - Andrea C. Arpaci-Dusseau
+  - Remzi H. Arpaci-Dusseau
 year: 2026
 venue: SOSP 2026
 arxiv: "2604.13536"
-doi: "10.1145/3830418.3843858"
+doi: 10.1145/3830418.3843858
 url: https://arxiv.org/abs/2604.13536v4
 pdf: 11-papers-pdf/agent-memory/zhong-2026-yolofs.pdf
 code: https://github.com/YoloFS/YoloFS
 rating: 4
-key_claim: "在文件系统层观察实际影响：写入先暂存、按命令快照并回退，敏感访问在发生前按路径授权。"
+key_claim: 在文件系统层观察实际影响：写入先暂存、按命令快照并回退，敏感访问在发生前按路径授权。
 project: vector-index-frontier
-tags: [paper, use/agent-memory, venue/sosp]
+tags:
+  - paper
+  - use/agent-memory
+  - venue/sosp
 ---
 
 # YoloFS: Information and Control in Agent-Native Filesystems

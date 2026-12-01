@@ -5,8 +5,14 @@ filters:
     - note.type == "paper"
 formulas:
   category: if(file.folder == "10-papers", "未分类", file.folder.replace(/^10-papers\//, ""))
-  title_zh: 'if(note.title && note.title.contains(" ｜ "), file.asLink(note.title.replace(/^.*? ｜ /, "")), "—")'
-  title_en: 'file.asLink(if(note.title, note.title.replace(/ ｜ .*$/, ""), file.name))'
+  title_zh: if(note.title && note.title.contains(" ｜ "), file.asLink(note.title.replace(/^.*? ｜ /, "")), "—")
+  title_en: file.asLink(if(note.title, note.title.replace(/ ｜ .*$/, ""), file.name))
+  read_state: 'if(note.status == "read" || note.status == "processed", "已读", "未读")'
+  ccf_rank: >-
+    if(!note.venue || /arxiv|preprint|workshop|findings|short paper|demo|technical brief|summary|本地稿件/i.matches(note.venue), "—",
+    if(/\b(ICLR|NeurIPS|NIPS|ICDE|SIGIR|SOSP|OOPSLA[0-9]*|USENIX ATC)\b|ACM SIGMOD International Conference|^SIGMOD\b|ACM Transactions on Database Systems|IEEE Transactions on Mobile Computing/i.matches(note.venue), "A",
+    if(/\b(EMNLP|DASFAA|SoCG)\b|ACM Transactions on (Information and System Security|Privacy and Security)|^Software: Practice and Experience/i.matches(note.venue), "B",
+    if(/\bSACMAT\b/i.matches(note.venue), "C", "—"))))
 properties:
   formula.category:
     displayName: 研究分类
@@ -17,9 +23,11 @@ properties:
   note.year:
     displayName: 年份
   note.venue:
-    displayName: 发表来源
-  note.status:
+    displayName: 会议 / 期刊
+  formula.read_state:
     displayName: 状态
+  formula.ccf_rank:
+    displayName: CCF 评级
   note.rating:
     displayName: 评分
   note.key_claim:
@@ -33,8 +41,13 @@ views:
     order:
       - formula.title_zh
       - formula.title_en
-      - status
+      - note.venue
+      - formula.ccf_rank
+      - note.year
+      - formula.read_state
     sort:
+      - property: formula.read_state
+        direction: DESC
       - property: year
         direction: DESC
       - property: title
@@ -54,9 +67,10 @@ views:
     order:
       - formula.title_zh
       - formula.title_en
-      - status
-      - year
-      - venue
+      - formula.read_state
+      - note.venue
+      - formula.ccf_rank
+      - note.year
       - created
       - tags
     sort:
@@ -78,8 +92,10 @@ views:
     order:
       - formula.title_zh
       - formula.title_en
-      - status
-      - year
+      - formula.read_state
+      - note.venue
+      - formula.ccf_rank
+      - note.year
       - rating
       - key_claim
     sort:
@@ -93,8 +109,10 @@ views:
     order:
       - formula.title_zh
       - formula.title_en
-      - status
-      - year
+      - formula.read_state
+      - note.venue
+      - formula.ccf_rank
+      - note.year
       - rating
   - type: research-home-shelf
     name: 毛玻璃阅读台

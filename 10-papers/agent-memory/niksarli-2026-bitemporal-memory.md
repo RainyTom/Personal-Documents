@@ -1,10 +1,12 @@
 ---
 type: paper
-status: read
+status: inbox
 created: 2026-11-30
 updated: 2026-12-01
-title: "A Graph-Native Bitemporal Memory Store for Conversational AI Agents ｜ 用于对话式AI代理的图原生双时间记忆存储"
-authors: [Alp Niksarli, Gopesh Baheti]
+title: A Graph-Native Bitemporal Memory Store for Conversational AI Agents ｜ 用于对话式AI代理的图原生双时间记忆存储
+authors:
+  - Alp Niksarli
+  - Gopesh Baheti
 year: 2026
 venue: arXiv preprint (cs.DB)
 arxiv: "2607.26520"
@@ -13,9 +15,13 @@ url: https://arxiv.org/abs/2607.26520v1
 pdf: 11-papers-pdf/agent-memory/niksarli-2026-bitemporal-memory.pdf
 code: https://github.com/alpnix/Mem0-Diligence/tree/c33c5659b782a1488534852120f99195d1dfd522/from_scratch
 rating: 4
-key_claim: "同一身份的内容版本可按事实时间与记录时间检索；当前版本有专用向量索引，历史检索则从全历史 ANN 取 10k 个候选再过滤，不重建历史目录或关系图。"
+key_claim: 同一身份的内容版本可按事实时间与记录时间检索；当前版本有专用向量索引，历史检索则从全历史 ANN 取 10k 个候选再过滤，不重建历史目录或关系图。
 project: vector-index-frontier
-tags: [paper, use/agent-memory, ann/filtered, venue/arxiv]
+tags:
+  - paper
+  - use/agent-memory
+  - ann/filtered
+  - venue/arxiv
 ---
 
 # A Graph-Native Bitemporal Memory Store for Conversational AI Agents
