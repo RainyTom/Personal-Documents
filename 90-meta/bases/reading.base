@@ -37,8 +37,6 @@ views:
       - year
       - venue
     sort:
-      - property: formula.read_state
-        direction: ASC
       - property: year
         direction: DESC
       - property: title
@@ -93,3 +91,13 @@ views:
       - status
       - year
       - rating
+  - type: research-home-shelf
+    name: 毛玻璃阅读台
+    groupBy:
+      property: formula.category
+      direction: ASC
+    sort:
+      - property: note.year
+        direction: DESC
+      - property: note.title
+        direction: ASC
