@@ -5,21 +5,21 @@ filters:
     - note.type == "paper"
 formulas:
   category: if(file.folder == "10-papers", "未分类", file.folder.replace(/^10-papers\//, ""))
-  paper: file.asLink(if(note.title, note.title, file.name))
-  read_state: if(note.status == "read" || note.status == "processed", "已读", "未读")
+  title_zh: 'if(note.title && note.title.contains(" ｜ "), file.asLink(note.title.replace(/^.*? ｜ /, "")), "—")'
+  title_en: 'file.asLink(if(note.title, note.title.replace(/ ｜ .*$/, ""), file.name))'
 properties:
   formula.category:
     displayName: 研究分类
-  formula.paper:
-    displayName: 论文（中英题名）
-  formula.read_state:
-    displayName: 已读 / 未读
+  formula.title_zh:
+    displayName: 中文名
+  formula.title_en:
+    displayName: 英文名
   note.year:
     displayName: 年份
   note.venue:
     displayName: 发表来源
   note.status:
-    displayName: 阅读状态
+    displayName: 状态
   note.rating:
     displayName: 评分
   note.key_claim:
@@ -31,16 +31,17 @@ views:
       property: formula.category
       direction: ASC
     order:
-      - formula.paper
-      - formula.read_state
+      - formula.title_zh
+      - formula.title_en
       - status
-      - year
-      - venue
     sort:
       - property: year
         direction: DESC
       - property: title
         direction: ASC
+    columnSize:
+      formula.title_zh: 300
+      formula.title_en: 460
   - type: table
     name: 未读
     filters:
@@ -51,7 +52,8 @@ views:
       property: formula.category
       direction: ASC
     order:
-      - formula.paper
+      - formula.title_zh
+      - formula.title_en
       - status
       - year
       - venue
@@ -61,7 +63,8 @@ views:
       - property: year
         direction: DESC
     columnSize:
-      formula.paper: 238
+      formula.title_zh: 300
+      formula.title_en: 460
       note.venue: 150
   - type: table
     name: 已读
@@ -73,7 +76,8 @@ views:
       property: formula.category
       direction: ASC
     order:
-      - formula.paper
+      - formula.title_zh
+      - formula.title_en
       - status
       - year
       - rating
@@ -87,7 +91,8 @@ views:
       property: project
       direction: ASC
     order:
-      - formula.paper
+      - formula.title_zh
+      - formula.title_en
       - status
       - year
       - rating
@@ -97,7 +102,7 @@ views:
       property: formula.category
       direction: ASC
     sort:
-      - property: note.year
+      - property: year
         direction: DESC
-      - property: note.title
+      - property: title
         direction: ASC

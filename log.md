@@ -109,3 +109,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base：复用核心 Bases 自动收录论文并按研究目录分组；提供已读/未读视图，保留原状态字段，评论写入单篇论文正文。
 - 2026-12-01 | dashboard | 10-papers/、index.md、90-meta/bases/reading.base：为论文题名补充中文译名（本机 Index-Translate-2B），主页显示中英题名；文件名和正文原标题不变。
 - 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base、attachments/obsidian-research-home/：提供可手动启用的毛玻璃 Bases 视图，滑块写回原有论文 status；未写入 .obsidian。
+- 2026-12-01 | dashboard | index.md、90-meta/bases/reading.base、attachments/obsidian-research-home/：论文阅读台分列显示中文名、英文名、状态；原生表格和毛玻璃布局同步，未编辑已安装插件。

@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-research-home",
+  "name": "科研阅读台",
+  "version": "1.0.0",
+  "minAppVersion": "1.10.0",
+  "description": "为 Bases 提供按目录折叠的毛玻璃论文列表和阅读状态开关。",
+  "author": "Local vault",
+  "isDesktopOnly": false
+}
