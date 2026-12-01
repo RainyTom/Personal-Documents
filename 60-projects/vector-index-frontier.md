@@ -72,6 +72,7 @@ flowchart TB
 | 实验 | `40-experiments/exp-<YYYYMMDD>-<slug>` | — |
 | PDF | `11-papers-pdf/<问题域>/<论文slug>.pdf`；中文译本同目录加 `-cn` | `11-papers-pdf/vector-search/filtered-search/predicate-agnostic/kim-2026-racorn.pdf` |
 | 时空隐私论文 | `10-papers/spatiotemporal/privacy/<问题>/<论文slug>.md`；PDF 在 `11-papers-pdf/` 镜像同一层级 | `contact-tracing/lu-2025-epcqp`、`trajectory-matching/jiang-2026-ibftm` |
+| 通用 Agent 论文 | `10-papers/agent-systems/<子域>/<论文slug>.md`；记忆与上下文管理仍在 `agent-memory/` | [[iclr-2026-agent-reading]] |
 
 > 关键词取方法名（首选）或问题名（次选），全小写；不复用已存在的 slug，先 `rg -l "<slug>"` 查重。
 

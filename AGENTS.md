@@ -27,6 +27,7 @@ agent 直接读写，不经过 MCP、不依赖社区插件；Obsidian 只负责�
 - 只用小写 ASCII + 连字符，不含空格、大写、中文；中文写在正文与 frontmatter。
 - 论文 `<一作姓>-<年>-<关键词>`：`malkov-2018-hnsw`，放在 `10-papers/<问题域>/` 下
   - 按研究问题分类，可多级；过滤向量搜索归入 `vector-search/filtered-search/{range,attribute,set,predicate-agnostic}`，跨领域基础归入其 `foundations/` 并细分，不视为 ANN 论文。其他现有问题域：`multivector` `multi-metric` `agent-memory`；预留 `index` `quant` `disk` `dynamic` `access-control`。
+  - 通用 Agent 研究归入 `agent-systems/{multi-agent,safety,computer-use,retrieval,tool-use,scientific,evaluation,learning}`；以持久记忆或上下文管理为主问题的论文仍归 `agent-memory`。
   - 时空数据问题域：`spatiotemporal/privacy/contact-tracing`（隐私保护接触追踪）、`spatiotemporal/privacy/trajectory-matching`（隐私保护轨迹匹配）；PDF 使用相同层级
   - 一篇论文只落**一个**主要问题域；跨问题关系与方法分别用层级 tag，不复制文件
   - 新开问题域同步本节与 `60-projects/vector-index-frontier.md` 命名表；Templater 已有 `10-papers` 父目录规则，覆盖论文子目录，不修改 `.obsidian/`
