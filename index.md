@@ -7,9 +7,16 @@ tags:
   - meta
 ---
 
-# 研究索引
+# 科研主页
 
-agent 从这里开始；契约见 `AGENTS.md`，字段见 `90-meta/schema.md`。
+## 论文阅读清单
+
+![[reading.base]]
+
+清单自动收录 `10-papers/` 下的论文笔记（含子目录），按实际研究目录分组。新增或移动笔记后，无需手动更新主页。
+
+- **标记阅读状态**：在表格的「阅读状态」列修改 `status`。`inbox` / `skimmed` 显示为未读，`read` / `processed` 显示为已读。日常用 `inbox` 和 `read` 切换即可；已有细分状态不必迁移。
+- **写评论**：点击论文标题，在该篇笔记正文添加或更新 `## 阅读备注`。评论和论文放在一起，不占用作者主张字段。
 
 ## 活跃项目
 
@@ -30,9 +37,8 @@ agent 从这里开始；契约见 `AGENTS.md`，字段见 `90-meta/schema.md`。
 4. 验证 → `40-experiments/`（命令 + 种子 + 口径统一）
 5. 成文 → `50-writing/`
 
-## 实时视图
+## 想法与实验
 
-![[reading.base]]
 ![[ideas.base]]
 ![[experiments.base]]
 

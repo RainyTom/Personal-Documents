@@ -1,57 +1,88 @@
 filters:
   and:
     - file.inFolder("10-papers")
+    - file.ext == "md"
+    - note.type == "paper"
+formulas:
+  category: 'if(file.folder == "10-papers", "未分类", file.folder.replace(/^10-papers\//, ""))'
+  paper: 'file.asLink(if(note.title, note.title, file.name))'
+  read_state: 'if(note.status == "read" || note.status == "processed", "已读", "未读")'
 properties:
-  file.name:
-    displayName: Paper
-  note.title:
-    displayName: Title
+  formula.category:
+    displayName: 研究分类
+  formula.paper:
+    displayName: 论文
+  formula.read_state:
+    displayName: 已读 / 未读
   note.year:
-    displayName: Year
+    displayName: 年份
   note.venue:
-    displayName: Venue
+    displayName: 发表来源
   note.status:
-    displayName: Status
+    displayName: 阅读状态
   note.rating:
-    displayName: Rating
+    displayName: 评分
   note.key_claim:
-    displayName: Key claim
+    displayName: 作者主张
 views:
   - type: table
-    name: 待读
-    filters:
-      or:
-        - status == "inbox"
-        - status == "skimmed"
+    name: 按研究目录
+    groupBy:
+      property: formula.category
+      direction: ASC
     order:
-      - file.name
-      - year
-      - venue
-      - key_claim
+      - formula.paper
+      - formula.read_state
+      - note.status
+      - note.year
+      - note.venue
     sort:
-      - property: year
+      - property: note.year
+        direction: DESC
+      - property: note.title
+        direction: ASC
+  - type: table
+    name: 未读
+    filters:
+      and:
+        - 'note.status != "read"'
+        - 'note.status != "processed"'
+    groupBy:
+      property: formula.category
+      direction: ASC
+    order:
+      - formula.paper
+      - note.status
+      - note.year
+      - note.venue
+    sort:
+      - property: note.year
         direction: DESC
   - type: table
     name: 已读
     filters:
       or:
-        - status == "read"
-        - status == "processed"
+        - 'note.status == "read"'
+        - 'note.status == "processed"'
+    groupBy:
+      property: formula.category
+      direction: ASC
     order:
-      - file.name
-      - year
-      - rating
-      - key_claim
+      - formula.paper
+      - note.status
+      - note.year
+      - note.rating
+      - note.key_claim
     sort:
-      - property: rating
+      - property: note.rating
         direction: DESC
   - type: table
     name: 按项目
     groupBy:
-      property: project
+      property: note.project
       direction: ASC
     order:
-      - file.name
-      - status
-      - year
-      - rating
+      - formula.paper
+      - note.status
+      - note.year
+      - note.rating
