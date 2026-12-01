@@ -4,9 +4,9 @@ filters:
     - file.ext == "md"
     - note.type == "paper"
 formulas:
-  category: 'if(file.folder == "10-papers", "未分类", file.folder.replace(/^10-papers\//, ""))'
-  paper: 'file.asLink(if(note.title, note.title, file.name))'
-  read_state: 'if(note.status == "read" || note.status == "processed", "已读", "未读")'
+  category: if(file.folder == "10-papers", "未分类", file.folder.replace(/^10-papers\//, ""))
+  paper: file.asLink(if(note.title, note.title, file.name))
+  read_state: if(note.status == "read" || note.status == "processed", "已读", "未读")
 properties:
   formula.category:
     displayName: 研究分类
@@ -33,56 +33,58 @@ views:
     order:
       - formula.paper
       - formula.read_state
-      - note.status
-      - note.year
-      - note.venue
+      - status
+      - year
+      - venue
     sort:
-      - property: note.year
+      - property: formula.read_state
         direction: DESC
-      - property: note.title
+      - property: year
+        direction: DESC
+      - property: title
         direction: ASC
   - type: table
     name: 未读
     filters:
       and:
-        - 'note.status != "read"'
-        - 'note.status != "processed"'
+        - note.status != "read"
+        - note.status != "processed"
     groupBy:
       property: formula.category
       direction: ASC
     order:
       - formula.paper
-      - note.status
-      - note.year
-      - note.venue
+      - status
+      - year
+      - venue
     sort:
-      - property: note.year
+      - property: year
         direction: DESC
   - type: table
     name: 已读
     filters:
       or:
-        - 'note.status == "read"'
-        - 'note.status == "processed"'
+        - note.status == "read"
+        - note.status == "processed"
     groupBy:
       property: formula.category
       direction: ASC
     order:
       - formula.paper
-      - note.status
-      - note.year
-      - note.rating
-      - note.key_claim
+      - status
+      - year
+      - rating
+      - key_claim
     sort:
-      - property: note.rating
+      - property: rating
         direction: DESC
   - type: table
     name: 按项目
     groupBy:
-      property: note.project
+      property: project
       direction: ASC
     order:
       - formula.paper
-      - note.status
-      - note.year
-      - note.rating
+      - status
+      - year
+      - rating
