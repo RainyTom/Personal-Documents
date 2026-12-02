@@ -124,3 +124,10 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md：记录 SIFT10M 全量第一轮（建图 8.1h、M=32、recall@100 0.43@2745QPS ~ 0.84@78QPS、PreFilter 1.0@79QPS）与 30,905 段/查询的碎片化实测，并把出度预算列为结构性瓶颈。
 - 2026-12-02 | design | 20-concepts/directory-scope-filtering.md、60-projects/vector-index-frontier.md：记录 dagscope 的 SIFT10M 出度预算实测（M=32 时本地作用域内有效出度个位数，recall 0.478@2216QPS、0.837@78QPS，精确扫描 1.0@79QPS）并挂上实现入口。
 - 2026-12-02 | write | attachments/fig-dagscope-frontier-100k.svg、attachments/fig-dagscope-range-fragmentation.svg、50-writing/draft-report-20261202-dag-scope-ann.md：加入 100k 四臂前沿图与两种规模的区间碎片化分布图（862 段/查询 vs 30,905 段/查询）。
+- 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md：落地路线 A（局部图规范/链接跨簇桥 + 父→子跨域跳跃边 + 多入口平坦位图束搜索），SIFT1M-100k M=32 建图从 77.0s 降至 5.08s、B=128 recall 从 0.8022 升至 0.9885（5,553 QPS）；SIFT1M-1M 全量 M=32 建图 84.0s，B=128/256/512 recall@100 达 0.9807/0.9967/0.9987（QPS 4,485/2,836/1,780 vs PreFilter 712 QPS）。
+- 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-route-a-pareto.svg：更新路线 A 建图与查询说明，加入配对六档 recall@10 和三档 recall@100 的实测帕累托前沿。
+- 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-route-a-worked-example.svg：补全路线 A 贯穿实例，将正式对照改为 SIFT10M 全量 Recall@100 四臂，记录精确扫描实测及其余臂运行状态。
+- 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md：正式 SIFT10M Recall@100 改为 50 条递归查询，按去重后的作用域选择率分五层，每层 10 条。
+- 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md：移除 PostFilter 正式基线，优先运行全量改造版 iRangeGraph 的五层查询。
+- 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-v{3,4,5}-pareto.svg、attachments/fig-dagscope-v5-witness.svg：记录单图搜索、等出度诊断及三轮有向边交换，补入 SIFT10M 五组真束宽的每查询算距、QPS 和前沿。
+- 2026-12-02 | split | 50-writing/draft-report-20261202-dag-scope-ann.md、50-writing/draft-dag-scope-ann-failures.md、attachments/fig-dagscope-witness-only-frontier.svg、60-projects/vector-index-frontier.md：主报告保留最终方案；旧版正文、失败与停跑证据独立归档，项目页分别导航。
