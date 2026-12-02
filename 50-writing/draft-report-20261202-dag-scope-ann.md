@@ -415,6 +415,14 @@ def search(csr, catalog, q, u, recursive, k, efSearch, greedy=True):
 每个点同时属于约 8 个作用域，32 条边均摊后每个作用域只有约 4 条可用边，图在该作用域内接近不连通。
 100k 子集上 M=64 能到 0.98，是因为当时每点所属作用域更少、作用域也小到能被 ef 覆盖。
 
+![SIFT1M 100k 上四臂的 recall@100–QPS 前沿](../attachments/fig-dagscope-frontier-100k.svg)
+
+**图 12｜100k 四臂前沿。** dagscope 在 M=64 时与 iRangeGraph 相交：相同 recall 下 dagscope 距离计算更少，但每次展开的位图判定把 QPS 拉低；PostFilter 曲线整体贴在左下角（低选择率下失效）。数据：`runs/` 下 `sweep-all.json`、`irg_rows.json`、`sweep-pf-big.json`。
+
+![100k 与 10M 两种规模下，单条 DAG 查询被拆成的区间数分布](../attachments/fig-dagscope-range-fragmentation.svg)
+
+**图 13｜区间碎片化的两条量级。** 同一套「规范树 DFS + 链接表」改写，在 100k/64 目录上是平均 862 段/查询，在 10M/400 目录上是 **平均 30,905 段/查询（p99 418,217）**。区间数随文件多归属数线性增长，而 dagscope 始终只有一次图搜索。
+
 **同时得到的最强正面证据**是范围过滤臂的碎片化：同一 10M 负载下，把多归属改写成「规范树 DFS + 链接表」后，
 每次查询的区间数达到 **平均 30,905 段（p50 6,919，p99 418,217）**。这正是 §5 预测的「文件多父 →
 大量零散单目标值范围查询」的实测量级。
