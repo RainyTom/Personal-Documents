@@ -63,7 +63,43 @@ tags: [writing, ann/filtered, use/agent-memory]
 
 ## 5. 构建成本、计时与复现
 
-- **底图。** `M=32`、`efConstruction=100`、$\alpha=1.2$；16 线程建底图耗时 1,865.7 秒，285,193,503 条有向边，平均出度 28.52、最大 32，序列化 CSR 为 1,220,774,020 字节（不含向量与 Catalog）。换边不改变这些行的长度。[底图构建记录](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/sift10m-route-a-full-4PvB5q/our/build.json)
-- **修补成本。** 顺扫全图建立反向提名表耗时 8.47 秒，占用 480 MB。这不是修补 10M 行的总时间。原型只物化实验需要的行，各臂用同一份 26,726 行的紧凑布局；未生成完整的修补版线上 CSR。[构建及计时日志](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.log)
+- **底图。** `M=32`、`efConstruction=100`、$\alpha=1.2$；16 线程建底图耗时 1,865.7 秒，285,193,503 条有向边，平均出度 28.52、最大 32。偏移与端点载荷为 1,220,774,020 字节，含 24 字节文件头的完整 CSR 为 1,220,774,044 字节；二者均不含向量与 Catalog。[底图构建记录](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/sift10m-route-a-full-4PvB5q/our/build.json) · [文件大小与指纹](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/graph-origin.json)
+- **修补成本。** §4 的内部消融顺扫全图，用 8.47 秒和 480 MB 临时空间建立反向提名表，各臂只物化共同的 26,726 行。[消融日志](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.log)。§6 的外部对照另行修补了所有 10,000,000 行，计时使用真实全图布局，不复用 §4 的紧凑行 QPS。
 - **查询计时。** `seed=20261201`，单线程、batch=1；每格预热后交错计时六轮，QPS 为该格 60 次查询除以总秒数。包含路由、成员检查、算距、去重和结果维护，不含位图物化、离线换边或真值核验。数值是热缓存查询内核吞吐，不能直接外推到全量线上服务。50 条查询也参与了方案选择，尚无独立目录留出集或第二个建图种子的结果。
 - **复现入口。** Windows / GCC 13.2.0；[驱动首四行的编译与运行命令](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.cpp) · [原始结果表，筛选 `arm=witness_only`](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.csv)。实验目录无 Git commit，换边头文件与驱动的 SHA-256 前 12 位分别为 `67d6ac0daaaf`、`ab0b34e92f7a`。
+
+## 6. 外部基线：iRangeGraph 逐区间搜索与全局合并
+
+**比较的是同一次目录查询的两种执行方式。** Our Scheme 用目录位图约束一次文件图搜索；`iRangeGraph-MR` 是本项目在 [iRangeGraph 单区间算法](https://arxiv.org/abs/2409.02571) 上的多范围适配器。它把文件按规范目录 DFS 序排列，以文件 ID 去重，将允许集合编码成互不相邻的极大半开区间。长度为 1 的区间直接算一次 L2；其余区间各调用一次原生 `TopDown_nodeentries_search`，返回至多 100 项。适配器将行号映回文件 ID，用一个有界堆按（平方 L2，文件 ID）合并并排序。段内保留原生并列选择规则。这不是论文原生支持一次搜索区间并集，也不是对各目录分别建索引。[实际查询与合并代码](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/dagscope/src/irg_main.cpp)
+
+### 6.1 已完成的配对测量：SIFT1M 前 100,000 条
+
+40 个冻结查询全部使用：20 个直属、20 个递归。两臂逐查询核对了完整合法文件 ID 集和查询向量，并在该集合里穷举核验 Top-100。Our Scheme 的 100,000 行在计时前全部物化；iRangeGraph 重载匹配同一 DFS 顺序的完整 `M=16, efConstruction=200` 索引。两臂均为单线程、batch=1，每个查询预热一次后重复 6 轮。计时包含路由或逐区间调用、打分及最终合并排序，不含事先生成位图或区间计划的时间。
+
+| 平均 Recall@100 门槛 | Our Scheme：最快达标实测点 | iRangeGraph-MR：最快达标实测点 |
+|---|---|---|
+| ≥80% | B=32；87.825%；47,716 QPS；314.33 次 L2/query | ef=64；88.900%；2,937 QPS；1,491.93 次 |
+| ≥99.8% | B=256；99.850%；8,206 QPS；960.15 次 | ef=128；99.825%；2,484 QPS；1,768.30 次 |
+| 100% | 六档均未达到，最高 99.950% | ef=256；100%；1,890 QPS；2,120.08 次 |
+
+在实际召回最接近的 99.8% 门槛，两臂只差 0.025 个百分点，Our Scheme 的实测 QPS 为对方的 **3.30 倍**。该倍数只属于这 40 个查询。Our Scheme 原生使用 `uint8`，iRangeGraph 原生使用无损转换后的 `float32` 及分层边布局，因此这一差异包含数据布局和适配器的开销，不能全部归功于换边。`B` 限制全局导航束，`ef` 作用于每个非单点区间，并非同一种预算。
+
+![Our Scheme 与逐区间 iRangeGraph 的配对前沿；右侧为高召回区](../attachments/fig-dagscope-irangegraph-mr-paired-100k.svg)
+
+图中圆与方形为各方法自己的实测非支配点；叉号是被同一方法另一实测点支配的配置。只在同一召回门槛内选点，不在连线上插值。[全部 12 个点、p95 与算距](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-paired-100k/paired.csv) · [逐计划核验与复现命令](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-paired-100k/report.txt)
+
+### 6.2 SIFT10M：同一合法集合会拆成多少次区间搜索
+
+沿原始 DAG 和绑定表重新展开全部 50 个目录，逐文件 ID 检查其极大连续段；全部与 iRangeGraph 的冻结计划一致。另已核对全部 10M 个 DFS 排序行对应的向量、原查询向量和真值资格。下表每格是每查询平均值，**不是基线的延迟或召回实测**。
+
+| 合法向量占比 | iRangeGraph-MR 区间总数 | 其中直接算距的单点 | 其余原生图搜索次数 | Our Scheme 达到 80% 组平均召回时的实测 L2/query |
+|---|---:|---:|---:|---:|
+| 0.25%–0.5% | 6,886.3 | 6,880.7 | 5.6 | 794.4 |
+| 0.5%–1% | 15,078.8 | 15,053.3 | 25.5 | 503.6 |
+| 1%–2% | 34,659.9 | 34,530.0 | 129.9 | 1,144.0 |
+| 2%–5% | 70,214.0 | 69,642.7 | 571.3 | 3,989.3 |
+| ≥5% | 228,538.3 | 220,618.9 | 7,919.4 | 7,965.3 |
+
+这个适配器必须对每个单点打分，且每个非单点的原生搜索至少为一个入口打分，故**区间总数是该实现的 L2 次数下界**。例如 ≥5% 组，即使不计图扩展，仅启动这些区间也至少需要平均 228,538.3 次 L2。此结论只针对逐段执行；若改为跨区间共享搜索状态，须作为另一种算法另测。距离次数不能换算成 QPS。[50 条逐查询区间计数](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-comparison/plans.csv) · [数据与作用域校验脚本](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-comparison/audit_plans.py)
+
+**10M 的 Our Scheme 已用完整索引重测。** 不读取评测计划或真值，离线修补全部 10,000,000 行，仍为 285,193,503 条边。以独立进程加载落盘 CSR；50 条查询 × 6 档束宽的命中数、算距、路由与扩展计数全部与 §4 相符。对全部 50 条查询取均值，`B=128` 为 **82.24%、6,899 QPS、1,845.00 次 L2/query**；`B=256` 为 **91.18%、3,066 QPS、3,226.12 次**；`B=512` 为 **97.22%、1,466 QPS、5,519.16 次**。这些总体数包含各 10 条的五个组，不代表每组分别达标。[全图布局分层结果](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/strata.csv) · [全局六档](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/overall.csv) · [300 条配对核验](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/compare.json)
