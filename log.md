@@ -121,3 +121,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-02 | review | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-report-20261202-*.svg：简化汇报示例图并高亮伪代码，区分当前与旧构建路径；记录代码审计、逐查询导航诊断及沿引用链核对的论文定位。
 - 2026-12-02 | experiment | 40-experiments/exp-20261202-dagscope-sift10m-subset.md、50-writing/draft-report-20261202-dag-scope-ann.md、60-projects/vector-index-frontier.md、attachments/fig-dagscope-sift10m-subset-12k-frontier.{svg,png}：记录四臂 QPS–Recall 实测、独立真值对照和可达性上界。
 - 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md：新增 §10 dagscope 实现与 SIFT1M-100k 四臂对照（配额出口修正、入口规范成员、稠密 rank、PostFilter 崩溃修复），记录 4 臂 recall/QPS/距离计算与 862 段/查询的碎片化量化。
+- 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md：记录 SIFT10M 全量第一轮（建图 8.1h、M=32、recall@100 0.43@2745QPS ~ 0.84@78QPS、PreFilter 1.0@79QPS）与 30,905 段/查询的碎片化实测，并把出度预算列为结构性瓶颈。
