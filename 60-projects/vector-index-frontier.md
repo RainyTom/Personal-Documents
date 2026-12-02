@@ -120,6 +120,7 @@ flowchart TB
 - 待建：`20-concepts/graph-ann`、`20-concepts/quantization-rabitq`、`20-concepts/candidate-generation`、`20-concepts/multi-metric-search`（前三块内容散在论文笔记里；第四个对应 [[ma-2026-sjg]] 打开的「加权多分量」问题族，词表暂无对应轴）
 - 想法：[[idea-scope-aligned-ann]]（静态层级 scope：让索引分区对齐 scope，而不是全局图 + 位图）
 - 实验：[[exp-20261128-dsq-triehi]]（TrieHI 发布数据集上的 DSQ：OV 基线 vs PE-ONLINE/PE-OFFLINE，含多归属差集失效证据）
+- 实现与基准：`code/dagscope`（方案 dagscope：Local/S 位图 + 逆拓扑合成 + 唯一有界 CSR；四臂对比 PreFilter / PostFilter / iRangeGraph；SIFT1M-100k 与 SIFT10M 全量结果见 [[draft-report-20261202-dag-scope-ann]] §10）
 - 实验：[[exp-20261202-dagscope-sift10m-subset]]（SIFT10M 前 12k、115 条递归查询；DAGScope / PreFilter / PostFilter / iRangeGraph 的同口径曲线）。
 - 汇报： [report-tree-dag-scope.html](../50-writing/report-tree-dag-scope.html)（14 页：树 → 区间 → 软链接 DAG → MOVE / MERGE）
 - 学术报告：[目录约束下的向量近邻检索](../50-writing/attribute-tree-range-search-v4.pptx)（全库 ANN、过滤次序与图可达性、目录作用域、DFS 区间与多归属的配对实验；文献随页列出）。
