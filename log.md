@@ -132,3 +132,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-v{3,4,5}-pareto.svg、attachments/fig-dagscope-v5-witness.svg：记录单图搜索、等出度诊断及三轮有向边交换，补入 SIFT10M 五组真束宽的每查询算距、QPS 和前沿。
 - 2026-12-02 | split | 50-writing/draft-report-20261202-dag-scope-ann.md、50-writing/draft-dag-scope-ann-failures.md、attachments/fig-dagscope-witness-only-frontier.svg、60-projects/vector-index-frontier.md：主报告保留最终方案；旧版正文、失败与停跑证据独立归档，项目页分别导航。
 - 2026-12-02 | experiment | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-irangegraph-mr-paired-100k.svg：记录最终方案与逐区间 iRangeGraph 的 100k 配对前沿；核验 SIFT10M 的 50 个区间并集，重测全图 CSR，并启动可恢复的全局 iRangeGraph 对照。
+- 2026-12-03 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-{file-scope-primer,slot-exchange,beam-walkthrough}.svg：按初读者重写问题定义与八步方法，用同一手算例贯穿目录、换边与束搜索；10M iRangeGraph 在深度 10 检查点暂停。

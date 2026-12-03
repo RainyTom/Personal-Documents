@@ -2,48 +2,98 @@
 type: writing
 status: draft
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 target: DAGScope 最终研究方案：目录约束下的单图向量检索
 deadline: "2026-12-02"
 project: vector-index-frontier
 tags: [writing, ann/filtered, use/agent-memory]
 ---
 
-# DAGScope 最终方案：在单图上保留合法绕路，换入反向捷径
+# DAGScope：在指定目录里找最相似的文件
 
-`witness_only` 在建图时换边，不在查询时扩大 beam。在 SIFT10M 的 1%–2% 合法范围组，修补后的图用 `B=128` 达到 **90.7% Recall@100、6,809 QPS、平均 1,883.9 次算距**；未修补的同一底图用 `B=256` 为 **88.0%、3,417 QPS、3,477.5 次**。[同轮结果](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.csv)
+给定一张探针图像，研究者想找出与它最相似的两张图，但只允许从某个项目的目录里取。全库最像的图可能属于另一个项目；同一张图也可能被两个项目引用。检索因此有两个独立的问题：**这个文件能不能作为答案？在能作为答案的文件里，它排第几？** DAGScope 用目录关系回答第一个问题，用一张全库共享的文件导航图加速回答第二个问题。下面先用五个文件手算，最后再看 1,000 万个向量的实测结果。
 
 项目：[[vector-index-frontier]]。淘汰路线、消融、停跑记录和旧版汇报原文见 [[draft-dag-scope-ann-failures]]。
 
-## 1. 查询契约：一个文件、一份向量、一行出边
+## 1. 问题背景与定义：先确定谁能入选，再谈远近
 
-输入为查询向量 $q$、目录 $u$、递归标志和 $k$。非递归查询只允许直绑 $u$ 的文件，记作 $L_u$；递归查询允许 $S_u=L_u\cup\bigcup_{c\in\mathrm{children}(u)}S_c$ 中的文件。`children` 含规范子目录及目录链接；同一文件从多条路径或多个绑定进入集合时，只保留一个 ID。检索按（平方 L2，文件 ID）排序，近似返回允许集合内的前 $k$ 项，空集返回空结果。
+### 1.1 文件如何变成点，目录如何限定答案
 
-目录 DAG 和文件导航图承担不同职责。Catalog 保存成员关系、位图和入口种子；向量索引只保留一张有向 CSR。代码中的 `view` 是“目录 × 递归标志”的元数据键，不对应另一张向量图。
+这里把文件看成一次观测。每个文件有唯一编号（ID）和一串数值特征，称为**向量**。查询也用同样的特征表示，记为 $q$。本文用**平方欧氏距离**衡量差异：逐维做差、平方、再求和，$D(q,x)=\sum_j(q_j-x_j)^2$。数越小越相似；省去平方根不改变排序。二维便于画图，正式实验用 128 维。方法从已有向量开始，不负责从原始图像提取特征。
 
-## 2. 建图：先合并直属邻接，再交换有绕路的边
+目录间的箭头表示“从这个目录能进入哪个子目录”。一个子目录可以被两个上级引用；沿箭头不能回到出发点。这种关系称为**有向无环图**（DAG）。目录与文件之间另有**绑定**：一个文件可以被多个目录直接引用，但始终只有一个 ID。对目录 $u$，直属查询的合法集合是所有直接绑定的文件 $L_u$；递归查询还包括所有可达子目录的文件，即 $S_u=L_u\cup\bigcup_{c\in\mathrm{children}(u)}S_c$。并集按 ID 去重。下文“合法”专指属于本次查询的集合。
 
-1. **建直属图。** 逆拓扑计算各目录的精确成员集合。在每个非空 $L_u$ 中临时建 HNSW，取底层邻接，按平方 L2 和 α-RNG 剪枝。目录同时含规范成员和链接成员时，分别构建临时索引并跨组查近邻，补入直属候选。
-2. **提名向下跳边。** 对 $L_u$ 中的每个源文件，从本目录及各非空直接子目录的直属图，以 `efConstruction` 搜索候选。优先取各子目录的近邻代表，再填其余候选。直接子目录没有直属文件时，不经它提名文件级跳边；递归查询仍能从其后代取得入口。
-3. **合并成一张底图。** 每个源文件只汇集其各直属绑定产生的组内行和跳转行。若有 $h$ 个非空提议行，按作用域从小到大，每行先取至多 $\max(1,\lfloor M/h\rfloor)$ 个未选端点；余位将候选按 ID 去重，再按距离竞争。仅当对这条边的每个提议作用域都有已选邻居满足几何遮挡条件时，才因遮挡剪去候选；物理槽满时截断。此步只产生底图，临时 HNSW 层不参与查询。
-4. **提名新端点。** 顺扫底图：若有 $z\to x$ 而没有 $x\to z$，则 $z$ 可以成为 $x$ 的反向捷径。每个目的点设 16 个哈希桶，各保留一个最小哈希的入边源；每行最多取 16 个反向候选和 16 个向前两跳候选，去掉自身、已有端点和重复提名。这个临时入边表不参与查询。
-5. **用永久见证换边。** 将每行从 0 编号，冻结偶数槽，只替换奇数槽。要把 $x\to y$ 换成 $x\to z$，必须找到冻结边组成的 $x\to p\to y$，两段的平方距离都不大于 $D(x,y)$。凡同时含 $x,y$ 的直属或递归作用域，都必须含 $p$；**新端点 $z$ 不必属于全部这些作用域**。源点所属作用域超过掩码容量 64 时保留原行，不截断其成员资格。
+![图1：同一批文件在向量空间中的位置和在目录中的绑定关系](../attachments/fig-dagscope-file-scope-primer.svg)
 
-候选还须满足 $2D(x,z)\leq3D(x,y)$。合格交换按 $(D(x,y)-D(x,z)+0.25\min(v,D(x,z)))/(1+D(x,y))$ 从高到低选择。对由中继提名的 $z$，$v$ 为中继到 $z$ 的平方距离；反向提名取 $\lfloor D(x,z)/2\rfloor$。平分按新端点 ID、旧槽号打破。每行最多交换 3 次，行长不变。候选与评分只读原图、向量和 Catalog，不读评测查询或真值。[底图构建](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/dagscope/include/dagscope/graph.hpp) · [反向提名](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-patch-v4.hpp) · [最终换边规则，mode 2](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-patch-v5.hpp)
+**图 1｜距离与资格是两件事。** 把五个文件按 ID 排成 `x,p,y,z,b`。A 直接绑定 `z`；B 直接绑定 `b,x`；两者都能进入 C，C 直接绑定 `x,p,y`。所以递归查 B 时，`x` 虽有两条来源，只算一次。位图按上述顺序为 `11101`：第 4 个位置是 0，表示 `z` 不合格。图中是构造的二维算例，目录、坐标和后面的邻接行都已给定，不是实测样本。
 
-![两个重叠目录中，同一次边交换的不同结果](../attachments/fig-dagscope-v5-witness.svg)
+### 1.2 什么是正确答案，为什么不直接穷举
 
-**保证的是原有可达性。** 图中 $x,p,y$ 同属 A、B，$z$ 只属 A。换边后 A 多了一条到 $z$ 的捷径；B 虽少一个直接出口，仍能经 $p$ 到 $y$。一般地，把任一旧合法路径上被删的边替换为它的两条冻结见证边，就得到同一作用域中的一条有向游走。其他行同时换边也不会破坏它。这个证明针对静态 Catalog，不保证中继更靠近查询，也不保证窄束一定会展开中继；目录绑定改变后须重新核验证书。
+输入为 $(q,u,\text{是否递归},k)$。令 $A$ 是选定的合法集合。**精确 Top-$k$** 指把 $A$ 内全部文件按 $(D(q,x),\mathrm{ID}(x))$ 从小到大排列，取前 $\min(k,|A|)$ 项；距离相同取编号较小者，空集返回空。**近似近邻搜索**（ANN）允许漏掉某些本应入选的近邻，以少算距离，但不允许返回范围外的文件。
 
-## 3. 查询：合法入口共用一个导航束，结果单独保留
+图 1 中 $q=(6,2)$，例如 $D(q,p)=(6-1)^2+(2-3)^2=26$。同一支查询的五个距离依次为 `x:40，p:26，y:4，z:2，b:45`。递归查 A 的精确 Top-2 是 **`z,y`**；递归查 B 则是 **`y,p`**，即使 `z` 离 $q$ 最近也不能返回；改为只查 B 的直属文件，答案又变成 **`x,b`**。这三种答案无须重新计算向量，变的是合法集合。
 
-先选 $L_u$ 或 $S_u$ 的精确位图。Catalog 在每个目录内先为规范成员、再为链接成员选择代表：每组至多保留接近样本均值的文件和一个较远文件。非递归查询使用本目录种子；递归查询按步长 $\max(1,\lfloor n_{\rm dir}/48\rfloor)$ 在可达目录序列上取样，每个被取到的目录读种子表前两项。对合法种子去重、打分，取最近的至多 $E=16$ 个进入初始束；没有种子时尝试使用作用域入口。[Catalog 与种子选择](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/dagscope/include/dagscope/catalog.hpp)
+精确 **PreFilter** 先取出合法文件，再对每个文件算一次距离，因而每查询算距次数等于 $|A|$。图索引则预先给每个文件记下少数可走向的文件，查询从若干入口沿箭头探索，只对第一次遇到的合法文件算距。它可能省掉大量算距，也可能绕过真值。本文用 **Recall@$k$**（找回的真值数除以该查询的真值数，正式评测每条有 100 个真值）衡量遗漏，用**每查询平均算距**衡量访问了多少向量，用 **QPS**（完成查询数除以总秒数）衡量吞吐。位图检查、读邻接行和维护队列也耗时，少算距不直接等于同比例提速。
 
-导航束容纳至多 $B$ 个点，已展开的槽也占宽度。每次展开最近的未展开点，扫描其 CSR 行。**遇到非法端点只跳过这一项，继续检查后面的邻居。** 合法且首次遇到的端点才算完整距离，再分别尝试进入导航束和结果堆。结果堆保留所有已打分合法点的 Top-$k$，含入口打分；离开导航束的点即使留在结果堆，也不能回流展开。没有未展开槽时停止。因此即使 `B=16`，也能从所有已打分点中返回最多 100 项。[最终评测驱动](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.cpp) · [共用搜索内核](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v3.cpp)
+### 1.3 一份目录元数据，一张文件导航图
 
-![有目录链接、共享后代和多归属文件的建图与导航实例](../attachments/fig-dagscope-route-a-worked-example.svg)
+**Catalog** 存目录关系、合法集合和入口文件编号。**文件导航图**的每个点是文件，每条箭头 $x\to y$ 表示“展开 $x$ 时可以检查 $y$”，不代表两者一定同目录，也不保证可以反向走。图用 CSR 存储：把各文件的邻居编号连续排成一张表，再用偏移量记录每个文件的行从哪里开始、到哪里结束。哪怕 `x` 绑定两个目录，读到的仍是同一行。下文说的 `view` 只是“目录 × 是否递归”的元数据键；正式查询没有每目录一张向量图，也没有一层无向图供它另行遍历。
 
-图中 A 与 B 共享子目录 C，C 又含 D；文件 `x` 同时绑定 A 和 X。查 A 时，`x` 的唯一邻接行既可能有通往 C 的 `x→c`，也可能有来自 X 的 `x→z`。`z` 不合法，但同一行的 `c` 仍应展开，之后可经 `c→d` 到达更近的文件。图中 `k=B=2` 的距离与入口快照用于手算；正式评测固定 `k=100`。
+## 2. 离线建图：多个目录提出候选，每个文件最终只留一行
+
+这一阶段只读向量和 Catalog，不使用评测查询或真值。先造一张行长有上限的**底图**，再判断哪些老边可以腾出位置，换入一条原来走不到的一步捷径。以下用图 1 的文件说明；给出的局部槽位用于演示规则，不把这五个坐标当作能够唯一反推整张索引的输入。
+
+### 步骤 1｜从叶目录向上汇总成员，并准备入口
+
+先登记每个 $L_u$，再按“子目录先于父目录”的顺序做集合并集。C 的 `x,p,y` 分别并入 A 和 B；B 原有的 `x` 不会产生第二份向量。Catalog 同时为直属的规范成员与链接成员分组选代表：各组先取接近采样均值的文件，再从采样中选一个离它远的文件，去重后登记为种子。**此步的输出是资格和起点，不是导航边。** [Catalog 构造与种子](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/dagscope/include/dagscope/catalog.hpp)
+
+### 步骤 2｜先找目录内近邻，再给直接子目录提名出口
+
+对每个非空直属集合，用临时 HNSW（用多层近邻图寻找候选的工具）找出哪些文件相近，抽取底层邻接。规范成员和链接成员并存时，分别建临时索引，再跨组寻找候选。按距源点从近到远选边；若已有邻居足以从相近方向覆盖候选，则可剪去该候选。这里的剪枝是几何筛选，尚不是步骤 5 的路径证明。
+
+随后，让本目录每个直属文件分别在本目录和各非空直接子目录的直属图里找候选。优先提名各子目录的近邻代表，再用其他候选补足。例如 `z` 属 A，A 能进入 C，因而 `z` 可以提名 C 的 `x`。`z→x` 是**文件边**，A→C 才是**目录边**。一个直接子目录没有直属文件时，这一步不会越过它向孙目录提名；递归查询仍可从可达后代取入口。
+
+### 步骤 3｜给不同来源分配槽位，合并为单图
+
+固定一个源文件 `x`，只汇集它各直属绑定所产生的组内行和跳转行。设一行最多容纳 $M$ 个邻居（正式底图 $M=32$）；若有 $h$ 份非空提议，先按作用域从小到大，每份取至多 $\max(1,\lfloor M/h\rfloor)$ 个尚未入选的端点，槽满即停。这样，小目录的出口有机会在全体候选按距离竞争前留下。余位再按距离填：同一端点只算一次，只有**每个**提议它的作用域都有已选邻居满足几何遮挡条件时，才因遮挡丢弃它。输出是每个文件的一行有向邻居，临时 HNSW 层不交给查询。[建直属图、子目录提名与合并实现](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/code/dagscope/include/dagscope/graph.hpp)
+
+### 步骤 4｜找出值得尝试的新方向
+
+读底图的原始行，给 `x` 收集两类候选。其一是**反向提名**：已有 `z→x` 却没有 `x→z`，就尝试让 `x` 能一步走向 `z`；不是把全图改成无向。一次扫描把入边源分到 16 个哈希桶，每桶留一个最小哈希源。其二是**两跳提名**：从 `x` 的偶数槽中最多抽 8 个中继，每个中继的原始行至多再取 2 个端点。丢掉自身、已有端点和重复 ID。此时得到的是备选端点，还没有改图。[反向提名表](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-patch-v4.hpp)
+
+### 步骤 5｜先证明旧边有合法绕路，再决定是否换入新边
+
+![图2：用不会被替换的两条边，给一次具体的槽位交换提供证据](../attachments/fig-dagscope-slot-exchange.svg)
+
+**图 2｜用 `x→p→y` 保住原路线，才允许 `z` 竞争 `y` 的槽。** 给定 `x` 的原始邻接行是 `[p,y,b]`。槽号从 0 起算，**所有行的偶数槽永久冻结**，只允许换奇数槽。`x→p` 在 `x` 的槽 0，`p→y` 在 `p` 的槽 0。两段平方距离为 10 和 34，均不大于原边 $D(x,y)=36$。还要逐个检查所有同时包含 `x,y` 的作用域，本例为 C 的直属与递归、A 与 B 的递归；它们也都包含 `p`。这种既能在图上走通、又不离开作用域的中继称为**见证**。若源点属于超过 64 个作用域，实现保留整行，不截断检查。
+
+有见证的旧槽才进入竞争。新端点仍须满足 $2D(x,z)\le3D(x,y)$，本例 $52\le108$。在合格的“旧槽、新端点”组合中，优先选择分数最大的：
+
+$$\mathrm{score}=\frac{D(x,y)-D(x,z)+0.25\min(v,D(x,z))}{1+D(x,y)}.$$
+
+前一项偏好较短的新边；后一项是有上限的补偿。若由两跳中继提名，$v$ 是该提名中继到新端点的平方距离；反向提名没有这个中继，取 $v=\lfloor D(x,z)/2\rfloor$。本例反向提名的分数为 $(36-26+0.25\times13)/37=13.25/37$。若它当选，行变成 `[p,z,b]`，长度仍是 3。分数相同时按新端点 ID、旧槽号决定；一个槽和一个新端点各用一次，正式规则每行至多换 3 次。[最终换边实现 `mode=2`](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-patch-v5.hpp)
+
+**能证明什么？** 在任何原先允许 `x→y` 的作用域里，删去它后仍可走 `x→p→y`。两段都冻结，因此即使别的行同时换边也不会失效。把一条旧路径上每条被删边作这样的替换，就得到同一作用域内从原起点到原终点的路线。递归查 B 时，新增的 `z` 可以不合法；保住的是到 `y` 的**可达性**，不是合法邻居数量、最短路或在给定束宽下的召回率。这个保证以目录绑定不变为前提；绑定变化时原证据须重新核验。
+
+## 3. 在线查询：谁能得分，谁还可以带路
+
+### 步骤 6｜选定合法集合，再选起点
+
+读查询目录和递归标志，选 $L_u$ 或 $S_u$ 的位图。位图回答资格，不用读取向量坐标。非递归查询从本目录取种子；在本文的 10M 递归评测内核中，按步长 $\max(1,\lfloor n_{\rm dir}/48\rfloor)$ 抽取可达目录，每个被取到的目录读种子表前两项。对合法种子去重并计算查询距离；所有打分的种子都参加结果排名，但只有最近的至多 $E=16$ 个作为正式起点。没有种子时尝试 Catalog 登记的作用域入口。**入口合法只保证第一步合法**：下一步读的是共享邻接行。
+
+### 步骤 7｜扫描一行：先验资格、再去重、最后算距
+
+假设正在展开 `x`，读取步骤 5 得到的 `[p,z,b]`。递归查 B 时，`p` 合法；`z` 不合法，跳过它，不读它的向量；**继续检查**排在后面的 `b`，它合法。某一项不合格，只能排除这条出边，不能据此结束整行或整个搜索。合法端点若已打过分，也跳过；其余端点才读取坐标、计算一次 $D(q,\cdot)$。因此“扫描了几条边”“计算了多少向量”“展开了几行”是不同的计数。在当前内核中，入口与后续导航共享去重标记，所以同一查询的完整算距次数不会超过合法集合大小，但这不是相对 PreFilter 的墙钟保证。
+
+### 步骤 8｜分别维护导航束和答案，直到没有待展开点
+
+**导航束（beam）**决定谁还能带路：按查询距离和 ID 排序，最多保留 $B$ 个点，已展开但尚未被挤走的点也占槽。每次展开离查询最近的未展开点；束满时，新点只有排在当前最差点之前才能挤进去。**结果堆**则从所有已打分的合法点中独立保留最好的 $k$ 个；一个点没进束或后来被挤出，已有分数仍然有效，但它不能从结果堆返回继续导航。束内没有未展开点就停止，按 `(距离, ID)` 输出结果。$M$ 管一行能放几条边，$B$ 管导航保留多少点，$k$ 管最终要几项；正式搜索即便 $B=16$，也可从前后陆续打过分的文件里返回 100 项。[共用搜索内核：成员测试、算距与束更新](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v3.cpp) · [最终评测驱动](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.cpp)
+
+![图3：从同一入口出发，逐步查看导航束与结果的不同用途](../attachments/fig-dagscope-beam-walkthrough.svg)
+
+**图 3｜手算递归查 A，取两项。** 为了单独看清导航，给定初始入口只有 `x`，取 $B=k=2$；这不是对真实种子选择的预测。局部出边为 `x:[p,z,b]`、`p:[y]`、`z:[x]`、`y:[p]`、`b:[x]`。扫描 `x` 时，`b` 的成员位为 0，完全不算它的距离。先展开 `z`，只能遇到已经打分的 `x`；真正带出第二个答案 `y` 的是尚未展开的 `p`。最终得到 `z,y`，与 §1.2 的精确答案一致。
+
+**为什么合法路径仍会漏解？** 在同一张修补图上，只把演示束宽改为 $B=1$，$k$ 仍为 2。展开 `x` 时 `p` 已打分，但 `z` 更近，会占住唯一导航槽；展开 `z` 后只遇到旧点 `x`，搜索结束。结果是 `z,p`，只命中真值 `z,y` 中的一个，Recall@2 为 $1/2$。`y` 的路径存在，却没有被搜索走到。反过来，若一个真值**已经被打分**，独立结果堆按与真值相同的规则排名，它不会被更差的点淘汰。换边针对的是“好答案能否被发现”，不是把束偷偷加宽。
 
 ## 4. SIFT10M：按作用域选择束宽
 
@@ -104,4 +154,4 @@ tags: [writing, ann/filtered, use/agent-memory]
 
 **10M 的 Our Scheme 已用完整索引重测。** 不读取评测计划或真值，离线修补全部 10,000,000 行，仍为 285,193,503 条边。以独立进程加载落盘 CSR；50 条查询 × 6 档束宽的命中数、算距、路由与扩展计数全部与 §4 相符。对全部 50 条查询取均值，`B=128` 为 **82.24%、6,899 QPS、1,845.00 次 L2/query**；`B=256` 为 **91.18%、3,066 QPS、3,226.12 次**；`B=512` 为 **97.22%、1,466 QPS、5,519.16 次**。这些总体数包含各 10 条的五个组，不代表每组分别达标。[全图布局分层结果](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/strata.csv) · [全局六档](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/overall.csv) · [300 条配对核验](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/compare.json)
 
-**10M 的 iRangeGraph-MR 对照已启动，尚无完整搜索结果。** 三份旧的 10M 边索引均为零字节，本轮不复用。构建保留全局段树（含根层跨区间边）、原生 `process_node` 与剪枝规则，按层落盘并保留恢复检查点；入口抽样由全局种子 `20261201` 与节点区间固定，不复现旧版时钟随机种子。其余参数固定为 `M=16, efConstruction=200, edgeLimit=16`。不均匀树夹具的完整构建、恢复和同种子原生构建产生了逐字节相同的索引；另一夹具通过原生读取及范围 Top-k 校验。全局边索引完整发布且通过结构校验后，原生执行器才依次对五个组运行 `ef=16/32/64/128/256/512`，每格单线程、预热 10 条、重复 6 轮。真实墙钟与内存压力分开记录；100k 的倍数不外推到 10M。[实时阶段](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/measured/stages.csv) · [原生产物一致性](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/build_qualification.json) · [真实命令](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/measured/commands.json)
+**10M 的 iRangeGraph-MR 实验已暂停，无完整搜索结果。** 最近完整提交的是深度 10，深度 9 仅开始构建；已停止构建器与调度进程，保留检查点，不自动续跑。此轮构建保留全局段树、原生 `process_node` 与剪枝规则；按层落盘，抽样由种子 `20261201` 与节点区间固定。计划参数为 `M=16, efConstruction=200, edgeLimit=16`；完整边索引校验后才可测五组各六档 `ef` 的 Recall 与 QPS。目前可比较的是 §6.1 的 100k 配对结果，以及本节 10M 的区间计数与 Our Scheme 实测；不外推 10M 加速比。[暂停位置](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/measured/constructor.log) · [构建资格校验](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/build_qualification.json) · [运行命令](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/measured/commands.json)
