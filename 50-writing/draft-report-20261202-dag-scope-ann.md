@@ -95,6 +95,25 @@ $$\mathrm{score}=\frac{D(x,y)-D(x,z)+0.25\min(v,D(x,z))}{1+D(x,y)}.$$
 
 **为什么合法路径仍会漏解？** 在同一张修补图上，只把演示束宽改为 $B=1$，$k$ 仍为 2。展开 `x` 时 `p` 已打分，但 `z` 更近，会占住唯一导航槽；展开 `z` 后只遇到旧点 `x`，搜索结束。结果是 `z,p`，只命中真值 `z,y` 中的一个，Recall@2 为 $1/2$。`y` 的路径存在，却没有被搜索走到。反过来，若一个真值**已经被打分**，独立结果堆按与真值相同的规则排名，它不会被更差的点淘汰。换边针对的是“好答案能否被发现”，不是把束偷偷加宽。
 
+### 3.1 有效性核准：一个结构定理和一个反例
+
+设 $G_0$ 为底图、$G_1$ 为一次完整换边后的图；$G_i[S]$ 表示只留下合法集合 $S$ 中的点和两端均在 $S$ 中的有向边。对静态 Catalog 定义的**每个直属或递归集合**，若 $a$ 在 $G_0[S]$ 中能经 $h$ 条边到达 $b$，则它在 $G_1[S]$ 中仍能经**至多 $2h$ 条边**到达 $b$。逐边看：留下的边用一步；被换掉的边用步骤 5 认证的两条冻结边。每个中继都属于 $S$，所有替代段都存在于最终图，故可依次拼接。两段的距离条件用于挑选绕路，单就可达性的证明而言，并不需要这两个长度不等式。
+
+这个定理以**原本可达**为前提，不把原本分离的两个分量变为必然连通。它没有说绕路中的下一跳离具体的 $q$ 更近，也没有说有限束一定保留这一步。图 3 的 $B=1$ 反例区分了这两个命题。另有一条计数保证：入口与导航使用同一合法集合和去重标记，故已打分文件的集合 $V_q\subseteq S$，完整算距次数为 $|V_q|\le |S|$。最终结果是 **$V_q$ 内**的精确 Top-$k$，不必是 **$S$ 内**的精确 Top-$k$。
+
+### 3.2 哪一部分可以作为研究贡献
+
+**最接近的先例是 Filtered-DiskANN，不能把“中继覆盖两端共同标签”单独写成创新。** 令 $F(x)$ 表示文件 $x$ 所属的全部合法作用域。我们的语义检查 $F(x)\cap F(y)\subseteq F(p)$ 与它的标签包含检查同形。下表只比较已核对的构造规则，不借用其他论文报告的速度。
+
+| 已有方法与出处 | 已有机制 | DAGScope 的区别 |
+|---|---|---|
+| [Filtered-DiskANN，算法 3、5，论文第 4 页](https://harsha-simhadri.org/pubs/Filtered-DiskANN23.pdf#page=4) | `FilteredRobustPrune` 按两端共同标签与几何遮挡筛候选；`StitchedVamana` 按标签建图、拼接并剪枝。算法 3 的删除条件没有要求中继到被删候选的边也已写入且永久保留。 | 对底图上实际存在的旧边，核验并冻结两段真实有向边；腾出的槽给另一端点时，允许它不覆盖原来的所有作用域。 |
+| [Uemura 等，2026，§4.1](https://arxiv.org/html/2607.24173#S4.SS1) | 把按属性组合和单属性生成的图合为一张带边标签的图。多个小图合并为单图已有先例。 | 本文的比较单位是同一目录 DAG 上换边前后的诱导子图；证据是旧路的逐边替换。 |
+| [RNSG / RRNG，2026，摘要](https://arxiv.org/abs/2603.12913) | 作者对数值区间的理论 RRNG 证明单调可搜索性与结构遗传，再用 RNSG 近似构建。单图支持过滤、诱导子图带结构保证，均不能概括成本文首创。 | 本文允许重叠目录、链接和多归属，只证明相对旧图的可达性保留，不声称单调导航。 |
+| [iRangeGraph，摘要](https://arxiv.org/abs/2409.02571) | 为若干数值范围建立基本图，查询时组织所需范围的索引。 | §6 比较其逐区间适配器和本文的一次全局导航，不代表与所有多范围实现的比较。 |
+
+**可保留的贡献表述：** 在一张有向文件图、每行出度不增加的约束下，用跨目录的两跳替代证据决定**哪些槽可安全腾出**，再用局部几何决定**哪个新端点值得占槽**。前者有 §3.1 的证明，后者是启发式。此次检索覆盖标签剪枝、子图合并和数值区间图，不能据此判定整个图稀疏化领域的优先权。性能收益归谁，由 §4 的对照回答。
+
 ## 4. SIFT10M：按作用域选择束宽
 
 原始 SIFT10M、128 维 `uint8`、平方 L2；选择率为去重合法文件数除以 10,000,000。五组各 10 条递归查询，每条在自己的合法集合内穷举核验 Top-100。下表对每种图分别选择六档中**平均 Recall@100 ≥80% 时 QPS 最高的实测点**；同一门槛不代表实际召回相等。“距离/query”包括路由打分，不计成员位测试。合法文件数等于精确 PreFilter 每条查询需要打分的向量数。[分层清单](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/sift10m-selectivity-50/strata.json) · [逐查询记录](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5-detail.csv)
@@ -107,9 +126,13 @@ $$\mathrm{score}=\frac{D(x,y)-D(x,z)+0.25\min(v,D(x,z))}{1+D(x,y)}.$$
 | 2%–5% | 333,278.7 | 256 / 80.8% | 3,029 / 4,014.5 | 256 / 87.2% | 3,217 / 3,989.3 |
 | ≥5% | 1,214,292.4 | 512 / 89.0% | 1,433 / 8,036.3 | 512 / 90.9% | 1,497 / 7,965.3 |
 
-![最终方案在五个选择率组、六档导航束宽上的实测 Recall–QPS](../attachments/fig-dagscope-witness-only-frontier.svg)
+![图4：五个选择率组内，未修补底图、仅几何换边和 Our Scheme 的同轮 Recall–QPS](../attachments/fig-dagscope-paired-topology-10m.svg)
 
-每个面板只画最终方案，虚线标记 80% Recall@100；相邻符号连接实测束宽，不插值得分。如果只允许 `B=128/256/512`，这批查询达到 80% **组平均召回**的最小束宽：前三组取 **128**，2%–5% 取 **256**，≥5% 取 **512**。最大范围组在 `B=256` 为 **75.0%**，`B=512` 才达 **90.9%**；后一点的六轮 QPS 与底图重叠，不能据此宣称稳定提速。这些宽度不保证每条查询达标。
+**图 4｜同一束宽、同一搜索内核，改变的是出边。** 每个面板同时画 `original`（不换边）、`reverse_geometry`（含反向提名，只检查几何绕路，不检查中继的目录资格）和 `witness_only`（Our Scheme）。每臂六个实测点，点间连线仅供辨认；竖线是 80% Recall@100 门槛。三臂共享每组的 10 个查询、真值、入口和紧凑行计时布局，重复 6 轮；不与 §6 的完整 CSR 墙钟拼接。[全部点及轮间范围](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.csv) · [各臂定义与交错计时顺序](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/beam-topology-sweep-v5.cpp)
+
+**对底图有效，不等于增益可归因于目录见证。** 逐格固定选择率组和 $B$ 比较平均召回，Our Scheme 对底图 **27 格较高、2 格相同、1 格较低**；唯一降低在 0.25%–0.5%、$B=16$，由 60.7% 到 60.5%。对仅几何换边则是 **4 格较高、16 格相同、10 格较低**。以 2%–5%、$B=256$ 为例：底图 **80.8%**，仅几何 **87.3%**，加目录见证 **87.2%**。这些是同一批查询上 30 个配置格的描述，不是 30 次独立重复。现有数据支持“换边后多数配置的召回高于底图，且可加上可达性保证”；不支持“目录见证本身提高召回”。验证后一个主张，需在未参与选型的目录上保持提名、评分、槽预算和 $B$ 不变，只切换跨目录覆盖检查，比较逐查询召回和算距；这项留出验证未运行。
+
+如果只部署 `B=128/256/512`，这批查询达到 80% **组平均召回**的最小束宽：前三组取 **128**，2%–5% 取 **256**，≥5% 取 **512**。最大范围组在 `B=256` 为 **75.0%**，`B=512` 为 **90.9%**；后一点的六轮 QPS 范围与底图重叠。这些宽度不保证每条查询达标。
 
 ## 5. 构建成本、计时与复现
 
@@ -136,7 +159,7 @@ $$\mathrm{score}=\frac{D(x,y)-D(x,z)+0.25\min(v,D(x,z))}{1+D(x,y)}.$$
 
 ![Our Scheme 与逐区间 iRangeGraph 的配对前沿；右侧为高召回区](../attachments/fig-dagscope-irangegraph-mr-paired-100k.svg)
 
-图中圆与方形为各方法自己的实测非支配点；叉号是被同一方法另一实测点支配的配置。只在同一召回门槛内选点，不在连线上插值。[全部 12 个点、p95 与算距](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-paired-100k/paired.csv) · [逐计划核验与复现命令](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-paired-100k/report.txt)
+**图 5｜外部基线，100k 配对实测。** 两个面板均含 Our Scheme 和 iRangeGraph-MR；右侧放大高召回区。圆与方形为各方法自己的实测非支配点；叉号是被同一方法另一实测点支配的配置。只在同一召回门槛内选点，不在连线上插值。[全部 12 个点、p95 与算距](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-paired-100k/paired.csv) · [逐计划核验与复现命令](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-paired-100k/report.txt)
 
 ### 6.2 SIFT10M：同一合法集合会拆成多少次区间搜索
 
@@ -153,5 +176,9 @@ $$\mathrm{score}=\frac{D(x,y)-D(x,z)+0.25\min(v,D(x,z))}{1+D(x,y)}.$$
 这个适配器必须对每个单点打分，且每个非单点的原生搜索至少为一个入口打分，故**区间总数是该实现的 L2 次数下界**。例如 ≥5% 组，即使不计图扩展，仅启动这些区间也至少需要平均 228,538.3 次 L2。此结论只针对逐段执行；若改为跨区间共享搜索状态，须作为另一种算法另测。距离次数不能换算成 QPS。[50 条逐查询区间计数](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-comparison/plans.csv) · [数据与作用域校验脚本](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-comparison/audit_plans.py)
 
 **10M 的 Our Scheme 已用完整索引重测。** 不读取评测计划或真值，离线修补全部 10,000,000 行，仍为 285,193,503 条边。以独立进程加载落盘 CSR；50 条查询 × 6 档束宽的命中数、算距、路由与扩展计数全部与 §4 相符。对全部 50 条查询取均值，`B=128` 为 **82.24%、6,899 QPS、1,845.00 次 L2/query**；`B=256` 为 **91.18%、3,066 QPS、3,226.12 次**；`B=512` 为 **97.22%、1,466 QPS、5,519.16 次**。这些总体数包含各 10 条的五个组，不代表每组分别达标。[全图布局分层结果](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/strata.csv) · [全局六档](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/overall.csv) · [300 条配对核验](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/compare.json)
+
+![图6：同一批递归目录上，精确 PreFilter 与 B=512 的 Our Scheme 每查询完整算距](../attachments/fig-dagscope-exact-prefilter-work-10m.svg)
+
+**图 6｜用精确 PreFilter 核对少算了多少向量。** 每行是同一组的 10 条查询，两端分别为精确 PreFilter 与完整 CSR 上固定 $B=512$ 的 Our Scheme，横轴取对数。最大一组由每查询平均 **1,214,292.4 次**降至 **7,965.3 次**，对应召回分别为 **100% 和 90.9%**；最小一组为 **31,889.9 次与 3,415.3 次**，召回 **100% 和 99.6%**。这张图只比较工作量：已有 PreFilter 记录预热 3 条、重复 3 轮，完整 CSR 预热 10 条、重复 6 轮，不把两份日志拼成等召回 QPS 加速比。[五组 PreFilter 原始记录：各组 `pre.json`](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/sift10m-selectivity-50/) · [完整 CSR 的 `B=512` 点](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-10m-our/measured/strata.csv)
 
 **10M 的 iRangeGraph-MR 实验已暂停，无完整搜索结果。** 最近完整提交的是深度 10，深度 9 仅开始构建；已停止构建器与调度进程，保留检查点，不自动续跑。此轮构建保留全局段树、原生 `process_node` 与剪枝规则；按层落盘，抽样由种子 `20261201` 与节点区间固定。计划参数为 `M=16, efConstruction=200, edgeLimit=16`；完整边索引校验后才可测五组各六档 `ef` 的 Recall 与 QPS。目前可比较的是 §6.1 的 100k 配对结果，以及本节 10M 的区间计数与 Our Scheme 实测；不外推 10M 加速比。[暂停位置](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/measured/constructor.log) · [构建资格校验](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/build_qualification.json) · [运行命令](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database/runs/irg-v5-global-native/measured/commands.json)
