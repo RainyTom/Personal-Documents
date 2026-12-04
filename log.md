@@ -137,3 +137,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-04 | figure | attachments/fig-dagscope-irangegraph-mr-pareto-100k.svg：对两臂 12 个已测配置绘制 Recall–QPS 前沿，标出 99.8% 门槛与 100% 召回点。
 - 2026-12-04 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md：用同一算例串起合法集合、单图漏路、共享槽位冲突、换边与有限束；按待验证的问题引入消融和外部前沿，不重跑实验。
 - 2026-12-04 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-{directory-dag-ranges,frozen-witness,scoped-beam}.svg：补入树与 DAG、过滤执行、TrieHI 与区间迁移、两个算法和代价界；沿用已测方案及实验。
+- 2026-12-04 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-{triehi-tree,triehi-dag,filter-pipelines}.svg：§1 改为背景与问题定义 → TrieHI 树形框架 → DAG 调整 → 范围化 → PreFilter/PostFilter → Motivation；新增三图，全文图号按出现顺序重编为图 1–10。
