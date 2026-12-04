@@ -25,7 +25,7 @@ tags: [writing, ann/filtered, use/agent-memory]
 
 每个文件和查询图像用同一向量空间表示，本文按平方欧氏距离 $D(q,x)=\sum_j(q_j-x_j)^2$ 排序。同一文件可从多个路径进入合法集合，在一次查询中只占一个名额。
 
-![图 1：同一批文件在向量空间中的位置和目录绑定](../attachments/fig-dagscope-file-scope-primer.svg)
+![图 1：同一批文件在向量空间中的位置和目录绑定|909](../attachments/fig-dagscope-file-scope-primer.svg)
 
 **图 1｜同一张查询图，目录改变合法答案。** A、B 都能进入校准图库 C，B 同时直接登记了 C 中的 `x`。左图用二维坐标表示图像特征，右图列出 A、B 的递归成员位图，位序为 `x,p,y,z,b`。
 
