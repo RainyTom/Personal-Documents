@@ -37,7 +37,7 @@ tags: [writing, ann/filtered, use/agent-memory]
 
 在单父树上，[TrieHI（Wang 等，§IV）](https://arxiv.org/html/2606.16903v1) 在目录 trie 节点物化聚合位图 $\mathrm{Inc}(u)$，记录该目录及其后代的文件 ID。暂不考虑共享时，递归查 A 只需沿 `/A` 定位节点并读取 $\mathrm{Inc}(A)$，不必逐层枚举 C 的文件；若文件只绑定一次，去掉所有子目录的聚合集合即可得到直属文件。TrieHI 把合法 ID 交给向量执行器，后者独立决定如何检索与排序。
 
-![TrieHI 树形目录解法框架](../attachments/fig-dagscope-triehi-tree.svg)
+![TrieHI 树形目录解法框架|897](../attachments/fig-dagscope-triehi-tree.svg)
 
 **图 2｜树形版本的校准图库如何解析查询。** 删除图 1 的额外目录链接与文件绑定后，`C` 只有父目录 A。节点 A 中的 `Inc(A)` 已包含自身的 `z` 和 C 下的 `x,p,y`；后端接收这个候选集合与查询向量 $q$。该图展示 TrieHI 的作用域解析接口。
 
@@ -47,7 +47,7 @@ tags: [writing, ann/filtered, use/agent-memory]
 
 恢复 B 对 `x` 的直接绑定后，`x` 同时属于 $L_B$ 和 $S_C$。此时 $S_B\setminus S_C=\{b\}$，会删掉 B 的直属成员 `x`。因此从绑定表直接构造 $L_u$，从目录边聚合 $S_u$，并分别存储；直属与递归查询各读对应的位图。
 
-![TrieHI 迁移到 DAG 的结构调整](../attachments/fig-dagscope-triehi-dag.svg)
+![TrieHI 迁移到 DAG 的结构调整|901](../attachments/fig-dagscope-triehi-dag.svg)
 
 **图 3｜两种共享需要两处结构调整。** 左侧的两个目录入口复用同一个 $S_C$；右侧展示 B 的直属位图与递归位图。即使递归并集只保留一份 `x`，直属位图仍须记录 B 对它的绑定。
 
@@ -57,11 +57,11 @@ tags: [writing, ann/filtered, use/agent-memory]
 
 图 4 固定文件顺序 `b,z,x,p,y`，只改变 B 的绑定。**仅增加文件多归属**时，B 直接引用规范位置为 2 的 `x`，给 B 递归的规范区间 $[0,1)$ 补入一个单点 $[2,3)$。这项贡献以文件为单位，直属和递归查询都可能因此出现离散单点。**仅增加目录多归属**时，B 能进入规范子树 C，纳入的是 C 在原布局中的整段 $[2,5)$，不必移动或复制其文件；B 的直属集合不变。若 C 还可以通往其他目录，须将那些目录带来的合法位置一并纳入。
 
-![文件多归属与目录多归属的范围形状](../attachments/fig-dagscope-multi-binding-ranges.svg)
+![文件多归属与目录多归属的范围形状|909](../attachments/fig-dagscope-multi-binding-ranges.svg)
 
-**图 4｜同一个 B 递归查询，两种共享带来不同的区间。** 斜线格表示额外绑定引入的行；空格 `z` 把原有的 B 与 C 的规范位置隔开。文件链接补 `x`，目录链接纳入 `x,p,y`；图中两个共享变体分别只开启一种链接，以区分它们各自的贡献。
+**图 4｜同一个 B 递归查询，两种共享带来不同的区间。** 斜线格表示额外绑定引入的行；未选中的 `z` 隔开了 B 与 C 的规范位置。文件链接补 `x`，目录链接纳入 `x,p,y`；图中两个共享变体分别只开启一种链接，以区分它们各自的贡献。
 
-![规范目录树、目录链接与范围碎片](../attachments/fig-dagscope-directory-dag-ranges.svg)
+![规范目录树、目录链接与范围碎片|901](../attachments/fig-dagscope-directory-dag-ranges.svg)
 
 **图 5｜有些目录集合无法同时排成单区间。** 这里用独立的四文件反例。方框是目录，圆是文件；虚线是额外目录链接。两图使用同一规范 DFS 文件顺序，下方位图是 A、B、C 的递归集合。
 
@@ -73,7 +73,7 @@ tags: [writing, ann/filtered, use/agent-memory]
 
 同一个合法集合可以用位图或区间表达。选定表达后，另一个决定是何时使用谓词：在向量搜索前限定输入（PreFilter），或让全库搜索先产出候选、再检查资格（PostFilter）。
 
-![PreFilter 与 PostFilter 两条执行管线](../attachments/fig-dagscope-filter-pipelines.svg)
+![PreFilter 与 PostFilter 两条执行管线|909](../attachments/fig-dagscope-filter-pipelines.svg)
 
 **图 6｜递归查 B：先按目录筛，还是先按相似度排。** 精确 PreFilter 只计算 `x,p,y,b` 四个合法文件的距离，得到 `y,p`；线性算距成本只针对精确扫描。PostFilter 先取全库候选。即使用精确全库前缀示意，取前两项 `z,y` 也只留下 `y`，候选扩到三项才补到 `p`。近似全库检索还可能漏掉合法真值，返回项数达到 $k$ 不能证明召回完整。
 
@@ -93,7 +93,7 @@ tags: [writing, ann/filtered, use/agent-memory]
 
 图 7 把目录解析和文件导航接在一起。离线，目录内的近邻与子目录跳转提名合成有出度上限的底图，再用冻结见证检验哪些旧槽可以让给新端点。在线，Catalog 提供合法掩码与入口候选，查询在同一张压缩稀疏行（CSR）文件图上导航。
 
-![DAGScope 整体框架](../attachments/fig-dagscope-framework.svg)
+![DAGScope 整体框架|909](../attachments/fig-dagscope-framework.svg)
 
 **图 7｜从共享校准图库到一次作用域内搜索。** 上排给出索引产物：Catalog，以及换边后的 CSR；`x` 的行从 `[p,y,b]` 变为 `[p,z,b]`。下排递归查 A，使用图 9 的指定入口 `x` 和束宽 $B=2$，过滤 `b`，经 `p` 找到 `y`，与 `z` 一同进入结果。虚线指向在线阶段读取的离线产物。手算状态只用于展示数据流，不代表系统总选择 `x` 作入口。[可编辑图源](../attachments/fig-dagscope-framework.drawio)
 
