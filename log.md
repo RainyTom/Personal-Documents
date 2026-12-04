@@ -135,3 +135,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-03 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-{file-scope-primer,slot-exchange,beam-walkthrough}.svg：按初读者重写问题定义与八步方法，用同一手算例贯穿目录、换边与束搜索；10M iRangeGraph 在深度 10 检查点暂停。
 - 2026-12-03 | verify | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-{paired-topology-10m,exact-prefilter-work-10m}.svg：给出合法可达性命题及有限束反例，核对 Filtered-DiskANN 等先例；用既有结果补全三臂消融与精确扫描对照，未恢复实验。
 - 2026-12-04 | figure | attachments/fig-dagscope-irangegraph-mr-pareto-100k.svg：对两臂 12 个已测配置绘制 Recall–QPS 前沿，标出 99.8% 门槛与 100% 召回点。
+- 2026-12-04 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md：用同一算例串起合法集合、单图漏路、共享槽位冲突、换边与有限束；按待验证的问题引入消融和外部前沿，不重跑实验。
