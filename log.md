@@ -140,3 +140,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-04 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-{triehi-tree,triehi-dag,filter-pipelines}.svg：§1 改为背景与问题定义 → TrieHI 树形框架 → DAG 调整 → 范围化 → PreFilter/PostFilter → Motivation；新增三图，全文图号按出现顺序重编为图 1–10。
 - 2026-12-04 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-{multi-binding-ranges,framework}.svg、attachments/fig-dagscope-framework.drawio：补文件多归属（单值区间）与目录多归属（多区间）的范围形状分析；新增 DAGScope 整体框架图（附 drawio 源）；全文图号重编为图 1–12。
 - 2026-12-04 | revise | 50-writing/draft-report-20261202-dag-scope-ann.md、attachments/fig-dagscope-{file-scope-primer,triehi-tree,triehi-dag,multi-binding-ranges,filter-pipelines,framework}.svg、attachments/fig-dagscope-framework.drawio：用共享校准图库统一示意图与论证，区分单点贡献和子树块，串起索引产物与在线束搜索；实验口径不变。
+- 2026-12-04 | write | 50-writing/paper-reports/、50-writing/draft-report-paper-index.md、index.md：按 ABase 样稿组织全库逐篇精读、主题目录和原文定位。
