@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="69.943mm" viewBox="0 0 700 272" role="img" aria-labelledby="title desc">
+<title id="title">同一查询的 PreFilter 与 PostFilter</title><desc id="desc">B 的合法文件是 x,p,y,b。先过滤可精确得到 y,p；先取全库前两项会因 z 不合法只剩 y。</desc>
+<defs><marker id="ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#53616a"/></marker><marker id="blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#005e8a"/></marker><marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#99420e"/></marker></defs>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<text x="14" y="23" text-anchor="start" font-size="16" fill="#21313b" font-weight="700">递归查 B · q = (6,2) · k = 2</text>
+<path d="M14 35H686" stroke="#b0bcc4" stroke-width="1"/>
+<text x="153" y="58" text-anchor="start" font-size="14" fill="#53616a" font-weight="700">输入 / 候选</text>
+<text x="371" y="58" text-anchor="start" font-size="14" fill="#53616a" font-weight="700">处理</text>
+<text x="559" y="58" text-anchor="start" font-size="14" fill="#53616a" font-weight="700">合法结果</text>
+<text x="14" y="90" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">PreFilter</text>
+<text x="14" y="111" text-anchor="start" font-size="13" fill="#53616a">先限定范围</text>
+<path d="M322 92H355" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<rect x="356" y="72" width="130" height="47" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/><text x="421.0" y="92" text-anchor="middle" font-size="15" fill="#21313b" font-weight="700">精确扫描</text><text x="421.0" y="112" text-anchor="middle" font-size="14" fill="#53616a">只计算合法项</text>
+<path d="M487 92H541" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<rect x="151" y="80" width="38" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="170.0" y="97" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">x</text>
+<rect x="193" y="80" width="38" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="212.0" y="97" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">p</text>
+<rect x="235" y="80" width="38" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="254.0" y="97" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">y</text>
+<rect x="277" y="80" width="38" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="296.0" y="97" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">b</text>
+<rect x="550" y="80" width="44" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="572.0" y="97" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">y:4</text>
+<rect x="599" y="80" width="44" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="621.0" y="97" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">p:26</text>
+<text x="14" y="150" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">PostFilter</text>
+<text x="14" y="171" text-anchor="start" font-size="13" fill="#53616a">全库前 2 项</text>
+<path d="M322 152H355" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<rect x="356" y="132" width="130" height="47" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/><text x="421.0" y="152" text-anchor="middle" font-size="15" fill="#21313b" font-weight="700">测试资格</text><text x="421.0" y="172" text-anchor="middle" font-size="14" fill="#53616a">剔除 z</text>
+<path d="M487 152H541" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<rect x="151" y="140" width="38" height="25" rx="3" fill="#ffffff" stroke="#99420e" stroke-width="1.15" stroke-dasharray="3 2"/><text x="170.0" y="157" text-anchor="middle" font-size="13" fill="#99420e" font-weight="700">z:2</text>
+<rect x="193" y="140" width="38" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="212.0" y="157" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">y:4</text>
+<rect x="550" y="140" width="44" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="572.0" y="157" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">y:4</text>
+<text x="608" y="180" text-anchor="middle" font-size="13" fill="#99420e" font-weight="700">不足 2 项</text>
+<text x="14" y="210" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">候选扩到 3 项</text>
+<text x="14" y="231" text-anchor="start" font-size="13" fill="#53616a">全库前 3 项</text>
+<path d="M322 212H355" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<rect x="356" y="192" width="130" height="47" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/><text x="421.0" y="212" text-anchor="middle" font-size="15" fill="#21313b" font-weight="700">测试资格</text><text x="421.0" y="232" text-anchor="middle" font-size="14" fill="#53616a">剔除 z</text>
+<path d="M487 212H541" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<rect x="151" y="200" width="38" height="25" rx="3" fill="#ffffff" stroke="#99420e" stroke-width="1.15" stroke-dasharray="3 2"/><text x="170.0" y="217" text-anchor="middle" font-size="13" fill="#99420e" font-weight="700">z:2</text>
+<rect x="193" y="200" width="38" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="212.0" y="217" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">y:4</text>
+<rect x="235" y="200" width="38" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="254.0" y="217" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">p:26</text>
+<rect x="550" y="200" width="44" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="572.0" y="217" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">y:4</text>
+<rect x="599" y="200" width="44" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="621.0" y="217" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">p:26</text>
+<path d="M14 128H686" stroke="#b0bcc4" stroke-width="1"/>
+<text x="14" y="258" text-anchor="start" font-size="13" fill="#53616a">PostFilter 用精确全库前缀示意候选预算；非 ANN 实测。</text>
+</g></svg>

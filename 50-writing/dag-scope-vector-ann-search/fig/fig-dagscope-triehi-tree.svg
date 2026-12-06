@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="54.257mm" viewBox="0 0 700 211" role="img" aria-labelledby="title desc">
+<title id="title">TrieHI 的树形目录解析</title><desc id="desc">从根定位 A，读取预存的 Inc(A)=11110，再将查询向量和合法 ID 交给后端。</desc>
+<defs><marker id="ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#53616a"/></marker><marker id="blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#005e8a"/></marker><marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#99420e"/></marker></defs>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<text x="14" y="24" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">(a) 树形目录 trie</text>
+<text x="288" y="24" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">(b) 读取聚合位图</text>
+<text x="532" y="24" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">(c) 向量检索</text>
+<path d="M139 76V81H69V89" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<path d="M139 76V81H206V89" fill="none" stroke="#005e8a" stroke-width="1.4" marker-end="url(#blue)"/>
+<path d="M206 135V153" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<path d="M255 112H278" fill="none" stroke="#005e8a" stroke-width="1.4" marker-end="url(#blue)"/>
+<path d="M472 111H524" fill="none" stroke="#005e8a" stroke-width="1.4" marker-end="url(#blue)"/>
+<rect x="109" y="47" width="60" height="29" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/><text x="139.0" y="66.5" text-anchor="middle" font-size="15" fill="#21313b" font-weight="700">根 /</text>
+<rect x="20" y="89" width="98" height="46" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/><text x="69.0" y="109" text-anchor="middle" font-size="15" fill="#21313b" font-weight="700">项目 B</text><text x="69.0" y="129" text-anchor="middle" font-size="14" fill="#53616a">{b}</text>
+<rect x="157" y="89" width="98" height="46" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="206.0" y="109" text-anchor="middle" font-size="15" fill="#21313b" font-weight="700">项目 A</text><text x="206.0" y="129" text-anchor="middle" font-size="14" fill="#53616a">{z}</text>
+<rect x="157" y="153" width="98" height="46" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/><text x="206.0" y="173" text-anchor="middle" font-size="15" fill="#21313b" font-weight="700">图库 C</text><text x="206.0" y="193" text-anchor="middle" font-size="14" fill="#53616a">{x,p,y}</text>
+<rect x="279" y="46" width="193" height="133" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="295" y="69" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">递归查 /A</text>
+<text x="295" y="91" text-anchor="start" font-size="15" fill="#005e8a" font-weight="700">Inc(A)</text>
+<rect x="525" y="78" width="158" height="66" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/><text x="604.0" y="98" text-anchor="middle" font-size="15" fill="#21313b" font-weight="700">后端执行器</text><text x="604.0" y="118" text-anchor="middle" font-size="14" fill="#53616a">q + 合法文件 ID</text>
+<text x="604" y="173" text-anchor="middle" font-size="15" fill="#005e8a" font-weight="700">Top-k</text>
+<text x="308" y="116" text-anchor="middle" font-size="13" fill="#53616a">x</text>
+<rect x="295" y="123" width="26" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="308.0" y="140" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">1</text>
+<text x="340" y="116" text-anchor="middle" font-size="13" fill="#53616a">p</text>
+<rect x="327" y="123" width="26" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="340.0" y="140" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">1</text>
+<text x="372" y="116" text-anchor="middle" font-size="13" fill="#53616a">y</text>
+<rect x="359" y="123" width="26" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="372.0" y="140" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">1</text>
+<text x="404" y="116" text-anchor="middle" font-size="13" fill="#53616a">z</text>
+<rect x="391" y="123" width="26" height="25" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/><text x="404.0" y="140" text-anchor="middle" font-size="13" fill="#21313b" font-weight="700">1</text>
+<text x="436" y="116" text-anchor="middle" font-size="13" fill="#53616a">b</text>
+<rect x="423" y="123" width="26" height="25" rx="3" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/><text x="436.0" y="140" text-anchor="middle" font-size="13" fill="#21313b">0</text>
+<path d="M604 145V155" fill="none" stroke="#005e8a" stroke-width="1.4" marker-end="url(#blue)"/>
+</g></svg>

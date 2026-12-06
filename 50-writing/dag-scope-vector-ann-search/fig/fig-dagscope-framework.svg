@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="70.457mm" viewBox="0 0 700 274" role="img" aria-labelledby="title desc">
+<title id="title">DAGScope：离线索引与在线束搜索</title><desc id="desc">离线产生 Catalog 与换边后的 CSR。递归查 A，从本例指定入口 x 出发；跳过不合法的 b，经 p 找到 y，返回 z 与 y。</desc>
+<defs><marker id="ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#53616a"/></marker><marker id="blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#005e8a"/></marker><marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#99420e"/></marker></defs>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<text x="14" y="24" text-anchor="start" font-size="16" fill="#21313b" font-weight="700">(a) 离线 · 按快照构建</text>
+<text x="14" y="164" text-anchor="start" font-size="16" fill="#21313b" font-weight="700">(b) 在线 · 单次查询</text>
+<path d="M14 145H230 M292 145H409 M619 145H686" stroke="#b0bcc4" stroke-width="1"/>
+<path d="M169 78.0H185" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<path d="M340 78.0H356" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<path d="M511 78.0H527" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<path d="M169 218.0H185" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<path d="M340 218.0H356" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<path d="M511 218.0H527" fill="none" stroke="#53616a" stroke-width="1.4" marker-end="url(#ink)"/>
+<path d="M262.5 118L262.5 178" fill="none" stroke="#005e8a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+<path d="M604.5 118L604.5 144L433.5 144L433.5 178" fill="none" stroke="#005e8a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+<g id="input">
+<rect x="14" y="38" width="155" height="80" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="24" y="61" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">目录与向量</text>
+<text x="24" y="85" text-anchor="start" font-size="13" fill="#53616a">项目 A、B 共用 C</text>
+<text x="24" y="106" text-anchor="start" font-size="14" fill="#005e8a" font-weight="700">L_B = {x,b}</text>
+</g>
+<g id="catalog">
+<rect x="185" y="38" width="155" height="80" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/>
+<text x="195" y="61" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">Catalog</text>
+<text x="195" y="85" text-anchor="start" font-size="13" fill="#53616a">直属 / 递归位图</text>
+<text x="195" y="106" text-anchor="start" font-size="14" fill="#005e8a" font-weight="700">作用域种子</text>
+</g>
+<g id="base">
+<rect x="356" y="38" width="155" height="80" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="366" y="61" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">底图 G₀</text>
+<text x="366" y="85" text-anchor="start" font-size="13" fill="#53616a">近邻 + 子目录提名</text>
+<text x="366" y="106" text-anchor="start" font-size="14" fill="#005e8a" font-weight="700">x: [p, y, b]</text>
+</g>
+<g id="csr">
+<rect x="527" y="38" width="155" height="80" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/>
+<text x="537" y="61" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">见证换边 → CSR</text>
+<text x="537" y="85" text-anchor="start" font-size="13" fill="#53616a">保留 x → p → y</text>
+<text x="537" y="106" text-anchor="start" font-size="14" fill="#005e8a" font-weight="700">x: [p, z, b]</text>
+</g>
+<g id="query">
+<rect x="14" y="178" width="155" height="80" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="24" y="201" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">递归查 A</text>
+<text x="24" y="225" text-anchor="start" font-size="13" fill="#53616a">q = (6,2), k = 2</text>
+<text x="24" y="246" text-anchor="start" font-size="14" fill="#005e8a" font-weight="700">递归标志 r = 1</text>
+</g>
+<g id="scope">
+<rect x="185" y="178" width="155" height="80" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="195" y="201" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">解析作用域</text>
+<text x="195" y="225" text-anchor="start" font-size="13" fill="#53616a">掩码 1 1 1 1 0</text>
+<text x="195" y="246" text-anchor="start" font-size="14" fill="#005e8a" font-weight="700">本例起点 x</text>
+</g>
+<g id="search">
+<rect x="356" y="178" width="155" height="80" rx="3" fill="#eef2f4" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="366" y="201" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">作用域内束搜索</text>
+<text x="366" y="225" text-anchor="start" font-size="13" fill="#53616a">跳过 b · 展开 p</text>
+<text x="366" y="246" text-anchor="start" font-size="14" fill="#005e8a" font-weight="700">导航束 B = 2</text>
+</g>
+<g id="answer">
+<rect x="527" y="178" width="155" height="80" rx="3" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/>
+<text x="537" y="201" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">结果堆</text>
+<text x="537" y="225" text-anchor="start" font-size="13" fill="#53616a">z:2       y:4</text>
+<text x="537" y="246" text-anchor="start" font-size="14" fill="#005e8a" font-weight="700">合法 Top-2</text>
+</g>
+</g></svg>

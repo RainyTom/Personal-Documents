@@ -143,3 +143,4 @@ append-only。每行一条：`- YYYY-MM-DD | <动作> | <文件>`。动作取 `i
 - 2026-12-04 | write | 50-writing/paper-reports/、50-writing/draft-report-paper-index.md、index.md：按 ABase 样稿组织全库逐篇精读、主题目录和原文定位。
 - 2026-12-05 | merge | 10-papers/（202 篇）：50-writing/paper-reports 的 202 份精读并入同名论文笔记——162 篇书目卡换为完整报告（保留原来源链接），40 篇深笔记保留正文并补论文定位/术语词典/批判性评估/参考资料；删除 paper-reports；index.md 与 [[li-2023-contactguard]]、[[jiang-2026-ibftm]] 的旧报告链接改指笔记。
 - 2026-12-06 | revise | 50-writing/dag-scope-vector-ann-search/index.md：补 REACH 目录适配及全量对照、计时分解和漏召回诊断口径；100k 数据保留为历史记录。
+- 2026-12-06 | publish | 50-writing/dag-scope-vector-ann-search/：主报告改用随文档版本化的配图和 drawio 图源。

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="73.543mm" viewBox="0 0 700 286" role="img" aria-labelledby="t d"><title id="t">距离与目录资格</title><desc id="d">两幅图共享五个文件 ID。A 与 B 都可进入 C。</desc><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#53616a"/></marker></defs><g font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<text x="15" y="24" font-size="17" fill="#21313b" font-weight="bold" text-anchor="start">(a) 显微图像的向量空间</text>
+<text x="364" y="24" font-size="17" fill="#21313b" font-weight="bold" text-anchor="start">(b) 项目目录与校准图库</text>
+<path d="M344 11V282" fill="none" stroke="#dde3e6" stroke-width="1.35"/>
+<path d="M50 224H309" fill="none" stroke="#53616a" stroke-width="1.35" marker-end="url(#arrow)"/>
+<path d="M58 231V40" fill="none" stroke="#53616a" stroke-width="1.35" marker-end="url(#arrow)"/>
+<text x="284" y="247" font-size="12" fill="#21313b" font-weight="normal" text-anchor="start">特征 1</text>
+<text x="13" y="49" font-size="12" fill="#21313b" font-weight="normal" text-anchor="start">特征 2</text>
+<path d="M58 224v5" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="58" y="246" font-size="12" fill="#53616a" font-weight="normal" text-anchor="middle">0</text>
+<path d="M93 224v5" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="93" y="246" font-size="12" fill="#53616a" font-weight="normal" text-anchor="middle">1</text>
+<path d="M128 224v5" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="128" y="246" font-size="12" fill="#53616a" font-weight="normal" text-anchor="middle">2</text>
+<path d="M163 224v5" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="163" y="246" font-size="12" fill="#53616a" font-weight="normal" text-anchor="middle">3</text>
+<path d="M198 224v5" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="198" y="246" font-size="12" fill="#53616a" font-weight="normal" text-anchor="middle">4</text>
+<path d="M233 224v5" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="233" y="246" font-size="12" fill="#53616a" font-weight="normal" text-anchor="middle">5</text>
+<path d="M268 224v5" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="268" y="246" font-size="12" fill="#53616a" font-weight="normal" text-anchor="middle">6</text>
+<path d="M54 192h4" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="46" y="196" font-size="12" fill="#53616a" font-weight="normal" text-anchor="end">1</text>
+<path d="M54 160h4" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="46" y="164" font-size="12" fill="#53616a" font-weight="normal" text-anchor="end">2</text>
+<path d="M54 128h4" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="46" y="132" font-size="12" fill="#53616a" font-weight="normal" text-anchor="end">3</text>
+<path d="M54 96h4" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="46" y="100" font-size="12" fill="#53616a" font-weight="normal" text-anchor="end">4</text>
+<path d="M54 64h4" fill="none" stroke="#53616a" stroke-width="1.35"/>
+<text x="46" y="68" font-size="12" fill="#53616a" font-weight="normal" text-anchor="end">5</text>
+<circle cx="58" cy="224" r="4" fill="#005e8a"/>
+<text x="70" y="216" font-size="16" fill="#005e8a" font-weight="bold" text-anchor="start">x</text>
+<circle cx="93" cy="128" r="4" fill="#005e8a"/>
+<text x="105" y="123" font-size="16" fill="#005e8a" font-weight="bold" text-anchor="start">p</text>
+<circle cx="268" cy="224" r="4" fill="#005e8a"/>
+<text x="273" y="216" font-size="16" fill="#005e8a" font-weight="bold" text-anchor="start">y</text>
+<circle cx="233" cy="192" r="4" fill="#005e8a"/>
+<text x="216" y="187" font-size="16" fill="#005e8a" font-weight="bold" text-anchor="start">z</text>
+<circle cx="58" cy="64" r="4" fill="#005e8a"/>
+<text x="70" y="68" font-size="16" fill="#005e8a" font-weight="bold" text-anchor="start">b</text>
+<path d="M268 152l7 8 -7 8 -7 -8z" fill="none" stroke="#99420e" stroke-width="2"/>
+<text x="281" y="164" font-size="16" fill="#99420e" font-weight="bold" text-anchor="start">q</text>
+<text x="16" y="270" font-size="13" fill="#21313b" font-weight="normal" text-anchor="start">圆点：文件       菱形：查询 q=(6,2)</text>
+<rect x="374" y="46" width="130" height="47" rx="3" fill="#edf3f5" stroke="#dde3e6"/>
+<rect x="538" y="46" width="143" height="47" rx="3" fill="#edf3f5" stroke="#dde3e6"/>
+<text x="388" y="75" font-size="15" fill="#21313b" font-weight="normal" text-anchor="start">项目 A  {z}</text>
+<text x="550" y="75" font-size="15" fill="#21313b" font-weight="normal" text-anchor="start">项目 B  {b,x}</text>
+<path d="M444 94L493 132" fill="none" stroke="#53616a" stroke-width="1.35" marker-end="url(#arrow)"/>
+<path d="M605 94L559 132" fill="none" stroke="#53616a" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="368" y="123" font-size="12" fill="#53616a" font-weight="normal" text-anchor="start">子目录</text>
+<text x="604" y="122" font-size="12" fill="#53616a" font-weight="normal" text-anchor="start">目录链接</text>
+<rect x="458" y="134" width="143" height="41" rx="3" fill="#edf3f5" stroke="#dde3e6"/>
+<text x="472" y="160" font-size="15" fill="#21313b" font-weight="normal" text-anchor="start">图库 C  {x,p,y}</text>
+<text x="364" y="204" font-size="13" fill="#53616a" font-weight="normal" text-anchor="start">位序（固定 ID）</text>
+<text x="537" y="204" font-size="15" fill="#21313b" font-weight="bold" text-anchor="start">x   p   y   z   b</text>
+<text x="365" y="231" font-size="14" fill="#21313b" font-weight="normal" text-anchor="start">A 递归</text>
+<text x="538" y="231" font-size="15" fill="#005e8a" font-weight="bold" text-anchor="start">1   1   1   1   0</text>
+<text x="365" y="257" font-size="14" fill="#21313b" font-weight="normal" text-anchor="start">B 递归</text>
+<text x="538" y="257" font-size="15" fill="#005e8a" font-weight="bold" text-anchor="start">1   1   1   0   1</text></g></svg>

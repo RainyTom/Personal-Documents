@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="55.029mm" viewBox="0 0 700 214" role="img" aria-labelledby="title desc">
+<title id="title">文件链接补单点，目录链接纳入子树块</title><desc id="desc">固定顺序 b,z,x,p,y。递归查 B：无共享时只含 b；只增加文件链接时补 x；只增加目录链接时补 x,p,y。</desc>
+<defs><marker id="ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#53616a"/></marker><marker id="blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#005e8a"/></marker><marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#99420e"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#cee3ed"/><path d="M0 7L7 0" stroke="#005e8a" stroke-opacity=".28"/></pattern></defs>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<text x="14" y="24" text-anchor="start" font-size="16" fill="#21313b" font-weight="700">递归查 B</text>
+<text x="158" y="24" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">固定 DFS 行号（每文件一行）</text>
+<text x="426" y="24" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">极大连续区间</text>
+<text x="186.0" y="48" text-anchor="middle" font-size="14" fill="#53616a">0 · b</text>
+<text x="234.0" y="48" text-anchor="middle" font-size="14" fill="#53616a">1 · z</text>
+<text x="282.0" y="48" text-anchor="middle" font-size="14" fill="#53616a">2 · x</text>
+<text x="330.0" y="48" text-anchor="middle" font-size="14" fill="#53616a">3 · p</text>
+<text x="378.0" y="48" text-anchor="middle" font-size="14" fill="#53616a">4 · y</text>
+<g data-bits="10000">
+<text x="14" y="75" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">无额外绑定</text>
+<text x="14" y="94" text-anchor="start" font-size="13" fill="#53616a">目录树</text>
+<rect x="162" y="61" width="48" height="30" rx="0" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/>
+<text x="186.0" y="81" text-anchor="middle" font-size="14" fill="#005e8a" font-weight="700">1</text>
+<rect x="210" y="61" width="48" height="30" rx="0" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="234.0" y="81" text-anchor="middle" font-size="14" fill="#53616a">0</text>
+<rect x="258" y="61" width="48" height="30" rx="0" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="282.0" y="81" text-anchor="middle" font-size="14" fill="#53616a">0</text>
+<rect x="306" y="61" width="48" height="30" rx="0" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="330.0" y="81" text-anchor="middle" font-size="14" fill="#53616a">0</text>
+<rect x="354" y="61" width="48" height="30" rx="0" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="378.0" y="81" text-anchor="middle" font-size="14" fill="#53616a">0</text>
+<text x="426" y="74" text-anchor="start" font-size="15" fill="#005e8a" font-weight="700">[0,1)</text>
+<text x="426" y="95" text-anchor="start" font-size="13" fill="#53616a">1 次直接算距</text>
+</g>
+<g data-bits="10100">
+<text x="14" y="129" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">文件多归属</text>
+<text x="14" y="148" text-anchor="start" font-size="13" fill="#005e8a">B ⇢ x</text>
+<rect x="162" y="115" width="48" height="30" rx="0" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/>
+<text x="186.0" y="135" text-anchor="middle" font-size="14" fill="#005e8a" font-weight="700">1</text>
+<rect x="210" y="115" width="48" height="30" rx="0" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="234.0" y="135" text-anchor="middle" font-size="14" fill="#53616a">0</text>
+<rect x="258" y="115" width="48" height="30" rx="0" fill="url(#hatch)" stroke="#005e8a" stroke-width="1.15"/>
+<text x="282.0" y="135" text-anchor="middle" font-size="14" fill="#005e8a" font-weight="700">1</text>
+<rect x="306" y="115" width="48" height="30" rx="0" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="330.0" y="135" text-anchor="middle" font-size="14" fill="#53616a">0</text>
+<rect x="354" y="115" width="48" height="30" rx="0" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="378.0" y="135" text-anchor="middle" font-size="14" fill="#53616a">0</text>
+<text x="426" y="128" text-anchor="start" font-size="15" fill="#005e8a" font-weight="700">[0,1) ∪ [2,3)</text>
+<text x="426" y="149" text-anchor="start" font-size="13" fill="#53616a">2 次直接算距</text>
+</g>
+<g data-bits="10111">
+<text x="14" y="183" text-anchor="start" font-size="15" fill="#21313b" font-weight="700">目录多归属</text>
+<text x="14" y="202" text-anchor="start" font-size="13" fill="#005e8a">B ⇢ C</text>
+<rect x="162" y="169" width="48" height="30" rx="0" fill="#cee3ed" stroke="#005e8a" stroke-width="1.15"/>
+<text x="186.0" y="189" text-anchor="middle" font-size="14" fill="#005e8a" font-weight="700">1</text>
+<rect x="210" y="169" width="48" height="30" rx="0" fill="#ffffff" stroke="#b0bcc4" stroke-width="1.15"/>
+<text x="234.0" y="189" text-anchor="middle" font-size="14" fill="#53616a">0</text>
+<rect x="258" y="169" width="48" height="30" rx="0" fill="url(#hatch)" stroke="#005e8a" stroke-width="1.15"/>
+<text x="282.0" y="189" text-anchor="middle" font-size="14" fill="#005e8a" font-weight="700">1</text>
+<rect x="306" y="169" width="48" height="30" rx="0" fill="url(#hatch)" stroke="#005e8a" stroke-width="1.15"/>
+<text x="330.0" y="189" text-anchor="middle" font-size="14" fill="#005e8a" font-weight="700">1</text>
+<rect x="354" y="169" width="48" height="30" rx="0" fill="url(#hatch)" stroke="#005e8a" stroke-width="1.15"/>
+<text x="378.0" y="189" text-anchor="middle" font-size="14" fill="#005e8a" font-weight="700">1</text>
+<text x="426" y="182" text-anchor="start" font-size="15" fill="#005e8a" font-weight="700">[0,1) ∪ [2,5)</text>
+<text x="426" y="203" text-anchor="start" font-size="13" fill="#53616a">1 次直接算距 + 1 次范围 ANN</text>
+</g>
+</g></svg>

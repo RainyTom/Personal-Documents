@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="64.286mm" viewBox="0 0 700 250" role="img" aria-label="Scoped beam: legal discovery and independent result ranking"><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#43515a"/></marker></defs><g font-family="Arial, Microsoft YaHei, sans-serif">
+<text x="19" y="23" font-size="15" font-weight="bold" text-anchor="start" fill="#243541">Expanded</text>
+<text x="208" y="23" font-size="15" font-weight="bold" text-anchor="start" fill="#243541">Beam (B=2)</text>
+<text x="508" y="23" font-size="15" font-weight="bold" text-anchor="start" fill="#243541">Top-2</text>
+<path d="M17,36H683" stroke="#c5ced4"/>
+<text x="55" y="60" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">–</text>
+<rect x="204" y="42" width="85" height="29" rx="3" fill="white" stroke="#0072a4"/>
+<text x="246" y="62" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">x:40</text>
+<text x="528" y="62" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">x:40</text>
+<path d="M17,77H683" stroke="#c5ced4"/>
+<text x="55" y="101" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">x</text>
+<rect x="204" y="83" width="85" height="29" rx="3" fill="white" stroke="#0072a4"/>
+<text x="246" y="103" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">z:2</text>
+<rect x="309" y="83" width="85" height="29" rx="3" fill="white" stroke="#0072a4"/>
+<text x="351" y="103" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">p:26</text>
+<text x="528" y="103" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">z:2</text>
+<text x="629" y="103" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">p:26</text>
+<path d="M17,118H683" stroke="#c5ced4"/>
+<text x="55" y="142" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">z</text>
+<rect x="204" y="124" width="85" height="29" rx="3" fill="#c4dce9" stroke="#0072a4"/>
+<text x="246" y="144" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">z:2</text>
+<rect x="309" y="124" width="85" height="29" rx="3" fill="white" stroke="#0072a4"/>
+<text x="351" y="144" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">p:26</text>
+<text x="528" y="144" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">z:2</text>
+<text x="629" y="144" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">p:26</text>
+<path d="M17,159H683" stroke="#c5ced4"/>
+<text x="55" y="183" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">p</text>
+<rect x="204" y="165" width="85" height="29" rx="3" fill="#c4dce9" stroke="#0072a4"/>
+<text x="246" y="185" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">z:2</text>
+<rect x="309" y="165" width="85" height="29" rx="3" fill="white" stroke="#0072a4"/>
+<text x="351" y="185" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">y:4</text>
+<text x="528" y="185" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">z:2</text>
+<text x="629" y="185" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">y:4</text>
+<path d="M17,200H683" stroke="#c5ced4"/>
+<text x="55" y="224" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">y</text>
+<rect x="204" y="206" width="85" height="29" rx="3" fill="#c4dce9" stroke="#0072a4"/>
+<text x="246" y="226" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">z:2</text>
+<rect x="309" y="206" width="85" height="29" rx="3" fill="#c4dce9" stroke="#0072a4"/>
+<text x="351" y="226" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">y:4</text>
+<text x="528" y="226" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">z:2</text>
+<text x="629" y="226" font-size="14" font-weight="normal" text-anchor="middle" fill="#243541">y:4</text>
+</g></svg>

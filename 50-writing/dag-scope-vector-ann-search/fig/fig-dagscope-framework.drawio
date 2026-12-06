@@ -1,0 +1,69 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="dagscope-framework" name="DAGScope 整体框架">
+    <mxGraphModel dx="700" dy="274" grid="0" page="1" pageWidth="700" pageHeight="274" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="flow-0" edge="1" parent="1" source="input" target="catalog" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#53616a;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-1" edge="1" parent="1" source="catalog" target="base" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#53616a;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-2" edge="1" parent="1" source="base" target="csr" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#53616a;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-3" edge="1" parent="1" source="query" target="scope" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#53616a;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-4" edge="1" parent="1" source="scope" target="search" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#53616a;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-5" edge="1" parent="1" source="search" target="answer" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#53616a;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog-read" edge="1" parent="1" source="catalog" target="scope" style="edgeStyle=segmentEdgeStyle;endArrow=block;endFill=1;dashed=1;strokeColor=#005e8a;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="csr-read" edge="1" parent="1" source="csr" target="search" style="edgeStyle=segmentEdgeStyle;endArrow=block;endFill=1;dashed=1;strokeColor=#005e8a;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="604.5" y="144" />
+              <mxPoint x="433.5" y="144" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="input" value="&lt;b style=&quot;font-size:15px;color:#21313b&quot;&gt;目录与向量&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#53616a&quot;&gt;项目 A、B 共用 C&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;color:#005e8a&quot;&gt;L_B = {x,b}&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacing=0;fontSize=13;fontFamily=Microsoft YaHei;fillColor=#eef2f4;strokeColor=#b0bcc4;" vertex="1" parent="1">
+          <mxGeometry x="14" y="38" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog" value="&lt;b style=&quot;font-size:15px;color:#21313b&quot;&gt;Catalog&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#53616a&quot;&gt;直属 / 递归位图&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;color:#005e8a&quot;&gt;作用域种子&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacing=0;fontSize=13;fontFamily=Microsoft YaHei;fillColor=#cee3ed;strokeColor=#005e8a;" vertex="1" parent="1">
+          <mxGeometry x="185" y="38" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="base" value="&lt;b style=&quot;font-size:15px;color:#21313b&quot;&gt;底图 G₀&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#53616a&quot;&gt;近邻 + 子目录提名&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;color:#005e8a&quot;&gt;x: [p, y, b]&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacing=0;fontSize=13;fontFamily=Microsoft YaHei;fillColor=#eef2f4;strokeColor=#b0bcc4;" vertex="1" parent="1">
+          <mxGeometry x="356" y="38" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="csr" value="&lt;b style=&quot;font-size:15px;color:#21313b&quot;&gt;见证换边 → CSR&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#53616a&quot;&gt;保留 x → p → y&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;color:#005e8a&quot;&gt;x: [p, z, b]&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacing=0;fontSize=13;fontFamily=Microsoft YaHei;fillColor=#cee3ed;strokeColor=#005e8a;" vertex="1" parent="1">
+          <mxGeometry x="527" y="38" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="query" value="&lt;b style=&quot;font-size:15px;color:#21313b&quot;&gt;递归查 A&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#53616a&quot;&gt;q = (6,2), k = 2&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;color:#005e8a&quot;&gt;递归标志 r = 1&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacing=0;fontSize=13;fontFamily=Microsoft YaHei;fillColor=#eef2f4;strokeColor=#b0bcc4;" vertex="1" parent="1">
+          <mxGeometry x="14" y="178" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="&lt;b style=&quot;font-size:15px;color:#21313b&quot;&gt;解析作用域&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#53616a&quot;&gt;掩码 1 1 1 1 0&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;color:#005e8a&quot;&gt;本例起点 x&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacing=0;fontSize=13;fontFamily=Microsoft YaHei;fillColor=#eef2f4;strokeColor=#b0bcc4;" vertex="1" parent="1">
+          <mxGeometry x="185" y="178" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="search" value="&lt;b style=&quot;font-size:15px;color:#21313b&quot;&gt;作用域内束搜索&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#53616a&quot;&gt;跳过 b · 展开 p&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;color:#005e8a&quot;&gt;导航束 B = 2&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacing=0;fontSize=13;fontFamily=Microsoft YaHei;fillColor=#eef2f4;strokeColor=#b0bcc4;" vertex="1" parent="1">
+          <mxGeometry x="356" y="178" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="answer" value="&lt;b style=&quot;font-size:15px;color:#21313b&quot;&gt;结果堆&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#53616a&quot;&gt;z:2       y:4&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;color:#005e8a&quot;&gt;合法 Top-2&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacing=0;fontSize=13;fontFamily=Microsoft YaHei;fillColor=#cee3ed;strokeColor=#005e8a;" vertex="1" parent="1">
+          <mxGeometry x="527" y="178" width="155" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="offline" value="(a) 离线 · 按快照构建" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontColor=#21313b;fontSize=16;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="14" y="6" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="online" value="(b) 在线 · 单次查询" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontColor=#21313b;fontSize=16;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="14" y="146" width="200" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

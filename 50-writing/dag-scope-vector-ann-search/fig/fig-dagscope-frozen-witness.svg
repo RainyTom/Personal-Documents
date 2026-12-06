@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="45.514mm" viewBox="0 0 700 177" role="img" aria-label="Witness-constrained degree-preserving edge substitution"><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#43515a"/></marker></defs><g font-family="Arial, Microsoft YaHei, sans-serif">
+<text x="18" y="24" font-size="16" font-weight="bold" text-anchor="start" fill="#243541">(a) Two frozen edges</text>
+<text x="370" y="24" font-size="16" font-weight="bold" text-anchor="start" fill="#243541">(b) One slot exchanged</text>
+<circle cx="40" cy="105" r="13" fill="white" stroke="#243541"/>
+<text x="40" y="110" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">x</text>
+<circle cx="159" cy="62" r="13" fill="white" stroke="#243541"/>
+<text x="159" y="67" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">p</text>
+<circle cx="278" cy="105" r="13" fill="white" stroke="#243541"/>
+<text x="278" y="110" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">y</text>
+<circle cx="159" cy="148" r="13" fill="white" stroke="#243541"/>
+<text x="159" y="153" font-size="16" font-weight="bold" text-anchor="middle" fill="#243541">z</text>
+<path d="M54,99 L145,68" fill="none" stroke="#0072a4" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M173,68 L263,99" fill="none" stroke="#0072a4" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M54,105 L263,105" fill="none" stroke="#243541" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M145,144 L54,111" fill="none" stroke="#243541" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M54,119 L147,152" fill="none" stroke="#b04e10" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<text x="99" y="71" font-size="13" font-weight="normal" text-anchor="middle" fill="#243541">10</text>
+<text x="225" y="71" font-size="13" font-weight="normal" text-anchor="middle" fill="#243541">34</text>
+<text x="159" y="100" font-size="13" font-weight="normal" text-anchor="middle" fill="#243541">36</text>
+<text x="99" y="157" font-size="13" font-weight="normal" text-anchor="middle" fill="#243541">26</text>
+<rect x="433" y="62" width="57" height="35" rx="3" fill="#e2eaf0" stroke="#c5ced4"/>
+<text x="461" y="85" font-size="17" font-weight="bold" text-anchor="middle" fill="#243541">p</text>
+<text x="461" y="52" font-size="13" font-weight="normal" text-anchor="middle" fill="#243541">0</text>
+<rect x="505" y="62" width="57" height="35" rx="3" fill="#f2d9c9" stroke="#c5ced4"/>
+<text x="533" y="85" font-size="17" font-weight="bold" text-anchor="middle" fill="#243541">y</text>
+<text x="533" y="52" font-size="13" font-weight="normal" text-anchor="middle" fill="#243541">1</text>
+<rect x="577" y="62" width="57" height="35" rx="3" fill="#e2eaf0" stroke="#c5ced4"/>
+<text x="605" y="85" font-size="17" font-weight="bold" text-anchor="middle" fill="#243541">b</text>
+<text x="605" y="52" font-size="13" font-weight="normal" text-anchor="middle" fill="#243541">2</text>
+<text x="394" y="85" font-size="17" font-weight="bold" text-anchor="middle" fill="#243541">G₀</text>
+<rect x="433" y="115" width="57" height="35" rx="3" fill="#e2eaf0" stroke="#c5ced4"/>
+<text x="461" y="138" font-size="17" font-weight="bold" text-anchor="middle" fill="#243541">p</text>
+<rect x="505" y="115" width="57" height="35" rx="3" fill="#f2d9c9" stroke="#c5ced4"/>
+<text x="533" y="138" font-size="17" font-weight="bold" text-anchor="middle" fill="#243541">z</text>
+<rect x="577" y="115" width="57" height="35" rx="3" fill="#e2eaf0" stroke="#c5ced4"/>
+<text x="605" y="138" font-size="17" font-weight="bold" text-anchor="middle" fill="#243541">b</text>
+<text x="394" y="138" font-size="17" font-weight="bold" text-anchor="middle" fill="#243541">G₁</text>
+</g></svg>
