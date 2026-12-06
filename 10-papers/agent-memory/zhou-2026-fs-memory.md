@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-20
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Filesystem-Based Memory for LLM Agents: Organization, Evolution, and Sustainability ｜ 基于文件系统的LLM代理内存：组织、演变与可持续性"
 authors: [Zhou, Yu, Wei, Wu, Ouyang, Jiao, Pan, McAuley, Zhang, Yu, Han]
 year: 2026
@@ -23,6 +23,13 @@ tags: [paper, use/agent-memory, ann/eval, venue/arxiv]
 **发表：** arXiv preprint（cs.CL），v1 2026-07-29；未正式发表 ｜ **arXiv：** 2607.26637 ｜ **代码：** 无（附录 A 逐字给出全部 prompt）
 
 UIUC/UCSD/UCMerced/Adobe/TAMU 的系统性测量论文：把「agent 自己读写一棵 markdown 目录树」这个工业默认，第一次当成研究对象拆开量。59 页，含完整 prompt 附录。
+
+## 论文定位
+
+- **一句话：** 分别测量谁负责组织、组织时保留什么，以及搜索者是否从目录结构获益。
+- **学术价值：** 将记忆构建、在线查询和答题质量纳入同一实验矩阵。
+- **工业价值：** 为 Markdown 记忆库提供成本拆账方式；是否继续整理，应看查询量及证据是否容易在整理中丢失。
+- **直觉类比：** 图书馆的目录可能让找书更便宜，但把原文改写成摘要也可能删掉解题线索。
 
 ## 一句话结论（我的判断）
 
@@ -136,3 +143,23 @@ UIUC/UCSD/UCMerced/Adobe/TAMU 的系统性测量论文：把「agent 自己读�
 - 项目：[[vector-index-frontier]]
 - 概念：[[filesystem-agent-memory]]、[[directory-scope-filtering]]
 - 外部解读：tonybai 的《AI智能体的记忆……五个反直觉答案》（2026-08-05）即本文的中文导读，其「五个反直觉答案」对应本文 RQ1–RQ5；该页在本机网络下超时，未取到原文，仅据标题与检索片段记录。
+
+## 术语词典
+
+- **Verbatim dump：** 原样存放源会话文件。
+- **Reorg. (preserve)：** 移动和重组，不将原内容改写成摘要。
+- **Attribution support：** 对答案引用证据支持程度的评价，与答案正确性不同。
+
+## 批判性评估
+
+**我的判断：**
+
+- **假设：** [推断] 只在读者能从布局利用有效提示、且材料没有被误删时，整理可能换来质量收益。
+- **实验：** PersonaMem 按选项精确匹配，LoCoMo 的评审复测显示小差距有评审波动（Table 1 注）。
+- **边界：** 查询成本依赖模型、缓存价格、文件工具和任务，不可直接移作生产报价。
+- **后续工作：** [推断] 用相同答案目标比较分层检索与纯向量检索，并单独追踪因策展被遗漏的证据。
+
+## 参考资料
+
+- [论文页面](https://arxiv.org/abs/2607.26637) · [原文 PDF](../../11-papers-pdf/agent-memory/zhou-2026-fs-memory.pdf)
+- §§3–4；Tables 1–3（正确性、在线搜索与建库）；Table 5（技能场景）。

@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-05
 title: "RNSG: A Range-Aware Graph Index for Efficient Range-Filtered Approximate Nearest Neighbor Search ｜ RNSG：一种用于高效范围过滤近似最近邻搜索的范围感知图索引"
 authors: [Zou, Yin, Li, Qin, Dai, Wang]
 year: 2026
@@ -19,6 +19,13 @@ tags: [paper, ann/filtered]
 ---
 
 # zou-2026-rnsg
+
+## 论文定位
+
+- **一句话：** 把属性的区间顺序写入图剪枝规则，使范围过滤无需依赖多张专图。
+- **学术价值：** RRNG 的结构遗传性解释为什么理想图可由全局图直接诱导，而不是把实验现象误当成保证。
+- **工业价值：** 为单数值轴的高频范围检索提供节省图存储、简化查询路径的选项。
+- **直觉类比：** 只有当一条绕路的中转站本来就在两端所在的区段之间，才能放心撤掉直达线。
 
 ## claim（作者主张）
 
@@ -54,3 +61,20 @@ RNSG 是 range-filtered ANN 里"单图 + 结构遗传"的当前最强代表，**
 - 项目：[[vector-index-frontier]]
 - 概念：[[filtered-vector-search]]、[[directory-scope-filtering]]
 - 论文：[[xu-2024-irangegraph]]（段树分层替代方案）、[[wang-2026-directory-aware]]（被复现对象）
+
+## 术语词典
+
+|术语|本文用途|
+|---|---|
+|RRNG|带属性顺序约束的理论相对邻域图|
+|范围诱导子图|只保留区间内节点及两端都在区间内的边|
+|结构遗传性|理想图的范围诱导子图仍满足同种 RRNG 构造|
+
+## 批判性评估
+
+**假设：** 单属性全序，查询为连续区间。**实验：** 图 5 的选择率与图 6 的构建成本应联读；相同 recall 点是公平比较的必要条件。**边界：** 理论性质属于 RRNG，不自动转移到有限候选、限出度的 RNSG；任意集合不一定保留剪枝见证。**后续工作：** 直接测近似图的范围可达性与召回失败，并考察插入、删除是否能低成本维护见证。
+
+## 参考资料
+
+- [本地原文](../../11-papers-pdf/vector-search/filtered-search/range/zou-2026-rnsg.pdf)：引言、§3–5、图 5–8。
+- [RNSG 实现](https://github.com/fallleaves01/R-NSG)

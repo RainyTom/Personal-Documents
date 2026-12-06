@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-20
-updated: 2026-12-01
+updated: 2026-12-05
 title: "IGP: Efficient Multi-Vector Retrieval via Proximity Graph Index ｜ IGP：基于邻近图索引的高效多向量检索"
 authors: [Bian, Yiu, Tang]
 year: 2025
@@ -23,6 +23,10 @@ tags: [paper, ann/multivector, ann/index, venue/sigir]
 **发表：** SIGIR '25（Padua, Italy），10 页 ｜ **DOI：** 10.1145/3726302.3730004 ｜ **代码：** [DBGroup-SUSTech/multi-vector-retrieval](https://github.com/DBGroup-SUSTech/multi-vector-retrieval)（HTTP 200）
 
 多向量检索（ColBERTv2 / MaxSim）的**候选生成**侧工作。核心不是新索引，而是把 PLAID 的「一次算 K×m 交互矩阵、再截断」换成「按查询向量逐个增量取最近的质心，每见到一个文档的向量就累加一次（且只累加一次）」，从而把候选数压到百级。
+
+## 论文定位
+
+**一句话：** IGP 给每个查询 token 一个可继续请求下一近邻的游标，在质心近邻图上按需扩张，并按命中结果组织文档候选。**学术价值：** 将逐 token 检索建模为可暂停、可重用状态的增量原语。**工业价值：** 优先优化昂贵的候选生成和重排，而不必替换现有文档表示。**直觉类比：** 每个关键词有一叠按相似度排列的索引卡，轮流翻卡，不先把所有卡摊开。
 
 ## 一句话结论（我的判断）
 
@@ -100,3 +104,20 @@ tags: [paper, ann/multivector, ann/index, venue/sigir]
 - 后续工作：[[lu-2026-simq]]（把质心图从 ~10⁵ 级扩到 ~10⁷ 级，用逐 token 图搜替换 IGP 的增量取质心）、[[kim-2026-racorn]]（同为图遍历+预算控制，但对象是 filtered ANN）
 - 项目：[[vector-index-frontier]]
 - 备注：SIMQ 论文把 IGP 当基线（其实现是 PLAID 式残差 + 质心 HNSW + 残差解码精排）；两者机器/线程/指标口径不同（EPYC 9T24 16 线程 vs Xeon 5318Y 单线程），数字**不可直接对比**。
+
+## 术语词典
+
+- **Next-similar fetch：** 对固定查询向量连续获取更靠后的近邻的状态化原语。
+- **倒排表：** 质心到量化成员及其所属文档的映射。
+- **Refinement：** 对已经入池的文档用更高保真的分数排序。
+
+## 批判性评估
+
+- **假设：** 查询与文档可在同一向量空间做内积，最终按 MaxSim 排序，不适用于动态多字段加权或硬过滤语义。
+- **实验：** 单点 MRR/NDCG 的接近不等于精确 MaxSim top-k 重合；复验应并列报告两类真值。
+- **边界：** 共享质心可能让一次 probe 展开大量文档；图遍历与量化可能改变首次命中顺序。索引不是加密层。
+- **后续工作：** 对长查询、罕见 token 与 posting list 偏斜分桶，报告每轮新候选及尾延迟。
+
+## 参考资料
+
+- [归档 PDF](../../11-papers-pdf/multivector/bian-2025-igp.pdf)，§4–5；[作者实现](https://github.com/DBGroup-SUSTech/multi-vector-retrieval)。

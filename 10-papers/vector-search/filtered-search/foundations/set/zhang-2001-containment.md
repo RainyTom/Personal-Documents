@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "On Supporting Containment Queries in Relational Database Management Systems ｜ 关系型数据库管理系统中支持包含查询"
 authors: ["Chun Zhang","Jeffrey Naughton","David DeWitt","Qiong Luo","Guy Lohman"]
 year: 2001
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered","venue/sigmod"]
 # On Supporting Containment Queries in Relational Database Management Systems
 
 **阅读范围：** 摘要、§2.1–2.3（PDF pp.2–4）、§3.1–3.3（PDF pp.4–6）；只提取已读内容，不表示通读全文。。
+
+## 论文定位
+
+- **一句话：** 对同一 XML 包含谓词，比较按文档位置合并倒排表和在关系库中执行结构连接。
+- **学术价值：** 将谓词语义与物理执行路径分开，再用连接算法与缓存行为解释差异（§2–3）。
+- **工业价值：** 为已有关系库评估是否值得引入专用结构算子，而不是先假定要另建全文引擎。
+- **直觉类比：** 先按书册和起止页找某词落在哪章；把目录和词表排好后双路走，或每到一章便去词索引定位一次。
 
 ## claim
 
@@ -55,3 +62,20 @@ tags: ["paper","ann/filtered","venue/sigmod"]
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.1145/375663.375722)。
+
+## 术语词典
+
+| 术语 | 本文含义 |
+|---|---|
+| Containment | 同一文档中的嵌套出现关系 |
+| Direct containment | 带直接结构层级约束的包含 |
+| MPMGJN | 利用两个有序位置列表执行包含连接的算法 |
+
+## 批判性评估
+
+**我的判断：** 假设是可用嵌套区间描述的 XML 结构；实验验证的是当时平台上的 SQL 和倒排执行。普通包含不代表属性继承、多父 DAG 或冲突处理。后续实验应分别改变同一文档内的匹配密度与跨文档分布，观察计划选择是否稳健。
+
+## 参考资料
+
+- [本地原文 PDF](../../11-papers-pdf/vector-search/filtered-search/foundations/set/zhang-2001-containment.pdf) · [公开原文](https://research.cs.wisc.edu/niagara/papers/ZND+01.pdf)
+- [正式出版入口](https://doi.org/10.1145/375663.375722)

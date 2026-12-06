@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "ORDPATHs: Insert-Friendly XML Node Labels ｜ ORDPATHs：插入友好XML节点标签"
 authors: ["Patrick O'Neil","Elizabeth O'Neil","Shankar Pal","Istvan Cseri","Gideon Schaller","Nigel Westbury"]
 year: 2004
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered","ann/dynamic","venue/sigmod"]
 # ORDPATHs: Insert-Friendly XML Node Labels
 
 **阅读范围：** 摘要、§2–3.5（PDF pp.1–5）、§4–7（PDF pp.5–6）；重点是插入、祖先查询、标签长度与边界，不复算实验数字。。
+
+## 论文定位
+
+- **一句话：** 用可扩展的路径标签同时表达 XML 文档序和树祖先关系，插入不需重标既有节点。
+- **学术价值：** 将局部标号的插入自由度与可排序的二进制表示结合（§2–3）。
+- **工业价值：** 便于把动态树结构放进支持有序范围访问的关系索引；摘要中 SQL Server 实现是当时的报告，不是现行版本承诺。
+- **直觉类比：** 档案目录在相邻编号之间另加细分号，不必重印已有档案标签。
 
 ## claim
 
@@ -55,3 +62,20 @@ tags: ["paper","ann/filtered","ann/dynamic","venue/sigmod"]
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.1145/1007568.1007686)。
+
+## 术语词典
+
+| 术语 | 本文含义 |
+|---|---|
+| Document order | XML 节点在文档中的线性顺序 |
+| Caret | 为中间插入扩展标签、但不增加树深的分量 |
+| GRDESC | 给出后代有序扫描上界的原语 |
+
+## 批判性评估
+
+**我的判断：** 标签针对有序树，移动整个子树与插入新节点不同，DAG 多父也没有单一路径前缀。§4–7 的长度讨论和实验不是所有插入历史的存储上界。后续应把深树、高扇出和同缝反复插入分开，检验标签增长对页密度与子树扫描的影响。
+
+## 参考资料
+
+- [本地原文 PDF](../../11-papers-pdf/vector-search/filtered-search/foundations/set/oneil-2004-ordpath.pdf) · [公开原文](https://www.cs.umb.edu/~poneil/ordpath.pdf)
+- [正式出版入口](https://doi.org/10.1145/1007568.1007686)

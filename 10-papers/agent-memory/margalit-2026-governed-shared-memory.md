@@ -2,7 +2,7 @@
 type: paper
 status: inbox
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-05
 title: Governed Shared Memory for Multi-Agent LLM Systems ｜ 面向多智能体大语言模型系统的受治理共享记忆
 authors:
   - Yanki Margalit
@@ -37,6 +37,13 @@ tags:
 | PDF | [本地 PDF](../../11-papers-pdf/agent-memory/margalit-2026-governed-shared-memory.pdf) · [中文机器译本](../../11-papers-pdf/agent-memory/margalit-2026-governed-shared-memory-cn.pdf) · [arXiv v1 PDF](https://arxiv.org/pdf/2606.24535v1) |
 | 代码 / 数据 | [caura-ai/argusfleet](https://github.com/caura-ai/argusfleet) 是评测工具仓库，不是 MemClaw 服务端源码。论文 §6.2 给出运行记录 commit `2c55bb5`。 |
 | 阅读日期 | 2026-11-30 |
+
+## 论文定位
+
+- **一句话：** 把跨 agent 记忆看作受策略控制的分布式状态，并在生产接口上检验。
+- **学术价值：** 把发现、访问、传播、替代与来源还原拆成可独立测量的性质。
+- **工业价值：** 实测暴露了接口间策略不一致及写入流水线的次序问题（§§8–9）。
+- **直觉类比：** 档案室不在目录里展示文件，并不代表所有借阅窗口都执行同样的规则。
 
 ## Claim：记忆从相关文本变成共享运行状态
 
@@ -90,3 +97,23 @@ tags:
 这是同团队对单个生产服务、单租户合成负载的自评，没有长上下文或其他记忆服务的对照，不能据此比较效果。租户内暴露与跨租户隔离不是一回事；后者未做独立多租户测量。已修复的历史范围缺口依赖作者当时的观察，不能在现网回放，修复后的结论来自后续样本。supersession 实验确认了行状态变更，但不足以完整刻画各读者停止读到旧版本所需的时间；strong 模式的可见性样本也不能推出高负载或跨区域一致性（[§10](https://arxiv.org/html/2606.24535v1#S10)）。
 
 **我的判断：** [推断] 在 [[filesystem-agent-memory]] 与 [[vector-index-frontier]] 的课题里，可以把这个治理问题具体化成「对指定 agent，在指定目录版本上，只对可达、已授权且未被替代的记录做 top-$k$」。多 agent 版本化目录 DAG、分支合并和受限 top-$k$ 是我们的延伸，不是 MemClaw 的已测贡献。评测时分别记录越权或读到旧版的正确性错误，以及合法候选没有进入 top-$k$ 的召回错误；排序结果不能替代授权或版本一致性的证据。
+
+## 术语词典
+
+- **Scope：** 由身份、所属群组及策略确定的可见范围。
+- **Supersession：** 保留旧事实踪迹，同时标明其已被替代。
+- **Write-to-visible：** 从写入到合规读者能够观察到事实的时间。
+
+## 批判性评估
+
+**我的判断：**
+
+- **假设：** [推断] 面向下游的记忆事实需要稳定的来源身份和可声明的传播边界。
+- **实验：** 这是一项单服务测量，不是与其他系统的横向基准；不同探针不能互代。
+- **边界：** 未观察到传播越界只描述测试条件，不能证明所有部署和读写模式安全。
+- **后续工作：** [推断] 对同一组更正前后状态同时验证版本可见性、授权一致性和索引及时性。
+
+## 参考资料
+
+- [论文页面](https://arxiv.org/abs/2606.24535v1) · [原文 PDF](../../11-papers-pdf/agent-memory/margalit-2026-governed-shared-memory.pdf)
+- §§4–9；Tables 2–3、Figs. 4、6；[ArgusFleet](https://github.com/caura-ai/argusfleet)。

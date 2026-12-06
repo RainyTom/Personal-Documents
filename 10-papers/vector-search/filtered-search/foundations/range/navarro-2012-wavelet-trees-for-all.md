@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Wavelet Trees for All ｜ 适用于所有的小波树"
 authors: ["Gonzalo Navarro"]
 year: 2012
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered"]
 # Wavelet Trees for All
 
 **阅读范围：** 作者公开稿：Abstract、§2 Data Structure、§4 Sequences, Reorderings, or Point Grids?；重点为 PDF pp.10–11 的二维范围 counting/reporting。。
+
+## 论文定位
+
+- **一句话：** Navarro 综述 Wavelet Tree 如何同时编码序列、重排与点网格，让二维范围查询可归约为区间下传（摘要、§2、§4）。
+- **学术价值：** 把看似不同的问题还原到有序值域划分与位置映射，厘清何处需要秩、选择与压缩。
+- **工业价值：** [推断] 可作为偏静态有序元数据的精确范围过滤基线，尤其适合先计数再决定是否物化候选。
+- **直觉类比：** 把按时间排好的卡片按价格档次稳定分盒；原本连续的一段在各个盒子里仍是连续的一段。
 
 ## claim
 
@@ -56,3 +63,20 @@ wavelet tree 可被视为序列、重排或点网格的表示；其空间可适�
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://link.springer.com/chapter/10.1007/978-3-642-31265-6_2)。
+
+## 术语词典
+
+| 术语 | 含义 |
+|---|---|
+| rank | 数出某位置前缀中出现的指定符号数 |
+| select | 找到某符号第若干次出现的位置 |
+| Counting | 只返回命中点数 |
+| Reporting | 枚举实际命中点 |
+
+## 批判性评估
+
+**我的判断：** 几何视图依靠坐标秩映射，重复坐标及原坐标恢复要有额外约定。综述所述压缩和操作复杂度不说明现代缓存行为或频繁写入代价。后续应把目录调整造成的重排成本，与静态快照的内存和查询时间分开测量。
+
+## 参考资料
+
+- [作者公开稿](https://users.dcc.uchile.cl/~gnavarro/ps/cpm12.pdf)：§2–4，尤其作者稿 pp. 10–11 的点网格解释。

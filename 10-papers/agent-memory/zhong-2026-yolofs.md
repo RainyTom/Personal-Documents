@@ -2,7 +2,7 @@
 type: paper
 status: inbox
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems ｜ 别让AI代理自动处理你的文件：代理原生文件系统中的信息与控制"
 authors:
   - Shawn Wanxiang Zhong
@@ -28,6 +28,13 @@ tags:
 ---
 
 # YoloFS: Information and Control in Agent-Native Filesystems
+
+## 论文定位
+
+- **一句话：** 把变更观察、回退和访问把关放进文件系统，而不是只让模型或 harness 解释命令。
+- **学术价值：** 用事故报告与受控任务把安全问题拆成信息缺口和控制缺口。
+- **工业价值：** 本地编码 agent 可把用户介入集中到敏感访问和最终提交；常规任务的交互实验见 Table 5。
+- **直觉类比：** 不是每按一下键都请人签字，而是让操作先落到可审阅的工作副本。
 
 ## claim｜让审批针对实际影响，而不是命令字符串
 
@@ -67,3 +74,23 @@ YoloFS 把两种决定放在不同时间：**可逆修改先在隔离视图里�
 [本地 PDF](../../11-papers-pdf/agent-memory/zhong-2026-yolofs.pdf) · [arXiv v4 PDF](https://arxiv.org/pdf/2604.13536v4) · [v4 正文](https://arxiv.org/html/2604.13536v4) · [SOSP 2026 DOI](https://doi.org/10.1145/3830418.3843858) · [作者仓库](https://github.com/YoloFS/YoloFS)。PDF SHA-256：`c71efeb22266ecfaf98c32c73165fdf6ef3db795776bb6d4c32e6c426e36b2c6`。依据 v4 的 §§1–8 和上述表图，未运行实现或复现实验。
 
 [中文机器译本 PDF](../../11-papers-pdf/agent-memory/zhong-2026-yolofs-cn.pdf)。
+
+## 术语词典
+
+- **Staging：** 变更先留在会话视图，提交前不写回基础状态。
+- **Travel：** 移动到命令边界的快照以检查或继续。
+- **Progressive permission：** 按运行时实际访问调整路径授权。
+
+## 批判性评估
+
+**我的判断：**
+
+- **假设：** [推断] 收益首先取决于关键访问是否经过该文件系统。
+- **实验：** 任务基准的用户交互次数不是部署中真实的审查负担；公开报告也无代表性抽样保证。
+- **边界：** 论文聚焦本地文件系统，不覆盖外部服务的副作用。
+- **后续工作：** [推断] 用符合相同任务成功标准的真实编辑会话，单独观察文件安全、隐含人工审核成本与跨工具一致性。
+
+## 参考资料
+
+- [论文页面](https://arxiv.org/abs/2604.13536v4) · [原文 PDF](../../11-papers-pdf/agent-memory/zhong-2026-yolofs.pdf)
+- §3–6；Table 2、Tables 4–5、Figs. 6–10；[YoloFS 实现](https://github.com/YoloFS/YoloFS)。

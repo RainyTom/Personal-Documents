@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization ｜ Cedar：一种用于表达性、快速、安全且可分析授权的新语言"
 authors: ["Joseph W. Cutler","Craig Disselkoen","Aaron Eline","Shaobo He","Kyle Headley","Michael Hicks","Kesha Hietala","Eleftherios Ioannidis","John Kastner","Anwar Mamat","Darin McAdams","Matt McCutchen","Neha Rungta","Emina Torlak","Andrew M. Wells"]
 year: 2024
@@ -21,6 +21,13 @@ tags: ["paper","ann/access-control","ann/filtered"]
 # Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization
 
 **阅读范围：** Abstract；先看 arXiv LaTeX 目录，再读 §2.2、§2.4、§3.3、§3.5；正式发表 PDF 前两页核验元数据。。
+
+## 论文定位
+
+- **一句话：** Cedar 把授权决策从应用代码移到专用策略语言，并用类型验证与形式分析约束优化行为（摘要、§3–4）。
+- **学术价值：** 区分运行时策略求值、类型验证和静态逻辑分析，给出可验证的各层契约。
+- **工业价值：** [推断] 可把不同服务的授权规则统一写成可测试的配置，同时保留独立的应用数据层。
+- **直觉类比：** 门卫先挑出可能适用的条例，再按统一规则判定；挑条例的过程不能漏掉任何能改变结论的条款。
 
 ## claim
 
@@ -55,3 +62,20 @@ entity store 把 principal/resource/action 表示为带属性和父实体的实�
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]、[[rbac-vector-search]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.1145/3649835)。
+
+## 术语词典
+
+| 术语 | 含义 |
+|---|---|
+| Entity store | 包含实体属性及层级关系的数据 |
+| Policy slicing | 依请求裁掉不可能命中的策略 |
+| Schema | 用于验证实体类型、动作及相关属性结构的约束 |
+| SMT | 在背景理论上判定逻辑式可满足性的技术 |
+
+## 批判性评估
+
+**我的判断：** 形式保证以前提正确的请求、实体数据与策略为基础。§5 的授权微基准不覆盖外部数据库、撤销传播或索引一致性。切片有效性还取决于策略范围和实体祖先关系。后续应在实体与策略同时更新时验证版本传播，并审计应用是否正确处理求值诊断。
+
+## 参考资料
+
+- [公开预印本](https://arxiv.org/abs/2403.04651)；正式版 §2.2、§3.3–3.5、§4、§5 和图 14。

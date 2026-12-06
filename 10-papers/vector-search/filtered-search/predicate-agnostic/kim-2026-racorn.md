@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-19
-updated: 2026-12-01
+updated: 2026-12-05
 title: "RACORN: Robust Predicate-Agnostic Filtered Vector Search under Extreme Selectivity ｜ RACORN：极端选择率下的稳健谓词无关过滤向量搜索"
 authors: [Kim, Choe]
 year: 2026
@@ -23,6 +23,13 @@ tags: [paper, ann/filtered, ann/index, venue/arxiv]
 **发表：** arXiv preprint（cs.DB），v2 2026-11-06；未正式发表 ｜ **arXiv：** 2607.00768 ｜ **代码：** [naver/racorn](https://github.com/naver/racorn)（HTTP 200）
 
 Naver 的 filtered ANN 工作：**不建任何元数据索引**，只在已有的 pruned HNSW 上改「什么时候把不通过谓词的节点放进候选队列」，把 ACORN-1 在 <1% 选择性下的召回坍缩修回来。
+
+## 论文定位
+
+- **一句话：** RACORN 给 ACORN-1 加入有预算的回退，在合格邻域过稀时借用失配节点保持搜索推进。
+- **学术价值：** 把极窄谓词下的失败分解为候选扩展耗尽与收敛速度，而不只看整体吞吐。
+- **工业价值：** 可以评估在已有 HNSW 上改查询路径，避免为变化频繁的过滤条件重建图。
+- **直觉类比：** 不能在中转站下车，不等于列车不能经过它；允许有限中转才能到达分散的目标站。
 
 ## 一句话结论（我的判断）
 
@@ -132,3 +139,20 @@ Naver 的 filtered ANN 工作：**不建任何元数据索引**，只在已有�
 - 项目：[[vector-index-frontier]]
 - 概念：[[filtered-vector-search]]
 - 想法：（待提炼：把 ASF 的桥机制用到 SIMQ 的 cell 导航，在 n_c 不足时允许「非成员质心」参与导航但不计分）
+
+## 术语词典
+
+|术语|本文用途|
+|---|---|
+|ASF|合格扩展不足时启用的自适应搜索回退|
+|桥点|不通过过滤但可被扩展、不可返回的节点|
+|D100|等时实验中 HNSW 填满结果队列的参照时刻|
+
+## 批判性评估
+
+**假设：** 搜索允许读取失配节点，谓词只规定结果资格。**实验：** 同图比较能隔离遍历策略，但逐方案调参及 HNSW 的离散搜索宽度会影响目标召回交点。**边界：** [推断] 若权限约束连节点访问都禁止，不能把不入结果视为允许桥接。**后续工作：** 向不同类型的谓词施加不同求值延迟与局部聚集程度，检验预算策略是否稳定。
+
+## 参考资料
+
+- [本地原文](../../11-papers-pdf/vector-search/filtered-search/predicate-agnostic/kim-2026-racorn.pdf)：图 1–4、图 7–8、表 II。
+- [RACORN 实现](https://github.com/naver/racorn)

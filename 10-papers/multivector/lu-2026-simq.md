@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-19
-updated: 2026-12-01
+updated: 2026-12-05
 title: "SIMQ: A Single Graph-based Index for Multi-Vector Query ｜ SIMQ：一种用于多向量查询的单图索引"
 authors: [Lu, Jin, Zhong, Cheng, Wang, Li, Chen, Chen, Xi, Shen]
 year: 2026
@@ -23,6 +23,10 @@ tags: [paper, ann/multivector, ann/index, venue/arxiv]
 **发表：** arXiv preprint（cs.IR），v1 2026-11-17；未正式发表 ｜ **arXiv：** 2611.22079 ｜ **代码：** 无（称已并入 Ant Group VSAG）
 
 同济 + 蚂蚁（VSAG）的 CPU 多向量检索框架。核心：把 PLAID 的「质心—查询交互矩阵」换成「质心图逐 token 图搜」，从而把质心数从 ~10⁵ 放大到 ~10⁷。
+
+## 论文定位
+
+**一句话：** SIMQ 用一张质心图为多个查询 token 提供近邻候选，避免物化全量质心与 token 的交互矩阵。**学术价值：** 把数据感知划分和逐 token 导航组合成可独立分析的检索阶段。**工业价值：** 给 CPU-only 构建及复用单向量图后端提供一个方案，代价是索引和 posting 表。**直觉类比：** 每个关键词去同一张地图找自己的附近区域，不需要先量遍所有站点。
 
 ## 一句话结论（我的判断）
 
@@ -107,3 +111,20 @@ SIMQ+（§V，Alg. 3）：去掉 per-token 近似分数截断，改为**命中�
 - 项目：[[vector-index-frontier]]
 - 概念：[[multi-vector-retrieval]]
 - 想法：（待提炼：cnt 打分 vs 内积打分的同索引消融）
+
+## 术语词典
+
+- **PAG：** 采样、图引导分配和局部拆分构成的数据感知划分方案。
+- **质心交互矩阵：** 逐查询 token 对所有质心评分的中间矩阵。
+- **Recall@100@100：** 返回前 100 项对 MaxSim 前 100 名的覆盖（§VI-A）。
+
+## 批判性评估
+
+- **假设：** MaxSim 可按查询 token 分解，质心能代表同簇向量；理论还额外假设成功命中目标单元。
+- **实验：** Fig. 6 不提供逐 operating point 的表值；Table II 大语料上的 PLAID 质心训练不在同一 CPU 配置下完成。
+- **边界：** 省矩阵不代表省总内存；图、质心和倒排均占空间。索引无授权或隐私保证。
+- **后续工作：** 对齐精确参考与预算，补齐峰值内存、构建随机性、候选漏检和重排成本。
+
+## 参考资料
+
+- [归档 PDF](../../11-papers-pdf/multivector/lu-2026-simq.pdf)，§III–VI、Prop. IV.1、Table I–III、Fig. 6–9。

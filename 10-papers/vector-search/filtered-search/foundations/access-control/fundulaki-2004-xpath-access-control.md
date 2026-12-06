@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Specifying Access Control Policies for XML Documents with XPath ｜ 使用XPath 为 XML 文档指定访问控制策略"
 authors: ["Irini Fundulaki","Maarten Marx"]
 year: 2004
@@ -21,6 +21,13 @@ tags: ["paper","ann/access-control","ann/filtered"]
 # Specifying Access Control Policies for XML Documents with XPath
 
 **阅读范围：** 作者 PDF 局部阅读：Abstract、§1、§2.1–2.2.3；未读全部 §3 对照。
+
+## 论文定位
+
+- **一句话：** Fundulaki 与 Marx 把 XML 授权语义写成 XPath 过滤条件，让不同策略可在同一查询上对照（§1–3）。
+- **学术价值：** 将作用域、默认行为和冲突规则拆开，避免“节点继承权限”掩盖不同定义。
+- **工业价值：** [推断] 可用于维护结构化文档的独立判定 oracle，对照查询重写与执行结果。
+- **直觉类比：** 查询负责圈出档案，授权负责决定圈出的哪些条目能交给读者；能否交付还取决于章是盖在本页还是整册。
 
 ## claim
 
@@ -55,3 +62,20 @@ tags: ["paper","ann/access-control","ann/filtered"]
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]、[[rbac-vector-search]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.1145/990036.990046)；[来源 2](https://users.ics.forth.gr/~fundul/papers/FM-SACMAT04.pdf)。
+
+## 术语词典
+
+| 术语 | 含义 |
+|---|---|
+| XPath | 描述 XML 树内节点及其路径条件的语言 |
+| Local / recursive | 规则只作用于本地节点，或可沿树向后代传播 |
+| Default deny | 无有效允许时默认拒绝 |
+| Deny-overwrites | 对处于同一适用规则下的冲突让拒绝占优的策略 |
+
+## 批判性评估
+
+**我的判断：** 形式化依赖所选的 XPath 片段、树模型与优先级；规则库的策略意图仍需人工核对。正确过滤对照不说明黑盒延迟或并发撤销语义。后续可用同一有序树对照节点判定与查询完整结果，再分开评估多父与更新。
+
+## 参考资料
+
+- [作者版本](https://users.ics.forth.gr/~fundul/papers/FM-SACMAT04.pdf)：§2.2、§2.3、§3.3。

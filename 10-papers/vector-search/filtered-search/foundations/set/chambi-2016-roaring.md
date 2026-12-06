@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Better bitmap performance with Roaring bitmaps ｜ 使用Roaring位图提升位图性能"
 authors: ["Samy Chambi","Daniel Lemire","Owen Kaser","Robert Godin"]
 year: 2016
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered"]
 # Better bitmap performance with Roaring bitmaps
 
 **阅读范围：** arXiv v10 局部阅读（§1–4）；作者页与正式期刊信息已核对。
+
+## 论文定位
+
+- **一句话：** Roaring 把整数 ID 按高位分块，每个块根据局部基数用排序数组或稠密位图表示。
+- **学术价值：** 不依赖全局游程，把压缩表示、成员访问和集合操作纳入同一设计（§2–4）。
+- **工业价值：** 同一个元数据索引可容纳稀疏和密集 ID 区域，而无需全局选一种编码。
+- **直觉类比：** 按邮区建名册：住户少的邮区记门牌清单，住户密集的邮区用打勾表。
 
 ## claim
 
@@ -55,3 +62,20 @@ arXiv v10 §2–4 直接说明容器组织、成员访问和集合运算；正�
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.1002/spe.2325)；[来源 2](https://arxiv.org/html/1402.6407v10)；[来源 3](https://lemire.me/en/publication/arxiv14026407/)。
+
+## 术语词典
+
+| 术语 | 本文含义 |
+|---|---|
+| Array container | 按序保存块内置位位置 |
+| Bitmap container | 用块内索引直接定位 bit |
+| Cardinality | 集合或容器中置位元素数 |
+
+## 批判性评估
+
+**我的判断：** 论文测的是特定 Java 实现和内存数据，不能代表现代 CRoaring 的容器类型、SIMD 路径或分配行为。原文的精确容器运算也不规定跨结构可见性。后续对照应固定库版本、ID 顺序、输出模式，同时报告逻辑载荷和实占内存。
+
+## 参考资料
+
+- [本地原文 PDF](../../11-papers-pdf/vector-search/filtered-search/foundations/set/chambi-2016-roaring.pdf) · [公开原文](https://arxiv.org/html/1402.6407v10)
+- [正式出版入口](https://doi.org/10.1002/spe.2325)

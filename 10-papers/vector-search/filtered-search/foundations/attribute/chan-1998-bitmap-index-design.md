@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Bitmap Index Design and Evaluation ｜ 位图索引设计与评估"
 authors: ["Chee-Yong Chan","Yannis E. Ioannidis"]
 year: 1998
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered","venue/sigmod"]
 # Bitmap Index Design and Evaluation
 
 **阅读范围：** 已读公开全文中的 PDF pp.1–4：Abstract、§1、§2、§3；未核对后续实验表格。。
+
+## 论文定位
+
+- **一句话：** 作者把 Bitmap 索引的设计拆成属性值分解与分量编码，研究不同组合的时间—空间取舍（摘要、§2）。
+- **学术价值：** 给高基数属性的 Bitmap 索引提供可比较的设计空间，而非只比较有无位图。
+- **工业价值：** [推断] 可按数据分布与谓词组合选择精确候选基线，不为罕见查询类型盲目增加常驻位图。
+- **直觉类比：** 将编号拆成几个数位；每一位可以按“恰好等于”建名单，也可以按“不超过阈值”建名单。
 
 ## claim
 
@@ -56,3 +63,20 @@ tags: ["paper","ann/filtered","venue/sigmod"]
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.1145/276304.276336)。
+
+## 术语词典
+
+| 术语 | 含义 |
+|---|---|
+| Bitmap | 行位置到匹配状态的位向量 |
+| Value decomposition | 把高基数值拆成混合基数分量 |
+| Equality encoding | 位图表示分量等于指定值 |
+| Range encoding | 位图表示分量不超过指定阈值 |
+
+## 批判性评估
+
+**我的判断：** 论文以读为主的决策支持负载为背景，索引成本和硬件条件不能直接迁移到现代 ANN；均匀负载也不能代表长尾属性。后续应测实际属性相关性、压缩、脏行写入与快照维护，并对比直接枚举小候选集合。
+
+## 参考资料
+
+- [会议论文 PDF](https://cs.brown.edu/courses/csci2270/archives/2008/Papers/Indexing/ioannidis98.pdf)：§1–3、图 8–9。

@@ -2,7 +2,7 @@
 type: paper
 status: inbox
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-05
 title: A Graph-Native Bitemporal Memory Store for Conversational AI Agents ｜ 用于对话式AI代理的图原生双时间记忆存储
 authors:
   - Alp Niksarli
@@ -25,6 +25,13 @@ tags:
 ---
 
 # A Graph-Native Bitemporal Memory Store for Conversational AI Agents
+
+## 论文定位
+
+- **一句话：** 稳定的记忆身份连接多个双时态内容版本，当前与历史检索走不同 HNSW 索引。
+- **学术价值：** 把历史语义的正确性和有限候选的完整性分开验证。
+- **工业价值：** 适合讨论可纠正、可核对的对话记忆，历史范围越稀疏越需要检索诊断。
+- **直觉类比：** 账本同时写“这事何时成立”和“我们何时得知”，但目录抽样仍可能漏掉那一页。
 
 ## claim｜这篇论文的「回到过去」查什么？
 
@@ -71,3 +78,23 @@ tags:
 - **作者源码**：[一作作品页](https://alpniksarli.com/) 可核对 `alpnix` 账号；[仓库固定目录](https://github.com/alpnix/Mem0-Diligence/tree/c33c5659b782a1488534852120f99195d1dfd522/from_scratch) 的数据模型、两索引名、迁移函数、时间检索名、`10 × k` 及建边参数与论文 §§III–IV 对应。固定提交 `c33c5659b782a1488534852120f99195d1dfd522`（2026-05-15）早于预印本。可确认是作者公开的对应实现；论文没有给出实验所用 commit，**[未验证] 表 I 是否由此提交产生**。仓库根目录的 `benchmark.py` 与 `results/` 属于另一项 Mem0 组合推理评测，不冒充论文评测脚本（归档内根 README L5–10、L24–31、L64–66）。
 - **源码包**：[本地源码 ZIP](../../attachments/agent-memory-sources/bitemporal-memory/mem0-diligence-c33c5659b782-source.zip)。为避免拉取仓库附带的数据集，按固定 Git tree 单独下载 6 个原始 blob、按各自 Git blob SHA-1 核对后组包，不是 GitHub 全仓 ZIP。收录根 `README.md`、`bedrock_llm.py` 及 `from_scratch/{README.md,agent.py,requirements.txt,.env.example}`；ZIP SHA-256 `0ff4fe8206384ee6359671394c454116ca523eed813877ccc8af690c0715e65f`。已静态核读核心 `from_scratch/agent.py` 的 schema、迁移、CRUD、查询和工具参数，如上所引；未逐行审计聊天循环与外围文件。
 - **作者文档**：同目录 `from-scratch-readme.txt` 是[固定提交的原 README](https://github.com/alpnix/Mem0-Diligence/blob/c33c5659b782a1488534852120f99195d1dfd522/from_scratch/README.md) 原字节快照，SHA-256 `c1186d1cb7284d0efa82ead219fb14408e3694e53a7c88f8911a4b43932bfbea`；L7–35 解释版本，L39–56 解释检索路径。未下载数据集、未安装依赖、未启动服务、未运行源码或生成向量；所有指标均来自论文。
+
+## 术语词典
+
+- **Valid time：** 事实在外部世界成立的时间。
+- **Transaction time：** 系统在某时段将该版本视为已记录事实。
+- **Post-filter dilution：** 不合时态的版本占据有限候选位，压缩合规材料的召回空间。
+
+## 批判性评估
+
+**我的判断：**
+
+- **假设：** [推断] 版本时间的质量取决于上下游能否区分事件发生与获知事件。
+- **实验：** 抽样与答案词重叠判定适合作诊断，不足以支持对端到端任务的外推。
+- **边界：** 历史检索不等于按历史重建目录拓扑或关系视图；本评测主要摄入用户发言。
+- **后续工作：** [推断] 在跨度、更新频度及选择性正交变化的工作负载上，与精确范围过滤做同口径比较。
+
+## 参考资料
+
+- [论文页面](https://arxiv.org/abs/2607.26520v1) · [原文 PDF](../../11-papers-pdf/agent-memory/niksarli-2026-bitemporal-memory.pdf)
+- 双时间版本与检索策略小节；LongMemEval 实验、Table I 及时间推理误差分析。

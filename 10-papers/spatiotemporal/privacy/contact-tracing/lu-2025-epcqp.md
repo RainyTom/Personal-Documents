@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Privacy-Preserving Contact Query Processing Over Trajectory Data in Mobile Cloud Computing ｜ 移动云计算中轨迹数据上的隐私保护查询处理"
 authors: [Qu Lu, Hua Dai, Pengyue Li, Shuyan Wan, Geng Yang, Yang Xiang, Fu Xiao]
 year: 2025
@@ -21,6 +21,10 @@ tags: [paper, spatiotemporal/privacy/contact-tracing, method/secure-encoding]
 # EPCQP：投影编码与密态接触查询
 
 所属项目：[[jmf-trajectory-matching]]。关联：[[li-2023-contactguard]]、[[jiang-2026-ibftm]]。
+
+## 论文定位
+
+**一句话：** PCQP 将距离判定变成投影编码匹配；EPCQP 加入区域放大与索引，目标是更快、更准确地找到持续接触。**学术价值：** 把近似几何与连续窗口识别拆开。**工业价值：** 为不愿向云公开原始位置的外包查询提供一个可评估的设计。**直觉类比：** 用几张不同方向的方格图判断两人是否一路同行，而不是偶然擦肩。
 
 ## claim
 
@@ -53,3 +57,20 @@ tags: [paper, spatiotemporal/privacy/contact-tracing, method/secure-encoding]
 
 - 归档 PDF：见 frontmatter 的 pdf。
 - MinerU 文本：[full.md](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/202611-jmf-experiments/paper/mineru/EPCQP/full.md)，§I、§VI–VIII；实验设置见行 576–603。
+
+## 术语词典
+
+- **HTG-index：** HashTree Group index，按投影编码组织可匹配记录。
+- **放大因子：** 扩大编码对应的几何区域，权衡漏判与误判。
+- **访问模式：** 查询命中或返回了哪些加密轨迹标识；并非仅指坐标内容。
+
+## 批判性评估
+
+- **假设：** 输入已对时、云遵守协议、受信机构按模型运作。窗口用采样点数定义，非恒定采样间隔下不能直接解释为同等物理时长。
+- **实验：** 分别报告点与事件的错误才能定位几何近似、窗口累积哪一环更关键；原论文的指标不是 ContactGuard 原版的用户级分类指标。
+- **边界：** 持续接触是离散轨迹上的业务谓词，不是证明连续实时接触；加密编码不隐藏全部访问模式。
+- **后续工作：** 用同一对时规则、窗口真值和查询范围测三方案的可比子任务，再单独报告不共用的任务。
+
+## 参考资料
+
+- [原文 DOI](https://doi.org/10.1109/TMC.2024.3488728)；[归档 PDF](../../11-papers-pdf/spatiotemporal/privacy/contact-tracing/lu-2025-epcqp.pdf)，§IV–VIII。

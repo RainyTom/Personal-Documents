@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "CUBIT: Concurrent Updatable Bitmap Indexing ｜ CUBIT：并发可更新位图索引"
 authors: ["Junchang Wang","Manos Athanassoulis"]
 year: 2024
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered","ann/dynamic","venue/vldb"]
 # CUBIT: Concurrent Updatable Bitmap Indexing
 
 **阅读范围：** PVLDB 原文 Abstract、§1–§5、§6 实验设计和 §6.1 开头；重点 §2 与 §4.1–§4.7。不逐项复核性能图。。
+
+## 论文定位
+
+- **一句话：** CUBIT 先按行记下位翻转，查询按时间戳取一致视图，合并再逐步回收增量。
+- **学术价值：** 把更新的发布、查询的可见性和压缩位图的重写拆成不同操作（§4）。
+- **工业价值：** 提供可在读写混合负载中测试的内存二级索引方案，原文另有关系数据库集成（§6.4）。
+- **直觉类比：** 借阅者拿一份固定日期的名册，再读到同一日期的更正条；管理员无需每改一行就重印全部名册。
 
 ## claim
 
@@ -56,3 +63,21 @@ tags: ["paper","ann/filtered","ann/dynamic","venue/vldb"]
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.14778/3705829.3705854)；[来源 2](https://www.vldb.org/pvldb/vol18/p399-athanassoulis.pdf)。
+
+## 术语词典
+
+| 术语 | 本文含义 |
+|---|---|
+| HUD | 按行聚合的一次属性变更所涉位翻转 |
+| Delta Log | 保存可按提交顺序解释的更新条目 |
+| Consolidation | 将增量折入新版位图 |
+| Wait-free progress | 查询不会因其他线程的运行速度而无限等待 |
+
+## 批判性评估
+
+**我的判断：** 结果以 fully in-memory bitmap 和作者的进程内负载为前提（§6）。长查询持有旧快照可能推迟回收；原文的集合一致性不能直接变成跨索引的一致性保证。后续应把长读、热点更新和并发删除组合起来，区分位图正确性、回收压力和向量返回差异。
+
+## 参考资料
+
+- [本地原文 PDF](../../11-papers-pdf/vector-search/filtered-search/foundations/set/wang-2024-cubit.pdf) · [公开原文](https://www.vldb.org/pvldb/vol18/p399-athanassoulis.pdf)
+- [正式出版入口](https://doi.org/10.14778/3705829.3705854)

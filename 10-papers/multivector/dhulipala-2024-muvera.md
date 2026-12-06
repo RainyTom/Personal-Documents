@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-22
-updated: 2026-12-01
+updated: 2026-12-05
 title: "MUVERA: Multi-Vector Retrieval via Fixed Dimensional Encodings ｜ MUVERA：通过固定维度的编码实现多向量检索"
 authors: [Dhulipala, Hadian, Jayaram, Lee, Mirrokni]
 year: 2024
@@ -30,6 +30,10 @@ tags: [paper, ann/multivector, ann/quant, venue/neurips]
 | 阅读日期 | 2026-11-22 |
 
 > 本笔记按 `90-meta/templates/paper.md` 的顺序写：背景 → 定义 → 方案（逐步）→ 实验 → 结论。
+
+## 论文定位
+
+**一句话：** MUVERA 把查询和文档点集编码成定长向量，使其内积近似 MaxSim，再沿用单向量 MIPS 做候选检索。**学术价值：** 用可分析的代理分数连接 set-to-set 相似度与现有 ANN。**工业价值：** 可以保留成熟的单向量索引后端，但需为编码、量化和原向量重排付费。**直觉类比：** 给每份长档案制作按主题装订的索引册，先用索引册筛选，再翻原档。
 
 ## 1 问题背景
 
@@ -269,3 +273,20 @@ $$\langle F_q(Q),F_{doc}(P)\rangle=\sum_{k=1}^{B}\frac{1}{|P\cap\varphi^{-1}(k)|
   1. **短文档下 FDE 是否仍划算**：Quora（18.3 token/doc）上 `d_FDE=10240` vs 原始 2,342 维的存储/延迟/recall 三点对比；若存储 >3× 且 recall 增益 <1 点，则「压缩」叙事不成立。
   2. **分布漂移**：用 MS MARCO 的 SimHash 参数直接索引 BEIR 其他语料（不重采样），测 recall 下降幅度；若 <2 点，则 data-oblivious 的鲁棒性主张可被支持。
   3. **v2 修正的界在 ε=0.1 时的实际维度需求**：按 `(m/(εδ))^{O(1/ε²)}` 估算是否 >10⁶ 维；若是，则「有保证」在实用区间内不可达。
+
+## 术语词典
+
+- **FDE：** Fixed Dimensional Encoding，每个点集得到固定长度的检索代理。
+- **MIPS：** 最大内积搜索，检索内积最大的单向量候选。
+- **PQ：** 产品量化，将向量分段后用码字代替原始浮点分量。
+
+## 批判性评估
+
+- **假设：** 理论对象为单位向量的 MaxSim；其他相似度须独立证明。定长是输出形状，不等于低维或不随参数增加。
+- **实验：** §3.1 的近邻召回与 §3.2 的端到端相关性召回分别阅读，不把原论文 PLAID 点直接用于后续论文排名。
+- **边界：** 接近分数的文档可换序，空桶处理和球覆盖会改变信号；随机编码及 PQ 没有给出隐私承诺。
+- **后续工作：** 在难查询上同时报告候选覆盖、原始重排内存，以及向量库在线增删后的结果稳定性。
+
+## 参考资料
+
+- [归档 PDF](../../11-papers-pdf/multivector/dhulipala-2024-muvera.pdf)，§2–3、Table 1、附录 A–C。

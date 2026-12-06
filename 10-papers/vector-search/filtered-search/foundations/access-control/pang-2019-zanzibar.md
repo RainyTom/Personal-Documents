@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Zanzibar: Google’s Consistent, Global Authorization System ｜ Zanzibar：谷歌的一致全球授权系统"
 authors: ["Ruoming Pang","Ramón Cáceres","Mike Burrows","Zhifeng Chen","Pratik Dave","Nathan Germer","Alexander Golynski","Kevin Graney","Nina Kang","Lea Kissner","Jeffrey L. Korn","Abhishek Parmar","Christina D. Richards","Mengzhi Wang"]
 year: 2019
@@ -21,6 +21,13 @@ tags: ["paper","ann/access-control","ann/filtered"]
 # Zanzibar: Google’s Consistent, Global Authorization System
 
 **阅读范围：** Abstract、§1、§2.1–2.4.5、§3.1–3.2.2。重点关系继承、new enemy、zookie、Read/Check/Expand 区分；未读取性能表。。
+
+## 论文定位
+
+- **一句话：** Zanzibar 用关系元组和一致快照，为多个产品提供共享授权服务（§1–2）。
+- **学术价值：** 将 Check 的关系推导和内容版本的因果约束放进同一个系统问题。
+- **工业价值：** §4 的生产数据说明集中授权服务能被多产品共同使用；其负载并非向量检索工作负载。
+- **直觉类比：** 档案更新后，窗口验看的门禁记录不能比这份档案允许使用的版本还旧。
 
 ## claim
 
@@ -55,3 +62,20 @@ relation tuple 可引用 userset；computed userset 和 tuple-to-userset rewrite
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]、[[rbac-vector-search]]。
 
 元数据与公开入口：[来源 1](https://www.usenix.org/conference/atc19/presentation/pang)。
+
+## 术语词典
+
+| 术语 | 含义 |
+|---|---|
+| Relation tuple | 对象、关系与用户或用户集合之间的事实 |
+| Userset rewrite | 从现有关系推导有效用户集合 |
+| Zookie | 携带快照约束的 opaque token |
+| External consistency | 使授权判定尊重外部可观察的更新顺序 |
+
+## 批判性评估
+
+**我的判断：** 版本承诺依赖客户端正确存取 token；不能把未传 token 的读解释为立即可见所有撤销。生产统计不覆盖自建向量索引的刷新结果。Expand 的方向是给定对象求有效 userset，不等于给定用户枚举全部对象。后续应在客户端和索引之间检查版本传播与拒绝错误，而不是只测授权 RPC。
+
+## 参考资料
+
+- [USENIX 论文 PDF](https://www.usenix.org/system/files/atc19-pang.pdf)：§2.1–2.4、§3.2、§4。

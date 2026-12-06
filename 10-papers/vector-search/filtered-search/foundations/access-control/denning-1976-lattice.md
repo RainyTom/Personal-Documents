@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "A lattice model of secure information flow ｜ 安全信息流格模型"
 authors: ["Dorothy E. Denning"]
 year: 1976
@@ -21,6 +21,13 @@ tags: ["paper","ann/access-control","ann/filtered"]
 # A lattice model of secure information flow
 
 **阅读范围：** 仅看摘要；仅 CACM 官方摘要；PDF 正文未成功提取。。
+
+## 论文定位
+
+- **一句话：** Denning 用安全类上的格刻画允许的信息流，并把直接赋值与控制依赖纳入同一框架（§2–3）。
+- **学术价值：** 将授权从“谁能读对象”推进到“受保护信息能流入哪些输出”。
+- **工业价值：** [推断] 可用作检索摘要、聚合与索引衍生数据的标签设计起点，而不只是给原记录加 ACL。
+- **直觉类比：** 把两份不同权限的材料合成一份新报告，新报告需要能承接两份材料的保护要求；不能只看最后打开了哪个文件。
 
 ## claim
 
@@ -55,3 +62,20 @@ tags: ["paper","ann/access-control","ann/filtered"]
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]、[[rbac-vector-search]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.1145/360051.360056)。
+
+## 术语词典
+
+| 术语 | 含义 |
+|---|---|
+| Security class | 规定信息可流向何处的分类 |
+| Lattice | 任意一对类有最小上界和最大下界的偏序 |
+| Join | 能同时承接多个来源的最小安全类 |
+| Implicit flow | 经程序控制依赖而非直接数据复制产生的信息流 |
+
+## 批判性评估
+
+**我的判断：** 推导建立在所选安全类及允许流假设上，不意味着任意 RBAC 继承偏序天然成格。抽象例证不是对现代检索系统的端到端安全测试，也不能推出时间或访问模式隐私。后续需定义系统实际可观察项及合法降密的信任边界。
+
+## 参考资料
+
+- [CACM 原文入口](https://cacm.acm.org/research/a-lattice-model-of-secure-information-flow/)；本地原文 pp. 236–243，§2–5。

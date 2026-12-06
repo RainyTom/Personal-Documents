@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Incremental Reachability Index ｜ 增量可达性指数"
 authors: ["Laurent Bulteau","Pierre-Yves David","Florian Horn","Euxane Tran-Girard"]
 year: 2025
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered","ann/dynamic"]
 # Incremental Reachability Index
 
 **阅读范围：** 摘要、§1–2、§3.1及§3.2开头、§3.3–4.3；未精读§5结果表和附录，不报告性能增益数字。。
+
+## 论文定位
+
+- **一句话：** 对按拓扑序追加的 DAG，新节点建自己的可达索引，不回写既有节点；锚点版本进一步减少重复存储。
+- **学术价值：** 连接在线链分解与局部索引，并用锚点控制读时补全（§2–3）。
+- **工业价值：** 为不可变历史的依赖图或版本谱系提供可评估的精确祖先判断机制。
+- **直觉类比：** 新版本记录完整祖先目录，或只记相对某个旧版本新增的目录项，查询需要时再翻旧目录。
 
 ## claim
 
@@ -55,3 +62,20 @@ tags: ["paper","ann/filtered","ann/dynamic"]
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SEA.2025.9)。
+
+## 术语词典
+
+| 术语 | 本文含义 |
+|---|---|
+| DAG width | 可达偏序上最大反链的基数 |
+| Top set | 各链中最靠后的可达祖先摘要 |
+| Anchor | 可共享其祖先信息的既有祖先 |
+
+## 批判性评估
+
+**我的判断：** 只允许拓扑追加节点，不能以此覆盖旧节点之间加边、删边或目录重挂接。§3.3 的双向插入和分布式创建属于扩展讨论，非实测。后续应在窄而深、宽而多父两类工作负载上分开量化布尔判断、后代枚举与维护成本；[作者复现材料](https://doi.org/10.5281/zenodo.14792894)可作为对照。
+
+## 参考资料
+
+- [本地原文 PDF](../../11-papers-pdf/vector-search/filtered-search/foundations/set/bulteau-2025-incremental-reachability.pdf) · [公开原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol338-sea2025/LIPIcs.SEA.2025.9/LIPIcs.SEA.2025.9.pdf)
+- [正式出版入口](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SEA.2025.9)

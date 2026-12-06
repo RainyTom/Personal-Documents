@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-19
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Directory-Aware Query and Maintenance in Vector Databases ｜ 向量数据库中的目录感知查询与维护"
 authors: [Wang, Gong, Hu, Fu, Sheng, Chen, Zhu]
 year: 2026
@@ -23,6 +23,13 @@ tags: [paper, ann/filtered, ann/dynamic, use/agent-memory, venue/arxiv]
 **发表：** arXiv preprint（cs.DB），v1 2026-06-15；未正式发表 ｜ **arXiv：** 2606.16903 ｜ **代码/数据：** [dir-vector-dataset](https://github.com/KurtPatrickHere/dir-vector-dataset)（仓库存在但 README 为空）
 
 字节 VikingDB + 杭电/浙大：把「目录语义」做成向量数据库的一等操作（DSQ 查询 / DSM 维护），并比较两种路径展开实现与 Trie 实现。
+
+## 论文定位
+
+- **一句话：** 将目录拓扑和后代条目的聚合 ID 集合存进 Trie，使递归检索和子树维护不再重复枚举目录键。
+- **学术价值：** 把目录查询和目录维护定义为可独立评测的数据库操作，区分层级解析与向量召回。
+- **工业价值：** 代码库和知识库的目录移动、递归搜索可以共享同一目录表示，无需把移动当成批量重写路径。
+- **直觉类比：** 移动文件柜时把整层抽屉挂到新位置，再更新受影响的目录清单；不用给抽屉内每份文件改编号。
 
 ## 一句话结论（我的判断）
 
@@ -126,3 +133,20 @@ HotpotQA：Naive RAG 62.50%（1,290 tok/QA，0.11 s）、HippoRAG 2 61.00%（726
 
 - 项目：[[vector-index-frontier]]
 - 概念：[[directory-scope-filtering]]、[[filtered-vector-search]]
+
+## 术语词典
+
+|术语|本文用途|
+|---|---|
+|DSQ|Directory-Semantic Query，解析目录层级约束并执行检索|
+|DSM|Directory-Semantic Maintenance，处理目录结构变更|
+|Inclusive ID set|节点直接条目和后代条目构成的聚合 ID 集合|
+
+## 批判性评估
+
+**假设：** 目录可组织成树并稳定引用条目；原文对 DAG 数据使用规范树。**实验：** 表 IV 的分段计时有助于定位瓶颈，但是否选 Trie 应结合表 V 的额外存储与图 9 的更新收益。**边界：** 树语义不直接覆盖多父目录、跨树引用或并发权限更新。**后续工作：** 测查询与目录移动并发时的一致性、聚合位图写放大和端到端尾延迟。
+
+## 参考资料
+
+- [本地原文](../../11-papers-pdf/vector-search/filtered-search/set/wang-2026-directory-aware.pdf)：表 I、IV–VII、图 7–9。
+- [数据项目入口](https://github.com/KurtPatrickHere/dir-vector-dataset)

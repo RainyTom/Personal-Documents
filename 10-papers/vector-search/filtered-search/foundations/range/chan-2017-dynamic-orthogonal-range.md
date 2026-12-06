@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Dynamic Orthogonal Range Searching on the RAM, Revisited ｜ RAM 上的动态正交范围搜索，再研究"
 authors: ["Timothy M. Chan","Konstantinos Tsakalidis"]
 year: 2017
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered"]
 # Dynamic Orthogonal Range Searching on the RAM, Revisited
 
 **阅读范围：** Abstract、§1、§2 Preliminaries、§3 Micro-Structures、§4.1 Range tree transformation I；未逐项重推后续 bootstrapping 证明。。
+
+## 论文定位
+
+- **一句话：** Chan 与 Tsakalidis 针对二维动态正交范围报告，在 word-RAM 上同时处理矩形命中和点的插删（摘要、§1）。
+- **学术价值：** 用小规模打包结构和宏观分解缩小更新成本，同时保持输出敏感的查询界。
+- **工业价值：** [推断] 可为经常更新的双属性过滤提供成本拆解，不必把坐标管理和结果枚举都记到搜索引擎上。
+- **直觉类比：** 要找横纵坐标都在范围内的点，把纸面拆成两条边缘带和一片中间带，分别用适合的工具处理。
 
 ## claim
 
@@ -56,3 +63,20 @@ Table1 对齐 prior/new dynamic planar range-reporting 理论界；§3 Lemmas5�
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2017.28)。
+
+## 术语词典
+
+| 术语 | 含义 |
+|---|---|
+| Orthogonal range | 边与坐标轴平行的查询区域 |
+| Rank space | 用坐标的相对次序代替实际数值 |
+| Word-RAM | 以机器字为基本运算单元的理论模型 |
+| Amortized bound | 对操作序列总成本均摊后的保证 |
+
+## 批判性评估
+
+**我的判断：** 假设字长与支持的字操作满足 §2，且要另计坐标前驱查找；摊还界不约束单次更新尾延迟。本文不研究 counting 版本，二维范围也不等同于高维近邻。后续可用偏斜时间戳和突发更新测试批处理的实测边界。
+
+## 参考资料
+
+- [LIPIcs 正式论文 PDF](https://drops.dagstuhl.de/storage/00lipics/lipics-vol077-socg2017/LIPIcs.SoCG.2017.28/LIPIcs.SoCG.2017.28.pdf)：§1、表 1、§2–4。

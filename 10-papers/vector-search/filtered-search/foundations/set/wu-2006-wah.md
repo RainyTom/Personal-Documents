@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Optimizing bitmap indices with efficient compression ｜ 通过高效压缩优化位图索引"
 authors: ["Kesheng Wu","Ekow J. Otoo","Arie Shoshani"]
 year: 2006
@@ -21,6 +21,13 @@ tags: ["paper","ann/filtered"]
 # Optimizing bitmap indices with efficient compression
 
 **阅读范围：** 作者预印本局部阅读（§1–3）；正式出版信息已核对。
+
+## 论文定位
+
+- **一句话：** WAH 的压缩格式保留按机器字执行集合运算的能力，而非只追求把索引文件做小。
+- **学术价值：** 把单次压缩位图运算与多位图范围合并的代价分别分析（§5）。
+- **工业价值：** 数据仓库的只读范围过滤可以同时将压缩布局和运算代价纳入选择。
+- **直觉类比：** 一本打勾清单里连续的空白页写成一条“跳过若干页”，夹杂勾选的页仍保留原样。
 
 ## claim
 
@@ -55,3 +62,20 @@ tags: ["paper","ann/filtered"]
 关联：[[filtered-search-cross-domain]]、[[predicate-semantics-and-inheritance]]。
 
 元数据与公开入口：[来源 1](https://doi.org/10.1145/1132863.1132864)；[来源 2](https://sdm.lbl.gov/~kewu/ps/LBNL-49626-tods.pdf)；[来源 3](https://dl.acm.org/doi/10.1145/1132863.1132864)。
+
+## 术语词典
+
+| 术语 | 本文含义 |
+|---|---|
+| Literal word | 直接载有位模式的压缩字 |
+| Fill word | 用重复位和长度编码一段对齐游程 |
+| Hit | 满足范围谓词的记录 |
+
+## 批判性评估
+
+**我的判断：** 理论界针对所分析的压缩存储和算法；实测仍受数据顺序、输入大小和缓存冷热影响。§1.3 的只读范围不能回答并发点更新。后续应在同一 ID 顺序下横比压缩掩码与有序 ID 表，并把转换代价单列。
+
+## 参考资料
+
+- [本地原文 PDF](../../11-papers-pdf/vector-search/filtered-search/foundations/set/wu-2006-wah.pdf) · [公开原文](https://sdm.lbl.gov/~kewu/ps/LBNL-49626-tods.pdf)
+- [正式出版入口](https://doi.org/10.1145/1132863.1132864)

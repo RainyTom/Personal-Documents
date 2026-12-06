@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-05
 title: "iRangeGraph: Improvising Range-dedicated Graphs for Range-filtering Nearest Neighbor Search ｜ iRangeGraph：为范围过滤最近邻搜索改进专用范围图"
 authors: [Xu, Gao, Long, Jensen]
 year: 2024
@@ -19,6 +19,13 @@ tags: [paper, ann/filtered]
 ---
 
 # xu-2024-irangegraph
+
+## 论文定位
+
+- **一句话：** 不物化每个查询范围的专图，只存分层区段的元素图，搜索时按需组织邻边。
+- **学术价值：** 用“复用局部图并惰性生成边”填补全局图与逐范围物化之间的设计空间。
+- **工业价值：** 对价格、时间等有序过滤占主导的业务，提供可直接衡量的索引体积与查询吞吐取舍。
+- **直觉类比：** 给每个固定片区画地图，用户划出任意范围时，只在走到岔路口时决定怎样拼接片区路线。
 
 ## claim（作者主张）
 
@@ -55,3 +62,20 @@ tags: [paper, ann/filtered]
 - 项目：[[vector-index-frontier]]
 - 概念：[[filtered-vector-search]]、[[directory-scope-filtering]]
 - 论文：[[zou-2026-rnsg]]（单图替代方案）、[[wang-2026-directory-aware]]（被复现对象）
+
+## 术语词典
+
+|术语|本文用途|
+|---|---|
+|元素图|为一个固定属性段构建、供多个查询复用的近邻图|
+|惰性组装|只在访问节点时生成其供当前区间使用的邻边|
+|Oracle-HNSW|为实验中的测试区间分别建 HNSW 的查询性能参照|
+
+## 批判性评估
+
+**假设：** 核心构建能利用单一有序数值轴。**实验：** 注意 §5.2 的 2DSegmentGraph 与其余方法线程配置不同，不能将其 QPS 差值全归于数据结构。**边界：** 多属性扩展以主轴为中心，不能等同于多维专图；原文主结果也不能替代频繁更新测试。**后续工作：** 改变主属性选择和联合谓词相关性，测组装开销何时抵消专图的导航优势。
+
+## 参考资料
+
+- [本地原文](../../11-papers-pdf/vector-search/filtered-search/range/xu-2024-irangegraph.pdf)：算法 1、§4、§5.2、图 2–5、表 2。
+- [iRangeGraph 实现](https://github.com/YuexuanXu7/iRangeGraph)

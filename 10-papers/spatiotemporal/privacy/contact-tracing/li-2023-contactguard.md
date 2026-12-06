@@ -2,7 +2,7 @@
 type: paper
 status: skimmed
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Accurate and Efficient Trajectory-based Contact Tracing with Secure Computation and Geo-Indistinguishability ｜ 安全计算与地理不可区分性下的精确高效轨迹接触追踪"
 authors: [Maocheng Li, Yuxiang Zeng, Libin Zheng, Lei Chen, Qing Li]
 year: 2023
@@ -21,6 +21,10 @@ tags: [paper, spatiotemporal/privacy/contact-tracing, method/geo-indistinguishab
 # ContactGuard：扰动候选筛选后做 MPC
 
 所属项目：[[jmf-trajectory-matching]]。关联：[[lu-2025-epcqp]]、[[jiang-2026-ibftm]]。
+
+## 论文定位
+
+**一句话：** ContactGuard 用地理不可区分性扰动用户位置，以筛少量候选，再用两方安全计算判断是否接触。**学术价值：** 将候选阶段的近似损失和最终谓词的正确性分开。**工业价值：** 当安全比较是瓶颈时，可按隐私预算与漏报要求评估低成本筛选器。**直觉类比：** 先用模糊地图圈出可能的交会点，再在不交换真实坐标的条件下核对。
 
 ## claim
 
@@ -51,3 +55,21 @@ tags: [paper, spatiotemporal/privacy/contact-tracing, method/geo-indistinguishab
 
 - 归档 PDF：见 frontmatter 的 pdf。
 - MinerU 文本：[full.md](file:///C:/Users/24809/PersonalWorkspace/ScholarWorkspace/202611-jmf-experiments/paper/mineru/ContactGuard-2303.02838/full.md)，§2、§4；证据位于行 243–306。
+
+## 术语词典
+
+- **Geo-Indistinguishability（Geo-I）：** 用位置间距离刻画可区分性的概率界；预算大小改变隐私与候选质量折中。
+- **MPC：** 双方在不直接公开各自输入的前提下求协议指定的结果。
+- **半诚实：** 当事方遵循协议，但可分析其合法观察到的消息。
+
+## 批判性评估
+
+- **假设：** 中心服务方持有患者并集；不覆盖恶意输入或偏离协议。附录 A 的全量 MPC 明确不把用户轨迹长度视为秘密。
+- **实验：** Gowalla 签到的人群与采样方式不同于连续 GPS；随机数据的规模实验也不验证真实地理分布下的漏报。
+- **边界：** 精确性只对送入安全比较的记录成立；几何上接触也不等同于实际感染。
+- **后续工作：** 固定相同的空间、时间阈值和用户级真值，扫描预算并报告候选覆盖、最终 recall 与通信开销。
+
+## 参考资料
+
+- 原文 §2–4、Fig. 3–6、附录 A–B：[归档 PDF](../../11-papers-pdf/spatiotemporal/privacy/contact-tracing/li-2023-contactguard.pdf)。
+- 相邻语义：[[lu-2025-epcqp|持续接触窗口]]、[[jiang-2026-ibftm|指定区间轨迹匹配]]。

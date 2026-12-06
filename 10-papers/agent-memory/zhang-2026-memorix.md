@@ -2,7 +2,7 @@
 type: paper
 status: read
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-05
 title: "Memorix: Managing Memory Selections for AI Agents ｜ Memorix：AI智能体记忆选择管理"
 authors: [Jing Zhang, Xiaguannan Song, Dong Du, Erhu Feng, Yubin Xia]
 year: 2026
@@ -19,6 +19,13 @@ tags: [paper, use/agent-memory, venue/arxiv]
 ---
 
 # Memorix: Managing Memory Selections for AI Agents
+
+## 论文定位
+
+- **一句话：** 将跨任务稳定的资料选择提前算好，定版后按环境挂载。
+- **学术价值：** 把项目级资料选择、组合与运行时读取解耦，让版本交付成为可独立测量的对象。
+- **工业价值：** 可复用项目文档与规则并追踪 agent 当时看到的资料版本；适合版本选择相对稳定的项目。
+- **直觉类比：** 给项目发一份有目录、有版号的资料包，而不是每做一题临时抓取几张网页。
 
 ## claim｜预先固定可复用的项目记忆视图
 
@@ -51,3 +58,23 @@ tags: [paper, use/agent-memory, venue/arxiv]
 - [中文机器译本 PDF](../../11-papers-pdf/agent-memory/zhang-2026-memorix-cn.pdf)。
 - [带页标的本地提取文本](../../attachments/agent-memory-sources/memorix/paper-v1.txt)；[arXiv 摘要页快照](../../attachments/agent-memory-sources/memorix/arxiv-abstract.html)。从本地 PDF 提取全文，重点阅读 §§3–5、§6.4、§8；检查全文链接，未逐篇复核参考文献。
 - **实现由作者报告，未取到可归属的源码。** §5（p. 9）描述 C++ 原型、CLI skill 和发布链接树的方式；论文及摘要页未给出能归属到该原型的仓库。按[编号检索仓库 README](https://github.com/search?q=%222611.00060%22+in%3Areadme&type=repositories)、按系统名与 C++/SJTU 检索，并查题名和作者，未确认作者发布的实现。未用同名项目替代；不能据此断言未开源。原型行为与数字仅来自论文，未做代码级核验，未运行任何实现、下载数据集或构建向量索引。
+
+## 术语词典
+
+- **Generation：** 可引用的 Store 历史代次。
+- **Derivation：** 固定选择结果及输入身份。
+- **Environment：** 组织所选材料如何挂载到项目。
+
+## 批判性评估
+
+**我的判断：**
+
+- **假设：** [推断] 适用性取决于项目内不同任务共享资料的程度，以及版本信息能否被准确定位。
+- **实验：** 预计算开销需要随任务数摊销（Fig. 11），而 Fig. 12 中位端到端延迟与 MemOS 接近，不能把成本优势写成运行总是更快。
+- **边界：** 论文量测预选资料和视图，不提供任意历史路径下的向量 top-k 算法。
+- **后续工作：** [推断] 以频繁迁移版本、跨项目临时依赖为压力，观察预选视图的过时成本和任务时补读的收益。
+
+## 参考资料
+
+- [论文页面](https://arxiv.org/abs/2611.00060v1) · [原文 PDF](../../11-papers-pdf/agent-memory/zhang-2026-memorix.pdf)
+- Fig. 1 与架构小节；Figs. 8、11–14（成功率、摊销开销、延迟及版本）。
